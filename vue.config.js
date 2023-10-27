@@ -2,6 +2,7 @@ module.exports = {
   css: {
     loaderOptions: {
       sass: {
+        implementation: require("sass"),
         prependData: '@import "~bulma/sass/utilities/_all.sass";'
       }
     }
