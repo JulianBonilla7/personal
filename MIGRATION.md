@@ -56,14 +56,14 @@ Key principles:
 Goal: reduce migration surface area and fix quality gaps before framework upgrades.
 
 ### 0.0 Package manager migration
-- [ ] Install pnpm (via corepack: `corepack enable && corepack prepare pnpm@latest --activate`)
-- [ ] Run `pnpm import` to generate `pnpm-lock.yaml` from existing lockfile
-- [ ] Delete `package-lock.json` or `yarn.lock`
-- [ ] Add `engines.pnpm` field to `package.json`
-- [ ] Verify dev server, build, and test commands work under pnpm
+- [x] Install pnpm (via corepack: `corepack enable && corepack prepare pnpm@latest --activate`)
+- [x] Run `pnpm import` to generate `pnpm-lock.yaml` from existing lockfile
+- [x] Delete `package-lock.json` or `yarn.lock`
+- [x] Add `engines.pnpm` field to `package.json`
+- [x] Verify dev server, build, and test commands work under pnpm
 
 Checkpoint:
-- [ ] `pnpm run serve`, `pnpm run build`, and `pnpm run test:unit` all succeed
+- [x] `pnpm run serve`, `pnpm run build`, and `pnpm run test:unit` all succeed
 
 ### 0.1 Dead code removal
 - [ ] Delete `src/components/HelloWorld.vue`

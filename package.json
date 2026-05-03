@@ -2,6 +2,9 @@
   "name": "personal",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "pnpm": ">=10"
+  },
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
@@ -22,7 +25,7 @@
     "devicon": "^2.2.0",
     "email-validator": "^2.0.4",
     "moment": "^2.27.0",
-    "vue": "^2.6.11",
+    "vue": "^2.6.12",
     "vue-i18n": "^8.17.3",
     "vue-router": "^3.2.0",
     "vue-tippy": "^4.7.1",
@@ -50,6 +53,6 @@
     "sass": "^1.69.5",
     "sass-loader": "^8.0.2",
     "vue-cli-plugin-i18n": "~2.3.2",
-    "vue-template-compiler": "^2.6.11"
+    "vue-template-compiler": "^2.6.12"
   }
 }
