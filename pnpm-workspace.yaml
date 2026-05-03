@@ -1,0 +1,4 @@
+allowBuilds:
+  core-js: true
+  nodent-runtime: true
+  yorkie: true

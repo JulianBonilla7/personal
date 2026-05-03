@@ -1,30 +1,17 @@
 import Vue from "vue";
 import VueRouter from "vue-router";
-import Home from "@/views/home";
 import PageNotFound from "@/views/not-found";
+import { NAV_MANIFEST } from "@/shared/constants/navigation";
 
 Vue.use(VueRouter);
 
 const routes = [
-  {
-    path: "/",
-    name: "Home",
-    component: Home,
-    meta: { order: 1 },
-  },
-  {
-    path: "/about",
-    name: "About",
-    component: () => import(/* webpackChunkName: "about" */ "../views/about"),
-    meta: { order: 2 },
-  },
-  {
-    path: "/contact",
-    name: "contact",
-    component: () =>
-      import(/* webpackChunkName: "contact" */ "../views/contact"),
-    meta: { order: 3 },
-  },
+  ...NAV_MANIFEST.filter((entry) => entry.enabled).map((entry) => ({
+    path: entry.path,
+    name: entry.name,
+    component: entry.component,
+    meta: { order: entry.order },
+  })),
   {
     path: "*",
     component: PageNotFound,

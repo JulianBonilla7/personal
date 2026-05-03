@@ -1,37 +1,31 @@
 <template>
   <div class="navbar-start">
-    <router-link class="navbar-item" to="/">
-      <font-awesome-icon pull="left" fixed-width icon="home" />
+    <router-link
+      v-for="entry in enabledNav"
+      :key="entry.path"
+      class="navbar-item"
+      :to="entry.path"
+    >
+      <font-awesome-icon pull="left" fixed-width :icon="entry.icon" />
       <span>
-        {{ $t("menu.home") }}
+        {{ $t(entry.i18nKey) }}
       </span>
     </router-link>
-    <router-link class="navbar-item" to="/about">
-      <font-awesome-icon pull="left" fixed-width icon="user-circle" />
-      <span>
-        {{ $t("menu.about") }}
-      </span>
-    </router-link>
-    <router-link class="navbar-item" to="/contact">
-      <font-awesome-icon pull="left" fixed-width icon="envelope" />
-      <span>
-        {{ $t("menu.contact") }}
-      </span>
-    </router-link>
-    <!-- <router-link class="navbar-item" to="/portfolio">
-      <font-awesome-icon pull="left" fixed-width icon="briefcase" />
-      <span>
-        {{ $t("menu.portfolio") }}
-      </span>
-    </router-link>
-    <router-link class="navbar-item" to="/blog">
-      <font-awesome-icon pull="left" fixed-width icon="feather-alt" />
-      <span>
-        {{ $t("menu.blog") }}
-      </span>
-    </router-link> -->
   </div>
 </template>
+
+<script>
+import { NAV_MANIFEST } from "@/shared/constants/navigation";
+
+export default {
+  name: "MainMenu",
+  computed: {
+    enabledNav() {
+      return NAV_MANIFEST.filter((entry) => entry.enabled);
+    },
+  },
+};
+</script>
 
 <style lang="scss" scoped>
 .router-link-exact-active {

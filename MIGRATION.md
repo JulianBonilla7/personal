@@ -106,9 +106,9 @@ Checkpoint:
 - [x] Fix ineffective scoped style selectors
 
 ### 0.7 Centralized navigation manifest (Improvement #2)
-- [ ] Create single navigation source (`path`, `name`, `i18nKey`, `order`, `enabled`)
-- [ ] Generate menu and router records from this manifest
-- [ ] Reserve manifest schema for future features without implementing disabled entries
+- [x] Create single navigation source (`path`, `name`, `i18nKey`, `order`, `enabled`)
+- [x] Generate menu and router records from this manifest
+- [x] Reserve manifest schema for future features without implementing disabled entries
 
 ### 0.8 Normalized content schemas (Improvement #3)
 - [ ] Add stable IDs to experience and skills data
