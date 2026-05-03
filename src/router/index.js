@@ -10,31 +10,31 @@ const routes = [
     path: "/",
     name: "Home",
     component: Home,
-    meta: { order: 1 }
+    meta: { order: 1 },
   },
   {
     path: "/about",
     name: "About",
     component: () => import(/* webpackChunkName: "about" */ "../views/about"),
-    meta: { order: 2 }
+    meta: { order: 2 },
   },
   {
     path: "/contact",
     name: "contact",
     component: () =>
       import(/* webpackChunkName: "contact" */ "../views/contact"),
-    meta: { order: 3 }
+    meta: { order: 3 },
   },
   {
     path: "*",
-    component: PageNotFound
-  }
+    component: PageNotFound,
+  },
 ];
 
 const router = new VueRouter({
   mode: "history",
   base: process.env.BASE_URL,
-  routes
+  routes,
 });
 
 export default router;

@@ -18,12 +18,12 @@ export default {
   props: {
     show: {
       type: String,
-      default: ""
+      default: "",
     },
     hide: {
       type: String,
-      default: ""
-    }
+      default: "",
+    },
   },
   computed: {
     label() {
@@ -32,7 +32,7 @@ export default {
     },
     icon() {
       return this.open ? "chevron-up" : "chevron-down";
-    }
+    },
   },
   data() {
     return { open: false };
@@ -40,7 +40,7 @@ export default {
   methods: {
     toggle() {
       this.open = !this.open;
-    }
-  }
+    },
+  },
 };
 </script>

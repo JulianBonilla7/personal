@@ -83,15 +83,16 @@ import experience from "@/shared/constants/experience";
 import skills from "@/shared/constants/skills";
 
 export default {
+  name: "AboutPage",
   components: {
     CollapsibleSection,
     IconTooltip,
-    Timeline
+    Timeline,
   },
   data() {
     return {
       experience: experience,
-      skills: skills
+      skills: skills,
     };
   },
   computed: {
@@ -101,8 +102,8 @@ export default {
       const resumeEs =
         "https://drive.google.com/file/d/1uKt5NdB0QVrpBMOShA1AVT01LkUwNrGo/view?usp=sharing";
       return this.$i18n.locale === "es" ? resumeEs : resumeEn;
-    }
-  }
+    },
+  },
 };
 </script>
 

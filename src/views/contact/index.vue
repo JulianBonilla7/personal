@@ -5,7 +5,7 @@
         <div class="columns">
           <div class="column is-two-thirds is-offset-1">
             <div class="has-text-left has-text-grey-light is-unselectable">
-              <h1 class="title is-1 is-spaced ">
+              <h1 class="title is-1 is-spaced">
                 <span class="has-underline">
                   {{ $t("contact.title") }}
                 </span>
@@ -62,8 +62,9 @@ import StepForm from "@/components/ui/StepForm.vue";
 // import DataService from "@/shared/services/data.service.js";
 
 export default {
+  name: "ContactPage",
   components: {
-    StepForm
+    StepForm,
   },
   methods: {
     submitContactForm(data) {
@@ -85,7 +86,7 @@ export default {
         name: this.name,
         email: this.email,
         _subject: `${this.subject} | jbonil.la `,
-        message: this.message
+        message: this.message,
       };
     },
     resetForm(response) {
@@ -102,7 +103,7 @@ export default {
         // eslint-disable-next-line no-alert
         console.log(error.response.data); // => the response payload
       }
-    }
+    },
   },
   data() {
     return {
@@ -113,24 +114,24 @@ export default {
       questions: [
         {
           label: "contact.subject",
-          name: "_subject"
+          name: "_subject",
         },
         {
           label: "contact.details",
-          name: "message"
+          name: "message",
         },
         {
           label: "contact.name",
-          name: "name"
+          name: "name",
         },
         {
           label: "contact.email",
           name: "email",
-          type: "email"
-        }
-      ]
+          type: "email",
+        },
+      ],
     };
-  }
+  },
 };
 </script>
 

@@ -107,7 +107,7 @@ $vtl-margin: $vtl-card-size * 1.5;
     border: $circle-border solid $vtl-white;
     border-radius: 50%;
     position: absolute;
-    top: -(($circle-size / 2) + ($track-size / 2));
+    top: -(calc($circle-size / 2) + calc($track-size / 2));
   }
 
   .vtl__content {

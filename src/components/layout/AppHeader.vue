@@ -25,8 +25,8 @@ export default {
   components: {
     LocaleSwitch,
     MainMenu,
-    BurgerMenu
-  }
+    BurgerMenu,
+  },
 };
 </script>
 

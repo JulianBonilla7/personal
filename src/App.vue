@@ -26,25 +26,25 @@ export default {
   name: "App",
   components: {
     AppHeader,
-    SocialMedia
+    SocialMedia,
   },
   data() {
     return {
-      transitionName: "slide"
+      transitionName: "slide",
     };
   },
   methods: {
     onSwipe(direction) {
       console.log("swipe", direction);
-    }
+    },
   },
   watch: {
     $route(to, from) {
       const { order: origin } = from.meta;
       const { order: destination } = to.meta;
       this.transitionName = destination < origin ? "slide-left" : "slide-right";
-    }
-  }
+    },
+  },
 };
 </script>
 

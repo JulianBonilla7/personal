@@ -30,7 +30,7 @@
         v-if="honeypot"
         type="hidden"
         name="_gotcha"
-        style="display:none"
+        style="display: none"
       />
       <!-- /questions -->
       <button class="submit" type="submit">Send answers</button>
@@ -73,17 +73,17 @@ import * as EmailValidator from "email-validator";
 export default {
   name: "StepForm",
   components: {
-    VNumber
+    VNumber,
   },
   props: {
     questions: {
       type: Array,
-      default: () => []
+      default: () => [],
     },
     honeypot: {
       type: Boolean,
-      default: false
-    }
+      default: false,
+    },
   },
   computed: {
     totalQuestions() {
@@ -101,7 +101,7 @@ export default {
     },
     localizedError() {
       return this.$i18n.t(this.error);
-    }
+    },
   },
   data() {
     return {
@@ -110,7 +110,7 @@ export default {
       invalid: false,
       isAnimating: false,
       submitted: false,
-      error: ""
+      error: "",
     };
   },
   methods: {
@@ -189,7 +189,7 @@ export default {
       }
       e.preventDefault();
       console.log("disabling tab", e);
-    }
+    },
   },
   updated() {
     if (this.isAnimating) {
@@ -205,7 +205,7 @@ export default {
     });
     const progressEl = this.$el.querySelector(".sf-progress");
     progressEl.addEventListener("transitionend", this.onTransitionEnd);
-  }
+  },
 };
 </script>
 

@@ -12,14 +12,14 @@ import {
   faChevronRight,
   faChevronDown,
   faChevronUp,
-  faAngleRight
+  faAngleRight,
 } from "@fortawesome/free-solid-svg-icons";
 import {
   faGithub,
   faLinkedinIn,
   faStackOverflow,
   faTwitter,
-  faJira
+  faJira,
 } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 

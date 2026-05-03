@@ -59,15 +59,15 @@
 export default {
   data() {
     return {
-      picked: 0
+      picked: 0,
     };
   },
   props: {
     items: {
       type: Array,
-      default: () => []
-    }
-  }
+      default: () => [],
+    },
+  },
 };
 </script>
 

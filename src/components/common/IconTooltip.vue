@@ -1,5 +1,5 @@
 <template>
-  <tippy
+  <tippy-component
     :content="$t(`skills.${text}`)"
     arrow
     :delay="[300, 0]"
@@ -14,7 +14,7 @@
       ></font-awesome-icon>
       <i v-else class="is-size-3" :class="icon"></i>
     </span>
-  </tippy>
+  </tippy-component>
 </template>
 
 <script>
@@ -23,25 +23,25 @@ export default {
   props: {
     size: {
       type: String,
-      default: "large"
+      default: "large",
     },
     text: {
       type: String,
-      required: true
+      required: true,
     },
     type: {
       type: String,
-      default: "devicon"
+      default: "devicon",
     },
     icon: {
-      required: true
-    }
+      required: true,
+    },
   },
   computed: {
     locale() {
       return this.key;
-    }
-  }
+    },
+  },
 };
 </script>
 
