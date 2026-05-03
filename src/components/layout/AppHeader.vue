@@ -2,7 +2,11 @@
   <nav class="navbar" role="navigation" aria-label="main navigation" id="nav">
     <div class="navbar-brand">
       <a href="/" class="navbar-item"
-        ><img src="https://via.placeholder.com/150" alt="logo"
+        ><img
+          src="https://via.placeholder.com/150"
+          alt="logo"
+          width="150"
+          height="150"
       /></a>
       <BurgerMenu target="nav-menu" />
     </div>
@@ -34,11 +38,6 @@ export default {
 #nav {
   a {
     font-weight: bold;
-    // color: #2c3e50;
-
-    &.router-link-exact-active {
-      color: #42b983;
-    }
   }
 }
 </style>

@@ -154,6 +154,7 @@ export default {
 
 <style lang="scss" scoped>
 .message {
-  transition: 0.33s all;
+  transition: border-color 0.33s ease, background-color 0.33s ease,
+    color 0.33s ease;
 }
 </style>

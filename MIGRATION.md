@@ -99,11 +99,11 @@ Checkpoint:
 - [x] Enforce locale key parity in CI or scripts
 
 ### 0.6 Performance and SCSS architecture (Improvement #10)
-- [ ] Move from full Bulma import to module-level imports where possible
-- [ ] Replace `transition: all` with explicit transitioned properties
-- [ ] Consolidate font loading strategy (reduce blocking font requests)
-- [ ] Add image loading/size hints for large hero assets
-- [ ] Fix ineffective scoped style selectors
+- [x] Move from full Bulma import to module-level imports where possible
+- [x] Replace `transition: all` with explicit transitioned properties
+- [x] Consolidate font loading strategy (reduce blocking font requests)
+- [x] Add image loading/size hints for large hero assets
+- [x] Fix ineffective scoped style selectors
 
 ### 0.7 Centralized navigation manifest (Improvement #2)
 - [ ] Create single navigation source (`path`, `name`, `i18nKey`, `order`, `enabled`)

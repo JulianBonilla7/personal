@@ -52,7 +52,7 @@ export default {
 .icon {
   i,
   svg {
-    transition: all 0.3s ease-out;
+    transition: transform 0.3s ease-out, color 0.3s ease-out;
     cursor: pointer;
     &:hover,
     &:focus {
