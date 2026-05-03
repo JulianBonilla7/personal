@@ -94,7 +94,9 @@
     "email": "Your email",
     "loading": "Delivering your email...",
     "empty": "Please fill the field before continuing",
-    "invalid-email": "Please fill a valid email address"
+    "invalid-email": "Please fill a valid email address",
+    "error": "Something went wrong. Please try again.",
+    "retry": "Try again"
   },
   "exit-dialog": {
     "title": "Exit screen",

@@ -44,7 +44,9 @@
     "email": "Tu email",
     "loading": "Enviando tu mensaje...",
     "empty": "Por favor diligencie el campo para continuar",
-    "invalid-email": "Por favor ingrese una dirección de correo electrónico válida"
+    "invalid-email": "Por favor ingrese una dirección de correo electrónico válida",
+    "error": "Algo salió mal. Por favor, inténtalo de nuevo.",
+    "retry": "Intentar de nuevo"
   },
   "jobs": {
     "everfi": "Implementación de un framework común de componentes UI reusables y accesibles y personalización de sus estilos usando temas construidos en SASS. Desarrollo de cursos educativos online con requerimientos específicos de diseño y funcionalidades.",

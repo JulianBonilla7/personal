@@ -15,6 +15,23 @@
     "welcome": "Bem-vindos a minha pagina!",
     "description": "Desenvolvedor de software residente na Colômbia. Apoiador de trabalho remoto com 4+ anos de experiência trabalhando com equipes ágeis em todo o mundo. Especialista em JavaScript e front-end. Fanático por viagens e amante da comida."
   },
+  "contact": {
+    "title": "Vamos conversar",
+    "subtitle": "Preencha este formulário para colaborações, oportunidades de trabalho ou apenas para dizer olá.",
+    "description": "Você também pode me enviar um {email} ou se conectar comigo usando os links no rodapé da página.",
+    "email-link": "e-mail",
+    "thanks": "Obrigado! Entraremos em contato.",
+    "reset": "Enviar uma nova mensagem",
+    "subject": "Como posso te ajudar?",
+    "details": "Adicione mais detalhes...",
+    "name": "Seu nome",
+    "email": "Seu e-mail",
+    "loading": "Enviando sua mensagem...",
+    "empty": "Por favor, preencha o campo antes de continuar",
+    "invalid-email": "Por favor, insira um endereço de e-mail válido",
+    "error": "Algo deu errado. Por favor, tente novamente.",
+    "retry": "Tentar novamente"
+  },
   "about": {
     "title": "More about me",
     "description": "Born and raised in Colombia, I've been working remotely as a software engineer since 2016 for local and international companies with agile teams following good practices guidelines.\n\nMy focus is in front-end development and JavaScript stack while doing some bits on back-end as well. Besides web development, I'd like to work on videogame development, artificial intelligence and mentoring aspiring developers.\n\nI'm currently available for freelance work. If you have a project or just want to know more about me, {cv} or get in touch.",

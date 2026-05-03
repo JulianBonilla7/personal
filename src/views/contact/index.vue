@@ -33,7 +33,10 @@
       <div class="column">
         <article class="message" :class="valid ? 'is-primary' : 'is-danger'">
           <div class="message-body">
+            <!--FORM-->
             <StepForm
+              v-if="!submitError"
+              :key="formKey"
               honeypot
               :questions="questions"
               @form:submit="submitContactForm"
@@ -41,12 +44,21 @@
             >
               <span>{{ $t("contact.thanks") }}</span>
             </StepForm>
-            <!--LOADING MESSAGE-->
+            <!--LOADING STATE-->
             <div v-if="loading">
               <p class="mb-3 is-family-secondary">
                 {{ $t("contact.loading") }}
               </p>
               <button class="button is-loading is-text is-large"></button>
+            </div>
+            <!--ERROR STATE-->
+            <div v-if="submitError">
+              <p class="mb-3 is-family-secondary has-text-danger-light">
+                {{ $t("contact.error") }}
+              </p>
+              <button class="button is-text" @click="retrySubmission">
+                {{ $t("contact.retry") }}
+              </button>
             </div>
           </div>
         </article>
@@ -57,9 +69,12 @@
 
 <script>
 import * as axios from "axios";
+import {
+  FORMSPREE_ENDPOINT,
+  FIELD_MAX_LENGTHS,
+} from "@/shared/constants/config";
 
 import StepForm from "@/components/ui/StepForm.vue";
-// import DataService from "@/shared/services/data.service.js";
 
 export default {
   name: "ContactPage",
@@ -73,40 +88,44 @@ export default {
     onValidate(isValid) {
       this.valid = isValid;
     },
-    sendEmail(data) {
-      this.loading = true;
-      data = data || this.getFormData();
-      axios
-        .post(this.formURL, data)
-        .then((response) => this.resetForm(response))
-        .catch((error) => this.onError(error));
+    _http(url, data) {
+      return axios.post(url, data);
     },
-    getFormData() {
-      return {
-        name: this.name,
-        email: this.email,
-        _subject: `${this.subject} | jbonil.la `,
-        message: this.message,
+    async sendEmail(rawData) {
+      const trimField = (val, max) =>
+        typeof val === "string" ? val.trim().slice(0, max) : val;
+
+      const data = {
+        ...rawData,
+        name: trimField(rawData.name, FIELD_MAX_LENGTHS.name),
+        email: trimField(rawData.email, FIELD_MAX_LENGTHS.email),
+        message: trimField(rawData.message, FIELD_MAX_LENGTHS.message),
+        _subject: trimField(rawData._subject, FIELD_MAX_LENGTHS.subject),
       };
+
+      this.loading = true;
+      this.submitError = false;
+      try {
+        await this._http(this.formURL, data);
+      } catch (err) {
+        void err;
+        this.submitError = true;
+      } finally {
+        this.loading = false;
+      }
     },
-    resetForm(response) {
-      void response;
-      this.name = "";
-      this.email = "";
-      this.message = "";
-      this.loading = false;
-      //i redirect my app to '/success' route once payload completed.
-      // this.$router.push({ path: "/" });
-    },
-    onError(error) {
-      void error;
+    retrySubmission() {
+      this.submitError = false;
+      this.formKey += 1;
     },
   },
   data() {
     return {
-      formURL: "https://formspree.io/f/mrgoldep",
+      formURL: FORMSPREE_ENDPOINT,
       loading: false,
       valid: true,
+      submitError: false,
+      formKey: 0,
       email: "mailto:jfbonillago@gmail.com",
       questions: [
         {

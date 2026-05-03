@@ -87,11 +87,11 @@ Checkpoint:
 - [x] Document child component event contracts
 
 ### 0.4 Contact flow resilience (Improvement #8)
-- [ ] Move Formspree endpoint to config/constant
-- [ ] Use `try/catch/finally` to always reset loading state
-- [ ] Add localized user-visible error/success messages and retry path
-- [ ] Add baseline input hardening (trim, length constraints)
-- [ ] Guard locale env parsing with safe defaults
+- [x] Move Formspree endpoint to config/constant
+- [x] Use `try/catch/finally` to always reset loading state
+- [x] Add localized user-visible error/success messages and retry path
+- [x] Add baseline input hardening (trim, length constraints)
+- [x] Guard locale env parsing with safe defaults
 
 ### 0.5 i18n parity (Improvement #9)
 - [ ] Fill missing Portuguese namespaces/keys
