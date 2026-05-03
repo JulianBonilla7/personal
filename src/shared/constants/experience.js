@@ -1,10 +1,18 @@
 const experience = [
   {
+    role: "jobs.webui",
+    companyName: "Globant",
+    companyURL: "https://www.globant.com",
+    startDate: "04/2021",
+    endDate: "",
+    description: "jobs.globant",
+  },
+  {
     role: "jobs.front",
     companyName: "EverFi",
     companyURL: "https://everfi.com/",
     startDate: "06/2018",
-    endDate: "",
+    endDate: "11/2021",
     description: "jobs.everfi",
   },
   {

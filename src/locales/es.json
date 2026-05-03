@@ -51,8 +51,10 @@
     "cartago": "Desarrollo de una aplicación web en AngularJS para brindar una interfaz intuitiva de gestión masiva de documentos integrada en soluciones empresariales.",
     "victory": "Conversión de 300+ juegos educativos basados en Flash a tecnologías de HTML5 y JavaScript.",
     "swapps": "Asegurar que la experiencia de usuario se refleje en los diseño e implementarlos en código HTML, así como desarrollar elementos visuales y funcionales con los que el usuario interactúa a través de la aplicación. Experiencia en proyectos desarrollados con una amplia gama de tecnologías: Django, Wordpress, Ionic, AngularJS, Vue.",
+    "globant": "Place Globant experience details here",
     "front": "Desarrollador front-end",
-    "js": "Desarrollador JavaScript"
+    "js": "Desarrollador JavaScript",
+    "webui": "Desarrollador Web UI"
   },
   "exit-dialog": {
     "title": "Exit screen",
