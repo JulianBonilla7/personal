@@ -1,11 +1,16 @@
 <template>
   <div class="collapse-container">
-    <a class="has-text-info-light fancy block" @click="toggle">
+    <button
+      type="button"
+      class="has-text-info-light fancy block"
+      :aria-expanded="String(open)"
+      @click="toggle"
+    >
       <span class="content is-flex is-align-items-center">
         <font-awesome-icon class="mr-2" :icon="icon"></font-awesome-icon>
         {{ label }}
       </span>
-    </a>
+    </button>
     <transition name="slide-up">
       <slot v-if="open"></slot>
     </transition>

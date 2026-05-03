@@ -6,7 +6,12 @@
     animation="scale"
     aria="describedby"
   >
-    <span slot="trigger" class="icon is-large">
+    <span
+      slot="trigger"
+      class="icon is-large"
+      tabindex="0"
+      :aria-label="$t('skills.' + text)"
+    >
       <font-awesome-icon
         v-if="type === 'fa'"
         :icon="icon"

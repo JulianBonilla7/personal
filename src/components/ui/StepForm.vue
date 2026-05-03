@@ -3,7 +3,6 @@
     id="theForm"
     class="simform"
     autocomplete="off"
-    @keydown="disableTab"
     :class="{ 'show-next': isAnimating }"
   >
     <div class="simform-inner" :class="{ hide: submitted }">
@@ -178,13 +177,6 @@ export default {
       }
     },
     clearError() {},
-    // ACCESSIBILITY CONCERNS ABOUT THIS ONE
-    disableTab(e) {
-      if (e.key !== "Tab") {
-        return false;
-      }
-      e.preventDefault();
-    },
   },
   updated() {},
 

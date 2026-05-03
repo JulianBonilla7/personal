@@ -75,10 +75,10 @@ Checkpoint:
 - [x] Remove debug logging leftovers
 
 ### 0.2 Accessibility fixes (Improvement #6)
-- [ ] Replace clickable non-navigation anchors with buttons in collapsible controls
-- [ ] Make burger menu `aria-expanded` reactive and set `aria-controls`
-- [ ] Remove Tab suppression in StepForm and restore native keyboard flow
-- [ ] Make tooltip triggers keyboard-focusable and properly labeled
+- [x] Replace clickable non-navigation anchors with buttons in collapsible controls
+- [x] Make burger menu `aria-expanded` reactive and set `aria-controls`
+- [x] Remove Tab suppression in StepForm and restore native keyboard flow
+- [x] Make tooltip triggers keyboard-focusable and properly labeled
 
 ### 0.3 Component API contracts (Improvement #7)
 - [ ] Add validators for structured props in timeline/form/tooltip components

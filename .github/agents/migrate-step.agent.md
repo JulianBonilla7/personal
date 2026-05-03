@@ -15,9 +15,10 @@ You are an agent that executes a single step of the Vue 3 migration plan for the
 
 ## Starting Every Step
 
-1. Read [MIGRATION.md](../../MIGRATION.md) to locate the tasks for the requested step.
-2. Check which tasks already have `[x]` — skip those entirely.
-3. If all tasks in the step are already `[x]`, report completion and stop.
+1. Read [MIGRATION.md](../../MIGRATION.md).
+2. If a specific step was requested, locate that step. Otherwise, find the first step that has any unchecked tasks (`- [ ]`) — that is the step to execute.
+3. Check which tasks already have `[x]` — skip those entirely.
+4. If all tasks in the identified step are already `[x]`, report completion and stop.
 
 ## Workflow (follow in order, do not skip steps)
 
@@ -61,9 +62,13 @@ pnpm run lint
 Fix all lint violations before continuing.
 
 ### Step 5 — Code review
-Invoke the `code-reviewer` subagent. Pass it the list of files changed in this step. Apply all `MUST FIX` and `SHOULD FIX` items. `SUGGESTION` items are optional — use your judgement.
+Invoke the `code-reviewer` subagent. Pass it the list of files changed in this step.
 
-After applying feedback, re-run `pnpm run test:unit` and `pnpm run lint` to confirm still green.
+**Always include the full code review output in your final report** — even if it is only a "LOOKS GOOD" result with no issues. This confirms the review ran.
+
+Apply all `MUST FIX` and `SHOULD FIX` items. `SUGGESTION` items are optional — use your judgement.
+
+After applying any feedback, re-run `pnpm run test:unit` and `pnpm run lint` to confirm still green.
 
 ### Step 6 — Commit
 The `PreToolUse` hook will automatically run Prettier on all changed files and re-stage them before the commit executes. Do not run Prettier manually.
