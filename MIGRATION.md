@@ -115,9 +115,9 @@ Checkpoint:
 - [x] Consume constants directly in About flow (avoid unnecessary local copies)
 
 ### 0.9 Naming normalization
-- [ ] Normalize route naming conventions
-- [ ] Ensure consistent component naming metadata
-- [ ] Standardize view naming pattern
+- [x] Normalize route naming conventions
+- [x] Ensure consistent component naming metadata
+- [x] Standardize view naming pattern
 
 ### 0.10 Vue 3 template compatibility prep
 - [ ] Replace old slot syntax (`slot="trigger"`) with named slot syntax

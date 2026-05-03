@@ -32,7 +32,7 @@ export const NAV_MANIFEST = [
   },
   {
     path: "/contact",
-    name: "contact",
+    name: "Contact",
     i18nKey: "menu.contact",
     icon: "envelope",
     order: 3,

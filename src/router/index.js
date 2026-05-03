@@ -1,6 +1,6 @@
 import Vue from "vue";
 import VueRouter from "vue-router";
-import PageNotFound from "@/views/not-found";
+import NotFoundPage from "@/views/not-found";
 import { NAV_MANIFEST } from "@/shared/constants/navigation";
 
 Vue.use(VueRouter);
@@ -14,7 +14,7 @@ const routes = [
   })),
   {
     path: "*",
-    component: PageNotFound,
+    component: NotFoundPage,
   },
 ];
 
