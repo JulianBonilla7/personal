@@ -49,3 +49,14 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+button.fancy {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+}
+</style>

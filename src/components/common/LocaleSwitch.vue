@@ -27,7 +27,7 @@ export default {
   name: "LocaleSwitch",
   data() {
     return {
-      langs: process.env.VUE_APP_I18N_SUPPORTED_LOCALE.split(","),
+      langs: (process.env.VUE_APP_I18N_SUPPORTED_LOCALE || "en").split(","),
     };
   },
   methods: {
