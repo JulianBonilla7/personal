@@ -119,11 +119,9 @@ export default {
       this.focused = true;
     },
     onSubmit() {
-      console.log("submit handler");
       this.$emit("form:submit", new FormData(this.$el));
     },
     onTransitionEnd() {
-      console.log("transition ended");
       // progress.removeEventListener('transitionend', )
       if (!this.submitted) {
         this.isAnimating = false;
@@ -141,9 +139,7 @@ export default {
         // do something
         this.isAnimating = true;
         this.current += 1;
-        console.log("next question...");
       } else {
-        console.log("there are no more questions");
         this.submitted = true;
         this.submit();
       }
@@ -188,14 +184,10 @@ export default {
         return false;
       }
       e.preventDefault();
-      console.log("disabling tab", e);
     },
   },
-  updated() {
-    if (this.isAnimating) {
-      console.log("boo");
-    }
-  },
+  updated() {},
+
   mounted() {
     document.addEventListener("keydown", (e) => {
       if (e.key === "Enter") {

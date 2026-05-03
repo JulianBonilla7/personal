@@ -66,13 +66,13 @@ Checkpoint:
 - [x] `pnpm run serve`, `pnpm run build`, and `pnpm run test:unit` all succeed
 
 ### 0.1 Dead code removal
-- [ ] Delete `src/components/HelloWorld.vue`
-- [ ] Delete `src/components/HelloI18n.vue`
-- [ ] Delete `src/components/common/TimelineBar.vue`
-- [ ] Delete `src/components/common/TimelineVertical.vue`
-- [ ] Delete `tests/unit/example.spec.js`
-- [ ] Remove empty `src/store/index.js` and store wiring from bootstrap
-- [ ] Remove debug logging leftovers
+- [x] Delete `src/components/HelloWorld.vue`
+- [x] Delete `src/components/HelloI18n.vue`
+- [x] Delete `src/components/common/TimelineBar.vue`
+- [x] Delete `src/components/common/TimelineVertical.vue`
+- [x] Delete `tests/unit/example.spec.js`
+- [x] Remove empty `src/store/index.js` and store wiring from bootstrap
+- [x] Remove debug logging leftovers
 
 ### 0.2 Accessibility fixes (Improvement #6)
 - [ ] Replace clickable non-navigation anchors with buttons in collapsible controls

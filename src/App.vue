@@ -35,7 +35,7 @@ export default {
   },
   methods: {
     onSwipe(direction) {
-      console.log("swipe", direction);
+      void direction;
     },
   },
   watch: {

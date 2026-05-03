@@ -90,7 +90,7 @@ export default {
       };
     },
     resetForm(response) {
-      console.log(response);
+      void response;
       this.name = "";
       this.email = "";
       this.message = "";
@@ -99,10 +99,7 @@ export default {
       // this.$router.push({ path: "/" });
     },
     onError(error) {
-      if (error.response) {
-        // eslint-disable-next-line no-alert
-        console.log(error.response.data); // => the response payload
-      }
+      void error;
     },
   },
   data() {
