@@ -107,6 +107,7 @@ export default {
       this.submitError = false;
       try {
         await this._http(this.formURL, data);
+        this.formKey += 1;
       } catch (err) {
         void err;
         this.submitError = true;

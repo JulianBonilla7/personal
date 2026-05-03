@@ -60,7 +60,9 @@
     <!-- /simform-inner -->
     <span class="final-message" :class="{ show: submitted }">
       <slot></slot>
-      <button class="button is-text">Reset {{ $t("common.reset") }}</button>
+      <button class="button is-text" @click.prevent="reset">
+        {{ $t("common.reset") }}
+      </button>
     </span>
   </form>
 </template>
@@ -197,6 +199,14 @@ export default {
       }
     },
     clearError() {},
+    reset() {
+      this.current = 0;
+      this.focused = false;
+      this.invalid = false;
+      this.isAnimating = false;
+      this.submitted = false;
+      this.error = "";
+    },
   },
   updated() {},
 
