@@ -71,6 +71,11 @@ import * as EmailValidator from "email-validator";
 
 export default {
   name: "StepForm",
+  /**
+   * Emitted events:
+   *   form:submit   — { [name: string]: string }  one entry per question, keyed by question.name
+   *   form:validate — boolean                     true when the current answer passes validation
+   */
   components: {
     VNumber,
   },
@@ -78,6 +83,15 @@ export default {
     questions: {
       type: Array,
       default: () => [],
+      validator(value) {
+        return value.every(
+          (q) =>
+            typeof q.name === "string" &&
+            q.name.length > 0 &&
+            typeof q.label === "string" &&
+            q.label.length > 0
+        );
+      },
     },
     honeypot: {
       type: Boolean,
@@ -118,7 +132,13 @@ export default {
       this.focused = true;
     },
     onSubmit() {
-      this.$emit("form:submit", new FormData(this.$el));
+      const payload = {};
+      this.questions.forEach((question) => {
+        const input = this.$el.querySelector(`[name="${question.name}"]`);
+        if (input) payload[question.name] = input.value;
+      });
+      // emits: form:submit — { [name: string]: string }
+      this.$emit("form:submit", payload);
     },
     onTransitionEnd() {
       // progress.removeEventListener('transitionend', )

@@ -23,11 +23,11 @@ export default {
   props: {
     show: {
       type: String,
-      default: "",
+      required: true,
     },
     hide: {
       type: String,
-      default: "",
+      required: true,
     },
   },
   computed: {

@@ -25,6 +25,7 @@
 <script>
 export default {
   name: "IconTooltip",
+  // emits: none — display-only component
   props: {
     size: {
       type: String,
@@ -37,14 +38,11 @@ export default {
     type: {
       type: String,
       default: "devicon",
+      validator: (value) => ["fa", "devicon"].includes(value),
     },
     icon: {
+      type: [String, Array, Object],
       required: true,
-    },
-  },
-  computed: {
-    locale() {
-      return this.key;
     },
   },
 };

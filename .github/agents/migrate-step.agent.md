@@ -75,15 +75,24 @@ The `PreToolUse` hook will automatically run Prettier on all changed files and r
 
 First, update MIGRATION.md — flip every task you completed from `- [ ]` to `- [x]`.
 
-Then commit everything:
+Then commit everything using a multi-line message:
 ```
-git add -A && git commit -m "<short message>"
+git add -A && git commit -m "<type>(phase-X.Y): <short description>" -m "- file.ext: reason for change\n- file2.ext: reason for change"
 ```
 
-**Commit message rules:**
-- Present tense, imperative mood ("Remove dead components", not "Removed")
-- 50 characters or fewer
-- Scoped to this step only (e.g. "Phase 0.1: remove dead components")
+**Commit message rules — Conventional Commits format:**
+
+Subject line (first `-m`):
+- Format: `<type>(phase-X.Y): <description>`
+- Type must be one of: `feat`, `fix`, `refactor`, `test`, `chore`, `style`, `docs`
+- Description: present tense, imperative mood ("remove dead components", not "removed")
+- Subject line 72 characters or fewer
+- Examples: `refactor(phase-0.1): remove dead components`, `fix(phase-0.2): restore keyboard navigation`
+
+Body (second `-m`):
+- A bulleted list, one bullet per file changed
+- Format: `- path/to/file.ext: short reason for the change`
+- Cover every file changed in the step (source, tests, config, MIGRATION.md)
 - Never combine multiple steps in one commit
 
 ## Hard Rules

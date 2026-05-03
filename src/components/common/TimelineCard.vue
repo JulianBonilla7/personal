@@ -66,6 +66,15 @@ export default {
     items: {
       type: Array,
       default: () => [],
+      validator(value) {
+        return value.every(
+          (item) =>
+            typeof item.companyName === "string" &&
+            typeof item.role === "string" &&
+            typeof item.description === "string" &&
+            typeof item.startDate === "string"
+        );
+      },
     },
   },
 };

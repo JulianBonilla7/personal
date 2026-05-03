@@ -81,10 +81,10 @@ Checkpoint:
 - [x] Make tooltip triggers keyboard-focusable and properly labeled
 
 ### 0.3 Component API contracts (Improvement #7)
-- [ ] Add validators for structured props in timeline/form/tooltip components
-- [ ] Fix broken computed references in tooltip component
-- [ ] Normalize emitted payload contracts (typed object over implicit FormData coupling)
-- [ ] Document child component event contracts
+- [x] Add validators for structured props in timeline/form/tooltip components
+- [x] Fix broken computed references in tooltip component
+- [x] Normalize emitted payload contracts (typed object over implicit FormData coupling)
+- [x] Document child component event contracts
 
 ### 0.4 Contact flow resilience (Improvement #8)
 - [ ] Move Formspree endpoint to config/constant
