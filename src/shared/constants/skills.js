@@ -1,5 +1,6 @@
 const skills = [
   {
+    id: "daily",
     level: "daily",
     items: [
       {
@@ -46,6 +47,7 @@ const skills = [
     ],
   },
   {
+    id: "frequent",
     level: "frequent",
     items: [
       { key: "npm", icon: "devicon-npm-original-wordmark" },
@@ -60,6 +62,7 @@ const skills = [
     ],
   },
   {
+    id: "basic",
     level: "basic",
     items: [
       { key: "go", icon: "devicon-go-plain" },
@@ -73,6 +76,7 @@ const skills = [
     ],
   },
   {
+    id: "interests",
     level: "interests",
     items: [
       { key: "aws", icon: "devicon-amazonwebservices-original" },

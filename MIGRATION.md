@@ -111,8 +111,8 @@ Checkpoint:
 - [x] Reserve manifest schema for future features without implementing disabled entries
 
 ### 0.8 Normalized content schemas (Improvement #3)
-- [ ] Add stable IDs to experience and skills data
-- [ ] Consume constants directly in About flow (avoid unnecessary local copies)
+- [x] Add stable IDs to experience and skills data
+- [x] Consume constants directly in About flow (avoid unnecessary local copies)
 
 ### 0.9 Naming normalization
 - [ ] Normalize route naming conventions

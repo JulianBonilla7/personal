@@ -1,5 +1,6 @@
 const experience = [
   {
+    id: "globant",
     role: "jobs.webui",
     companyName: "Globant",
     companyURL: "https://www.globant.com",
@@ -8,6 +9,7 @@ const experience = [
     description: "jobs.globant",
   },
   {
+    id: "everfi",
     role: "jobs.front",
     companyName: "EverFi",
     companyURL: "https://everfi.com/",
@@ -16,6 +18,7 @@ const experience = [
     description: "jobs.everfi",
   },
   {
+    id: "cartago",
     role: "jobs.js",
     companyName: "Cartago Software",
     companyURL: "https://cartago.com/",
@@ -24,6 +27,7 @@ const experience = [
     description: "jobs.cartago",
   },
   {
+    id: "victory",
     role: "jobs.js",
     companyName: "Victory Productions",
     companyURL: "https://victoryprd.com/",
@@ -32,6 +36,7 @@ const experience = [
     description: "jobs.victory",
   },
   {
+    id: "swapps",
     role: "jobs.front",
     companyName: "Swapps",
     companyURL: "https://swapps.com/",

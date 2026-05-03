@@ -40,7 +40,7 @@
         </h3>
         <dl class="skills">
           <template v-for="category in skills">
-            <div class="block" :key="category.level">
+            <div class="block" :key="category.id">
               <dt class="is-size-6">
                 <span>
                   {{ $t(`about.${category.level}`) }}
@@ -89,13 +89,13 @@ export default {
     IconTooltip,
     Timeline,
   },
-  data() {
-    return {
-      experience: experience,
-      skills: skills,
-    };
-  },
   computed: {
+    experience() {
+      return experience;
+    },
+    skills() {
+      return skills;
+    },
     url() {
       const resumeEn =
         "https://drive.google.com/file/d/19D7D-ZwgO9eULpD8FXgfsn-H_ZZQNOz6/view?usp=sharing";

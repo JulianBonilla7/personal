@@ -4,7 +4,7 @@
       <li
         class="vtl__entry"
         v-for="(item, index) in items"
-        :key="item.companyName"
+        :key="item.id || item.companyName"
       >
         <input
           v-model="picked"
