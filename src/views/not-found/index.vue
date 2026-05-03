@@ -4,7 +4,7 @@
       <span class="icon">
         <font-awesome-icon icon="exclamation-triangle" />
       </span>
-      <span class="title">These aren't the bits you're looking for</span>
+      <span class="title">{{ $t("not-found.title") }}</span>
     </div>
   </div>
 </template>

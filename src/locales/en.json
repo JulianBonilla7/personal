@@ -81,6 +81,9 @@
     "js": "JavaScript developer",
     "webui": "Web UI developer"
   },
+  "not-found": {
+    "title": "These aren't the bits you're looking for"
+  },
   "contact": {
     "title": "Let's talk",
     "subtitle": "Fill out this form for collaborations, job opportunities or just to say hi. I promise I don't bite - not so sure about my dog!",

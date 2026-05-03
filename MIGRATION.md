@@ -94,9 +94,9 @@ Checkpoint:
 - [x] Guard locale env parsing with safe defaults
 
 ### 0.5 i18n parity (Improvement #9)
-- [ ] Fill missing Portuguese namespaces/keys
-- [ ] Localize hardcoded Not Found view strings
-- [ ] Enforce locale key parity in CI or scripts
+- [x] Fill missing Portuguese namespaces/keys
+- [x] Localize hardcoded Not Found view strings
+- [x] Enforce locale key parity in CI or scripts
 
 ### 0.6 Performance and SCSS architecture (Improvement #10)
 - [ ] Move from full Bulma import to module-level imports where possible

@@ -7,6 +7,46 @@
     "less": "Mostrar menos",
     "reset": "Enviar nuevo mensaje"
   },
+  "lang": {
+    "en": "Inglés",
+    "es": "Español",
+    "pt": "Português"
+  },
+  "skills": {
+    "js": "JavaScript",
+    "html5": "HTML5",
+    "css": "CSS3",
+    "sass": "SASS",
+    "git": "Git",
+    "jira": "JIRA",
+    "backbone": "Backbone.js",
+    "vscode": "VS Code",
+    "handlebars": "Handlebars",
+    "yarn": "Yarn",
+    "npm": "NPM",
+    "angularjs": "AngularJS",
+    "django": "Django",
+    "python": "Python",
+    "bootstrap": "Bootstrap",
+    "firefox": "Mozilla Firefox",
+    "gulp": "Gulp",
+    "linux": "Linux",
+    "wordpress": "WordPress",
+    "go": "Go",
+    "react": "React",
+    "vue": "Vue.js",
+    "node": "Node.js",
+    "mongodb": "MongoDB",
+    "postgres": "PostgreSQL",
+    "photoshop": "Adobe Photoshop",
+    "webpack": "Webpack",
+    "aws": "Amazon Web Services",
+    "d3": "D3.js",
+    "ts": "TypeScript",
+    "express": "Express",
+    "jasmine": "Jasmine",
+    "mocha": "Mocha"
+  },
   "menu": {
     "home": "Inicio",
     "about": "Sobre mí",
@@ -30,6 +70,9 @@
     "frequent": "Frecuente",
     "basic": "Básico",
     "interests": "Intereses"
+  },
+  "not-found": {
+    "title": "No son los bits que estás buscando"
   },
   "contact": {
     "title": "Hablemos.",
