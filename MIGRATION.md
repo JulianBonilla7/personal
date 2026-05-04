@@ -124,31 +124,31 @@ Checkpoint:
 - [x] Move `key` to `<template v-for>` wrapper where required
 - [x] Remove deprecated router-link `tag` usage pattern
 
-## Phase 1 - Core Framework Upgrade
+## Phase 1 - Core Framework Upgrade ✅
 
 Goal: compile and run on Vue 3 with current behavior preserved.
 
-- [ ] Upgrade `vue` from 2.6.x to 3.x
-- [ ] Replace `vue-template-compiler` with `@vue/compiler-sfc`
-- [ ] Rewrite app bootstrap to `createApp(App)` + `app.use(...)` + `app.mount(...)`
-- [ ] Remove Vue 2 global API usage (`Vue.use`, `Vue.component` in old style)
-- [ ] Upgrade `vue-router` to 4.x (`createRouter`, `createWebHistory`)
-- [ ] Replace catch-all route `*` with `/:pathMatch(.*)*`
-- [ ] Upgrade `vue-i18n` 8.x to 9.x using `legacy: true` initially
-- [ ] Remove Vuex entirely (no replacement needed)
+- [x] Upgrade `vue` from 2.6.x to 3.x
+- [x] Replace `vue-template-compiler` with `@vue/compiler-sfc`
+- [x] Rewrite app bootstrap to `createApp(App)` + `app.use(...)` + `app.mount(...)`
+- [x] Remove Vue 2 global API usage (`Vue.use`, `Vue.component` in old style)
+- [x] Upgrade `vue-router` to 4.x (`createRouter`, `createWebHistory`)
+- [x] Replace catch-all route `*` with `/:pathMatch(.*)*`
+- [x] Upgrade `vue-i18n` 8.x to 9.x using `legacy: true` initially
+- [x] Remove Vuex entirely (no replacement needed)
 
 Checkpoint:
-- [ ] Home/About/Contact/NotFound all render and route transitions still work
-- [ ] Locale switching remains functional
+- [x] Home/About/Contact/NotFound all render and route transitions still work
+- [x] Locale switching remains functional
 
 ## Phase 2 - Plugin Ecosystem Upgrade
 
 Goal: restore third-party feature parity under Vue 3.
 
-- [ ] Upgrade `@fortawesome/vue-fontawesome` to Vue 3-compatible major
+- [ ] Upgrade `@fortawesome/vue-fontawesome` to Vue 3-compatible major (requires fontawesome-svg-core v6 + free-*-icons v6)
 - [ ] Upgrade/replace `vue-tippy` with Vue 3-compatible tooltip solution
 - [ ] Replace `vue2-touch-events` with Vue 3-compatible alternative
-- [ ] Verify Vue 3 compatibility for `@maxflex/v-number` and replace if needed
+- [x] Remove `@maxflex/v-number` (removed in Phase 1)
 - [ ] Update SCSS loader config (`prependData` -> `additionalData` if required)
 
 Checkpoint:
