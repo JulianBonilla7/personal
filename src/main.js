@@ -1,23 +1,13 @@
-import Vue from "vue";
+import { createApp } from "vue";
 import App from "./App.vue";
 import router from "./router";
 import i18n from "./i18n";
 
 import "@/shared/config/fa.js";
-import VueTippy, { TippyComponent } from "vue-tippy";
-import Vue2TouchEvents from "vue2-touch-events";
 
-Vue.use(Vue2TouchEvents, {
-  disableClick: true,
-});
-Vue.use(VueTippy);
+// vue-tippy and vue2-touch-events are upgraded in Phase 2
 
-Vue.component("TippyComponent", TippyComponent);
-
-Vue.config.productionTip = false;
-
-new Vue({
-  router,
-  i18n,
-  render: (h) => h(App),
-}).$mount("#app");
+const app = createApp(App);
+app.use(router);
+app.use(i18n);
+app.mount("#app");

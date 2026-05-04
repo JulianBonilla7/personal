@@ -1,16 +1,14 @@
 <template>
-  <div
-    id="app"
-    class="hero is-fullheight is-dark is-bold"
-    v-touch:swipe="onSwipe"
-  >
+  <div id="app" class="hero is-fullheight is-dark is-bold">
     <header class="hero-head">
       <AppHeader />
     </header>
     <main class="hero-body">
-      <transition :name="transitionName" mode="out-in">
-        <router-view />
-      </transition>
+      <router-view v-slot="{ Component }">
+        <transition :name="transitionName" mode="out-in">
+          <component :is="Component" />
+        </transition>
+      </router-view>
     </main>
     <footer class="hero-foot">
       <SocialMedia />
@@ -32,11 +30,6 @@ export default {
     return {
       transitionName: "slide",
     };
-  },
-  methods: {
-    onSwipe(direction) {
-      void direction;
-    },
   },
   watch: {
     $route(to, from) {

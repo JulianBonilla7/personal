@@ -14,11 +14,16 @@ const sampleData = {
 };
 
 function mountContact(httpOverride) {
-  return shallowMount(ContactPage, {
-    stubs: { StepForm: true, i18n: true },
-    mocks: { $t: (key) => key },
-    ...(httpOverride ? { methods: { _http: httpOverride } } : {}),
+  const wrapper = shallowMount(ContactPage, {
+    global: {
+      stubs: { StepForm: true, "i18n-t": true },
+      mocks: { $t: (key) => key },
+    },
   });
+  if (httpOverride) {
+    wrapper.vm._http = httpOverride;
+  }
+  return wrapper;
 }
 
 // ── Formspree URL ──────────────────────────────────────────────────────────────

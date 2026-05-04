@@ -28,7 +28,7 @@ describe("BurgerMenu", () => {
 
   it("sets aria-controls to the target prop value", () => {
     const wrapper = shallowMount(BurgerMenu, {
-      propsData: { target: "nav-menu" },
+      props: { target: "nav-menu" },
     });
     expect(wrapper.attributes("aria-controls")).to.equal("nav-menu");
   });

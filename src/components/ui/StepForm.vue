@@ -46,9 +46,7 @@
 
         <div class="sf-progress" :style="{ width: progressSize }"></div>
         <span class="sf-number is-unselectable">
-          <span class="number-current">
-            <v-number v-model="stepCount"></v-number>
-          </span>
+          <span class="number-current">{{ stepCount }}</span>
           <span class="number-total">{{ totalQuestions }}</span>
         </span>
         <span class="error-message" :class="{ show: invalid }">
@@ -68,7 +66,6 @@
 </template>
 
 <script>
-import { VNumber } from "@maxflex/v-number";
 import * as EmailValidator from "email-validator";
 
 export default {
@@ -78,9 +75,8 @@ export default {
    *   form:submit   — { [name: string]: string }  one entry per question, keyed by question.name
    *   form:validate — boolean                     true when the current answer passes validation
    */
-  components: {
-    VNumber,
-  },
+  emits: ["form:submit", "form:validate"],
+  components: {},
   props: {
     questions: {
       type: Array,
@@ -115,7 +111,7 @@ export default {
       return (progress < 100 ? progress : 100) + "%";
     },
     localizedError() {
-      return this.$i18n.t(this.error);
+      return this.$t(this.error);
     },
   },
   data() {
@@ -211,14 +207,18 @@ export default {
   updated() {},
 
   mounted() {
-    document.addEventListener("keydown", (e) => {
+    this._onKeydown = (e) => {
       if (e.key === "Enter") {
         e.preventDefault();
         this.nextQuestion();
       }
-    });
+    };
+    document.addEventListener("keydown", this._onKeydown);
     const progressEl = this.$el.querySelector(".sf-progress");
     progressEl.addEventListener("transitionend", this.onTransitionEnd);
+  },
+  beforeUnmount() {
+    document.removeEventListener("keydown", this._onKeydown);
   },
 };
 </script>

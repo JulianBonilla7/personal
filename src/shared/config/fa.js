@@ -1,5 +1,3 @@
-import Vue from "vue";
-
 import { library } from "@fortawesome/fontawesome-svg-core";
 import {
   faExclamationTriangle,
@@ -42,4 +40,6 @@ library.add(
   faJira
 );
 
-Vue.component("font-awesome-icon", FontAwesomeIcon);
+// font-awesome-icon component registered globally in Phase 2
+// after upgrading @fortawesome/vue-fontawesome to v3
+export { FontAwesomeIcon };

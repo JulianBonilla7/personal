@@ -126,8 +126,8 @@ describe("StepForm – form:submit payload", () => {
 
   it("emits a plain object (not FormData) keyed by question names", async () => {
     const wrapper = shallowMount(StepForm, {
-      propsData: { questions },
-      mocks: { $t: (k) => k, $i18n: { t: (k) => k } },
+      props: { questions },
+      global: { mocks: { $t: (k) => k, $i18n: { t: (k) => k } } },
     });
 
     const nameInput = wrapper.find('[name="name"]');
@@ -149,8 +149,8 @@ describe("StepForm – form:submit payload", () => {
 
   it("includes every question name as a key in the payload", () => {
     const wrapper = shallowMount(StepForm, {
-      propsData: { questions },
-      mocks: { $t: (k) => k, $i18n: { t: (k) => k } },
+      props: { questions },
+      global: { mocks: { $t: (k) => k, $i18n: { t: (k) => k } } },
     });
 
     wrapper.vm.onSubmit();

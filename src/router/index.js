@@ -1,9 +1,6 @@
-import Vue from "vue";
-import VueRouter from "vue-router";
+import { createRouter, createWebHistory } from "vue-router";
 import NotFoundPage from "@/views/not-found";
 import { NAV_MANIFEST } from "@/shared/constants/navigation";
-
-Vue.use(VueRouter);
 
 const routes = [
   ...NAV_MANIFEST.filter((entry) => entry.enabled).map((entry) => ({
@@ -13,14 +10,13 @@ const routes = [
     meta: { order: entry.order },
   })),
   {
-    path: "*",
+    path: "/:pathMatch(.*)*",
     component: NotFoundPage,
   },
 ];
 
-const router = new VueRouter({
-  mode: "history",
-  base: process.env.BASE_URL,
+const router = createRouter({
+  history: createWebHistory(process.env.BASE_URL),
   routes,
 });
 

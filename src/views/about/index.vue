@@ -9,8 +9,8 @@
         </h1>
         <CollapsibleSection show="common.more" hide="common.less">
           <div class="box has-text-left has-background-dark">
-            <i18n
-              path="about.description"
+            <i18n-t
+              keypath="about.description"
               tag="p"
               class="pre-formatted is-family-secondary is-size-6 has-text-grey-light"
             >
@@ -23,7 +23,7 @@
                   <span class="content">{{ $t("about.cv") }}</span>
                 </a>
               </template>
-            </i18n>
+            </i18n-t>
           </div>
         </CollapsibleSection>
       </div>
@@ -39,8 +39,8 @@
           {{ $t("about.instructions") }}
         </h3>
         <dl class="skills">
-          <template v-for="category in skills">
-            <div class="block" :key="category.id">
+          <template v-for="category in skills" :key="category.id">
+            <div class="block">
               <dt class="is-size-6">
                 <span>
                   {{ $t(`about.${category.level}`) }}
@@ -82,9 +82,12 @@ import Timeline from "@/components/common/TimelineCard.vue";
 import experience from "@/shared/constants/experience";
 import skills from "@/shared/constants/skills";
 
+import { I18nT } from "vue-i18n";
+
 export default {
   name: "AboutPage",
   components: {
+    I18nT,
     CollapsibleSection,
     IconTooltip,
     Timeline,

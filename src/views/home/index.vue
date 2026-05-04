@@ -26,7 +26,6 @@
         </div>
         <div class="buttons has-addons is-centered">
           <router-link
-            tag="button"
             class="button is-outlined is-primary swing"
             :to="'contact'"
           >

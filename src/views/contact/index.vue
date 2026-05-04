@@ -13,9 +13,9 @@
               <p class="is-size-5 block is-family-secondary">
                 {{ $t("contact.subtitle") }}
               </p>
-              <i18n
+              <i18n-t
                 class="is-size-5 is-family-secondary"
-                path="contact.description"
+                keypath="contact.description"
                 tag="p"
               >
                 <template v-slot:email>
@@ -23,7 +23,7 @@
                     <span class="content">{{ $t("contact.email-link") }}</span>
                   </a>
                 </template>
-              </i18n>
+              </i18n-t>
             </div>
             <!-- social proof here -->
           </div>
@@ -74,11 +74,13 @@ import {
   FIELD_MAX_LENGTHS,
 } from "@/shared/constants/config";
 
+import { I18nT } from "vue-i18n";
 import StepForm from "@/components/ui/StepForm.vue";
 
 export default {
   name: "ContactPage",
   components: {
+    I18nT,
     StepForm,
   },
   methods: {
