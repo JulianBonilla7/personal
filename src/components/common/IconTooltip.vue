@@ -6,19 +6,20 @@
     animation="scale"
     aria="describedby"
   >
-    <span
-      slot="trigger"
-      class="icon is-large"
-      tabindex="0"
-      :aria-label="$t('skills.' + text)"
-    >
-      <font-awesome-icon
-        v-if="type === 'fa'"
-        :icon="icon"
-        size="2x"
-      ></font-awesome-icon>
-      <i v-else class="is-size-3" :class="icon"></i>
-    </span>
+    <template #trigger>
+      <span
+        class="icon is-large"
+        tabindex="0"
+        :aria-label="$t('skills.' + text)"
+      >
+        <font-awesome-icon
+          v-if="type === 'fa'"
+          :icon="icon"
+          size="2x"
+        ></font-awesome-icon>
+        <i v-else class="is-size-3" :class="icon"></i>
+      </span>
+    </template>
   </tippy-component>
 </template>
 

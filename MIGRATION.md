@@ -120,9 +120,9 @@ Checkpoint:
 - [x] Standardize view naming pattern
 
 ### 0.10 Vue 3 template compatibility prep
-- [ ] Replace old slot syntax (`slot="trigger"`) with named slot syntax
-- [ ] Move `key` to `<template v-for>` wrapper where required
-- [ ] Remove deprecated router-link `tag` usage pattern
+- [x] Replace old slot syntax (`slot="trigger"`) with named slot syntax
+- [x] Move `key` to `<template v-for>` wrapper where required
+- [x] Remove deprecated router-link `tag` usage pattern
 
 ## Phase 1 - Core Framework Upgrade
 
