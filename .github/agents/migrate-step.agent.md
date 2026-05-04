@@ -61,7 +61,37 @@ pnpm run lint
 ```
 Fix all lint violations before continuing.
 
-### Step 5 — Code review
+### Step 5 — Smoke check (conditional)
+
+Run a visual/functional smoke check **only** when the step introduces visual or functional changes. Use built-in browser tools (open_browser_page, screenshot_page, click_element, read_page) against the running dev server (`pnpm run serve`).
+
+**Trigger (YES):** UI component changes, styling/layout changes, routing changes, interaction behavior changes, locale display changes, rendering engine changes.
+
+**Skip (NO):** Config-only changes, dependency bumps with no UI delta, test-only additions, content schema refactors with no template change, type-system-only changes.
+
+**Per-phase reference:**
+
+| Phase | Smoke? | Reason |
+|-------|--------|--------|
+| 0.x | NO | Pre-migration hardening, no rendering change |
+| 1 | YES | Rendering engine change — all pages affected |
+| 2 | YES | Visual plugins (tooltips, icons, touch) |
+| 3 | NO | Test runner swap only |
+| 4.1 | YES | Build tooling change |
+| 4.2 | NO | Type system only, no runtime change |
+| 4.3 | NO | Adding tests, not changing UI |
+| 5.1 | YES | StepForm behavior refactor |
+| 5.2 | NO | Composable extraction, no template change |
+| 5.3 | YES | `<script setup>` conversion touches templates |
+
+**Procedure when triggered:**
+1. Ensure dev server is running
+2. Navigate to affected routes, capture screenshots
+3. Exercise affected interactions (clicks, form steps, locale switch)
+4. Show screenshots to user and **wait for explicit visual sign-off**
+5. Only proceed to Step 6 after approval
+
+### Step 6 — Code review
 Invoke the `code-reviewer` subagent. Pass it the list of files changed in this step.
 
 **Always include the full code review output in your final report** — even if it is only a "LOOKS GOOD" result with no issues. This confirms the review ran.
@@ -70,7 +100,7 @@ Apply all `MUST FIX` and `SHOULD FIX` items. `SUGGESTION` items are optional —
 
 After applying any feedback, re-run `pnpm run test:unit` and `pnpm run lint` to confirm still green.
 
-### Step 6 — Commit
+### Step 7 — Commit
 The `PreToolUse` hook will automatically run Prettier on all changed files and re-stage them before the commit executes. Do not run Prettier manually.
 
 First, update MIGRATION.md — flip every task you completed from `- [ ]` to `- [x]`.

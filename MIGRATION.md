@@ -178,19 +178,34 @@ Checkpoint:
 
 Goal: migrate from Vue CLI/webpack to Vite. Vue CLI is deprecated; Vite is the standard build pairing for Vue 3.
 
+### 4.1 Vite migration
 - [ ] Install `vite` and `@vitejs/plugin-vue`
-- [ ] Add `vite.config.js` with Vue plugin, SCSS `additionalData` global inject, and Vitest `test` block (replacing standalone `vitest.config.js`)
+- [ ] Add `vite.config.ts` with Vue plugin, SCSS `additionalData` global inject, and Vitest `test` block (replacing standalone `vitest.config.js`)
 - [ ] Replace webpack-only `require.context` patterns with `import.meta.glob`
 - [ ] Update `package.json` scripts: `serve` → `vite`, `build` → `vite build`, `test:unit` → `vitest run`
 - [ ] Remove `@vue/cli-service` and all `@vue/cli-plugin-*` dependencies
 - [ ] Remove `sass-loader` (Vite processes SCSS via the `sass` package directly)
-- [ ] Delete `babel.config.js` and `vue.config.js` (fully replaced by `vite.config.js`)
+- [ ] Delete `babel.config.js` and `vue.config.js` (fully replaced by `vite.config.ts`)
 - [ ] Migrate environment variable naming from `VUE_APP_*` to `VITE_*` where applicable
-- [ ] Delete standalone `vitest.config.js` after merging into `vite.config.js`
+- [ ] Delete standalone `vitest.config.js` after merging into `vite.config.ts`
+
+### 4.2 TypeScript introduction
+- [ ] Add `tsconfig.json` (`strict: true`, `noImplicitAny: true`, `allowJs: true`, paths alias)
+- [ ] Add `env.d.ts` for Vite client types and `.vue` module declarations
+- [ ] Convert app bootstrap files to `.ts`: `main.js` → `main.ts`, `router.js` → `router.ts`, `i18n.js` → `i18n.ts`
+- [ ] Convert shared constants to `.ts` with typed exports (`experience.ts`, `skills.ts`, `navigation.ts`, `config.ts`)
+
+### 4.3 Playwright E2E setup
+- [ ] Install `@playwright/test` and run `playwright install chromium`
+- [ ] Add `playwright.config.ts` with `webServer` auto-starting `pnpm run serve`
+- [ ] Create `tests/e2e/` with smoke tests: navigation, locale switch, collapsible, contact form steps, 404
+- [ ] Add `"test:e2e": "playwright test"` script to `package.json`
+- [ ] Add Playwright artifacts to `.gitignore`
 
 Checkpoint:
 - [ ] `pnpm run build` produces a correct bundle via Vite
 - [ ] `pnpm run test:unit` still passes after config consolidation
+- [ ] `pnpm run test:e2e` passes against dev server
 - [ ] Production deploy on Render succeeds
 - [ ] Deep links work under history-mode rewrite configuration
 
@@ -208,14 +223,27 @@ Goal: adopt modern Vue patterns incrementally.
 - [ ] Extract locale switching logic
 - [ ] Extract submit-with-loading/retry logic
 
-### 5.3 Progressive `<script setup>` adoption
-- [ ] Start with leaf/shared components
-- [ ] Move to feature components
-- [ ] Migrate views last
+### 5.3 Progressive `<script setup lang="ts">` adoption
+- [ ] Start with leaf/shared components (IconTooltip, CollapsibleSection, LocaleSwitch, BurgerMenu, SocialMedia)
+- [ ] Move to feature components (StepForm, TimelineCard, MainMenu)
+- [ ] Migrate views (Home, About, Contact, NotFound)
+- [ ] Convert App.vue
 
 Checkpoint:
-- [ ] Key components use Composition API and `<script setup>`
+- [ ] Key components use Composition API and `<script setup lang="ts">`
 - [ ] Shared composables extracted and consumed by features
+- [ ] `pnpm run build` produces zero TS errors under strict mode
+- [ ] `allowJs` can be set to `false` (all source files converted)
+
+## TypeScript Migration Decision
+
+**Strategy: strict from the start, source-only scope, merged into existing phases.**
+
+- `tsconfig.json` uses `strict: true` — no permissive transition period
+- `allowJs: true` during transition so unconverted `.js`/`.vue` files coexist
+- Tests remain in JavaScript (Vitest handles mixed JS/TS natively)
+- No separate TS-only phase — bootstrap converts in Phase 4.2, components convert in Phase 5.3 alongside `<script setup>` adoption (one touch per file)
+- Rationale: TS + Composition API + `<script setup>` fit naturally together; converting Options API to TS separately is verbose and wastes a refactor pass
 
 ## Dependency Upgrade Summary
 
@@ -235,13 +263,15 @@ Checkpoint:
 | chai | current | Remove | 3 | Replaced by Vitest built-ins |
 | @vue/test-utils | 1.x | 2.x | 3 | Vue 3 testing support |
 | vitest | n/a | Add | 3 | Test runner replacing Mocha |
-| @vue/cli-service | current | Remove | 4 | Replaced by Vite |
-| @vue/cli-plugin-* | current | Remove | 4 | Webpack-based, no longer needed |
-| babel.config.js | current | Remove | 4 | Vite handles transforms natively |
-| vue.config.js | current | Remove | 4 | Replaced by vite.config.js |
-| sass-loader | 8.x | Remove | 4 | Vite uses sass package directly |
-| vite | n/a | Add | 4 | Build tooling replacing webpack |
-| @vitejs/plugin-vue | n/a | Add | 4 | Vue 3 Vite plugin |
+| @vue/cli-service | current | Remove | 4.1 | Replaced by Vite |
+| @vue/cli-plugin-* | current | Remove | 4.1 | Webpack-based, no longer needed |
+| babel.config.js | current | Remove | 4.1 | Vite handles transforms natively |
+| vue.config.js | current | Remove | 4.1 | Replaced by vite.config.ts |
+| sass-loader | 8.x | Remove | 4.1 | Vite uses sass package directly |
+| vite | n/a | Add | 4.1 | Build tooling replacing webpack |
+| @vitejs/plugin-vue | n/a | Add | 4.1 | Vue 3 Vite plugin |
+| typescript | n/a | Add | 4.2 | Type checker |
+| @playwright/test | n/a | Add | 4.3 | E2E test runner |
 
 ## State Management Decision
 
