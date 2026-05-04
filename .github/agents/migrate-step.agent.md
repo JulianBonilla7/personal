@@ -2,7 +2,7 @@
 name: "Migration Step"
 description: "Execute a single step from MIGRATION.md: implement tasks, write tests, lint, review, format, and commit. Use when running a migration step like Phase 0.0, Phase 0.4, Phase 3, etc."
 tools: [execute, read, edit, search, agent, todo]
-agents: [code-reviewer]
+agents: [Code Reviewer]
 argument-hint: "Migration step reference (e.g. Phase 0.0, Phase 1, Phase 5.1)"
 hooks:
   PreToolUse:
@@ -32,17 +32,7 @@ Write behavioral tests using the Vitest API (`describe` / `it` / `expect`) insid
 
 | Step | Write tests? | Focus |
 |---|---|---|
-| 0.0 pnpm migration | No | Verified by commands succeeding |
-| 0.1 Dead code removal | No | Nothing behavioral after deletion |
-| 0.2 Accessibility | Light | BurgerMenu `aria-expanded` reactive binding |
-| 0.3 API contracts | Yes | Prop validators reject malformed inputs; emitted payload shape |
-| 0.4 Contact resilience | Yes | Submission success/error/loading states; Formspree URL from constant |
-| 0.5 i18n parity | Yes | Key parity guard across en.json / es.json / pt.json |
-| 0.6 SCSS / perf | No | Not unit-testable |
-| 0.7 Nav manifest | Yes | Manifest entries produce correct router records |
-| 0.8 Content schemas | Yes | About view consumes constants directly; stable IDs present |
-| 0.9 Naming | No | No behavior change |
-| 0.10 Template compat | No | No runtime behavior |
+| Phase 0.x (all complete) | Archived | No new tests needed for completed phases |
 | Phase 1–2 | Yes | Bootstrap, routing, locale switching work post-upgrade |
 | Phase 3 | Yes | Vitest behavioral tests are the Phase 3 deliverable |
 | Phase 4 | Yes | `pnpm run build` succeeds; tests still pass after config consolidation |
@@ -92,7 +82,7 @@ Run a visual/functional smoke check **only** when the step introduces visual or 
 5. Only proceed to Step 6 after approval
 
 ### Step 6 — Code review
-Invoke the `code-reviewer` subagent. Pass it the list of files changed in this step.
+Invoke the `Code Reviewer` subagent. Pass it the list of files changed in this step.
 
 **Always include the full code review output in your final report** — even if it is only a "LOOKS GOOD" result with no issues. This confirms the review ran.
 
