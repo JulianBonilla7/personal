@@ -68,19 +68,17 @@
 </template>
 
 <script>
-import * as axios from "axios";
+import axios from "axios";
 import {
   FORMSPREE_ENDPOINT,
   FIELD_MAX_LENGTHS,
 } from "@/shared/constants/config";
 
-import { I18nT } from "vue-i18n";
 import StepForm from "@/components/ui/StepForm.vue";
 
 export default {
   name: "ContactPage",
   components: {
-    I18nT,
     StepForm,
   },
   methods: {
