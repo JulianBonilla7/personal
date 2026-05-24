@@ -1,12 +1,12 @@
 import { library } from "@fortawesome/fontawesome-svg-core";
 import {
-  faExclamationTriangle,
+  faTriangleExclamation,
   faGlobe,
   faHome,
   faEnvelope,
   faBriefcase,
-  faUserCircle,
-  faFeatherAlt,
+  faCircleUser,
+  faFeatherPointed,
   faChevronRight,
   faChevronDown,
   faChevronUp,
@@ -22,17 +22,17 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 
 library.add(
-  faExclamationTriangle,
+  faTriangleExclamation,
   faGlobe,
   faHome,
   faEnvelope,
   faBriefcase,
-  faFeatherAlt,
+  faFeatherPointed,
   faChevronRight,
   faChevronDown,
   faChevronUp,
   faAngleRight,
-  faUserCircle,
+  faCircleUser,
   faGithub,
   faLinkedinIn,
   faStackOverflow,
@@ -40,6 +40,4 @@ library.add(
   faJira
 );
 
-// font-awesome-icon component registered globally in Phase 2
-// after upgrading @fortawesome/vue-fontawesome to v3
 export { FontAwesomeIcon };

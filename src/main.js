@@ -3,11 +3,13 @@ import App from "./App.vue";
 import router from "./router";
 import i18n from "./i18n";
 
-import "@/shared/config/fa.js";
-
-// vue-tippy and vue2-touch-events are upgraded in Phase 2
+import { FontAwesomeIcon } from "@/shared/config/fa.js";
+import { plugin as VueTippy } from "vue-tippy";
+import "tippy.js/animations/scale.css";
 
 const app = createApp(App);
+app.component("FontAwesomeIcon", FontAwesomeIcon);
+app.use(VueTippy);
 app.use(router);
 app.use(i18n);
 app.mount("#app");

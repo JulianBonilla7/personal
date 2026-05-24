@@ -1,26 +1,19 @@
 <template>
-  <tippy-component
+  <tippy
     :content="$t(`skills.${text}`)"
     arrow
     :delay="[300, 0]"
     animation="scale"
-    aria="describedby"
   >
-    <template #trigger>
-      <span
-        class="icon is-large"
-        tabindex="0"
-        :aria-label="$t('skills.' + text)"
-      >
-        <font-awesome-icon
-          v-if="type === 'fa'"
-          :icon="icon"
-          size="2x"
-        ></font-awesome-icon>
-        <i v-else class="is-size-3" :class="icon"></i>
-      </span>
-    </template>
-  </tippy-component>
+    <span class="icon is-large" tabindex="0" :aria-label="$t('skills.' + text)">
+      <font-awesome-icon
+        v-if="type === 'fa'"
+        :icon="icon"
+        size="2x"
+      ></font-awesome-icon>
+      <i v-else class="is-size-3" :class="icon"></i>
+    </span>
+  </tippy>
 </template>
 
 <script>
@@ -28,10 +21,6 @@ export default {
   name: "IconTooltip",
   // emits: none — display-only component
   props: {
-    size: {
-      type: String,
-      default: "large",
-    },
     text: {
       type: String,
       required: true,

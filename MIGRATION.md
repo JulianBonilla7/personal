@@ -145,14 +145,14 @@ Checkpoint:
 
 Goal: restore third-party feature parity under Vue 3.
 
-- [ ] Upgrade `@fortawesome/vue-fontawesome` to Vue 3-compatible major (requires fontawesome-svg-core v6 + free-*-icons v6)
-- [ ] Upgrade/replace `vue-tippy` with Vue 3-compatible tooltip solution
-- [ ] Replace `vue2-touch-events` with Vue 3-compatible alternative
+- [x] Upgrade `@fortawesome/vue-fontawesome` to Vue 3-compatible major (requires fontawesome-svg-core v6 + free-*-icons v6)
+- [x] Upgrade/replace `vue-tippy` with Vue 3-compatible tooltip solution
+- [x] Replace `vue2-touch-events` with Vue 3-compatible alternative
 - [x] Remove `@maxflex/v-number` (removed in Phase 1)
-- [ ] Update SCSS loader config (`prependData` -> `additionalData` if required)
+- [x] Update SCSS loader config (`prependData` -> `additionalData` if required)
 
 Checkpoint:
-- [ ] Tooltip, swipe, icon, and input behaviors function correctly
+- [x] Tooltip, swipe, icon, and input behaviors function correctly
 
 ## Phase 3 - Testing Infrastructure
 

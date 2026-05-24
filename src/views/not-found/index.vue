@@ -2,7 +2,7 @@
   <div class="container">
     <div class="not-found">
       <span class="icon">
-        <font-awesome-icon icon="exclamation-triangle" />
+        <font-awesome-icon icon="triangle-exclamation" />
       </span>
       <span class="title">{{ $t("not-found.title") }}</span>
     </div>

@@ -1,7 +1,7 @@
 ---
 name: "Migration Step"
 description: "Execute a single step from MIGRATION.md: implement tasks, write tests, lint, review, format, and commit. Use when running a migration step like Phase 0.0, Phase 0.4, Phase 3, etc."
-tools: [execute, read, edit, search, agent, todo]
+tools: [vscode/installExtension, vscode/memory, vscode/newWorkspace, vscode/resolveMemoryFileUri, vscode/runCommand, vscode/vscodeAPI, vscode/extensions, vscode/askQuestions, vscode/toolSearch, execute/runNotebookCell, execute/getTerminalOutput, execute/killTerminal, execute/sendToTerminal, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/getNotebookSummary, read/problems, read/readFile, read/viewImage, read/terminalSelection, read/terminalLastCommand, agent/runSubagent, edit/createDirectory, edit/createFile, edit/createJupyterNotebook, edit/editFiles, edit/editNotebook, edit/rename, search/codebase, search/fileSearch, search/listDirectory, search/textSearch, search/usages, web/fetch, web/githubRepo, web/githubTextSearch, browser/openBrowserPage, browser/readPage, browser/screenshotPage, browser/navigatePage, browser/clickElement, browser/dragElement, browser/hoverElement, browser/typeInPage, browser/runPlaywrightCode, browser/handleDialog, todo]
 agents: [Code Reviewer]
 argument-hint: "Migration step reference (e.g. Phase 0.0, Phase 1, Phase 5.1)"
 hooks:

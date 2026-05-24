@@ -1,6 +1,7 @@
 import { expect } from "chai";
 import { shallowMount } from "@vue/test-utils";
 import ContactPage from "@/views/contact/index.vue";
+import i18n from "@/i18n";
 import {
   FORMSPREE_ENDPOINT,
   FIELD_MAX_LENGTHS,
@@ -16,6 +17,7 @@ const sampleData = {
 function mountContact(httpOverride) {
   const wrapper = shallowMount(ContactPage, {
     global: {
+      plugins: [i18n],
       stubs: { StepForm: true, "i18n-t": true },
       mocks: { $t: (key) => key },
     },
@@ -84,6 +86,7 @@ describe("ContactPage – success state", () => {
     const wrapper = mountContact(() => Promise.resolve({ status: 200 }));
     await wrapper.vm.sendEmail({ ...sampleData });
     expect(wrapper.vm.submitError).to.be.false;
+    expect(wrapper.vm.formKey).to.equal(1);
   });
 });
 
