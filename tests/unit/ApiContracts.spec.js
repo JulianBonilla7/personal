@@ -83,40 +83,11 @@ describe("TimelineCard – items prop validator", () => {
   });
 });
 
-// ── StepForm – questions prop validator ────────────────────────────────────────
-
-describe("StepForm – questions prop validator", () => {
-  const { validator } = StepForm.props.questions;
-
-  it("accepts questions with name and label", () => {
-    expect(
-      validator([
-        { name: "email", label: "contact.email", type: "email" },
-        { name: "message", label: "contact.details" },
-      ])
-    ).toBe(true);
-  });
-
-  it("accepts an empty array", () => {
-    expect(validator([])).toBe(true);
-  });
-
-  it("rejects questions missing name", () => {
-    expect(validator([{ label: "contact.email" }])).toBe(false);
-  });
-
-  it("rejects questions missing label", () => {
-    expect(validator([{ name: "email" }])).toBe(false);
-  });
-
-  it("rejects questions with empty name", () => {
-    expect(validator([{ name: "", label: "contact.email" }])).toBe(false);
-  });
-
-  it("rejects questions with empty label", () => {
-    expect(validator([{ name: "email", label: "" }])).toBe(false);
-  });
-});
+// ── StepForm – questions prop shape ───────────────────────────────────────────
+// Phase 5.1: StepForm converted to <script setup lang="ts">. The `questions`
+// prop is now typed as `Question[]` — structural validation happens at compile
+// time via tsc. Runtime validator function no longer exists (intentional).
+// Behavioural validation of the prop contract is covered by StepFormStates.spec.js.
 
 // ── StepForm – form:submit payload shape ──────────────────────────────────────
 
@@ -126,16 +97,14 @@ describe("StepForm – form:submit payload", () => {
     { name: "email", label: "contact.email", type: "email" },
   ];
 
-  // TODO(phase-5.1): StepForm.mounted() does an imperative querySelector on
-  // .sf-progress that fails in the shallow-mount environment. These tests will
-  // pass once the Phase 5.1 refactor replaces imperative DOM with reactive refs.
-  it.skip("emits a plain object (not FormData) keyed by question names", async () => {
+  it("emits a plain object (not FormData) keyed by question names", async () => {
     const wrapper = shallowMount(StepForm, {
       props: { questions },
       global: {
         mocks: { $t: (k) => k, $i18n: { t: (k) => k } },
         stubs: { FontAwesomeIcon: FA_STUB },
       },
+      attachTo: document.body,
     });
 
     const nameInput = wrapper.find('[name="name"]');
@@ -155,13 +124,14 @@ describe("StepForm – form:submit payload", () => {
     expect(payload.email).toBe("john@example.com");
   });
 
-  it.skip("includes every question name as a key in the payload", () => {
+  it("includes every question name as a key in the payload", () => {
     const wrapper = shallowMount(StepForm, {
       props: { questions },
       global: {
         mocks: { $t: (k) => k, $i18n: { t: (k) => k } },
         stubs: { FontAwesomeIcon: FA_STUB },
       },
+      attachTo: document.body,
     });
 
     wrapper.vm.onSubmit();

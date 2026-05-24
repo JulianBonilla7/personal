@@ -214,9 +214,9 @@ Checkpoint:
 Goal: adopt modern Vue patterns incrementally.
 
 ### 5.1 StepForm refactor (Improvement #1)
-- [ ] Implement explicit finite state flow (`idle`, `editing`, `validating`, `submitting`, `submitted`, `error`)
-- [ ] Replace imperative DOM logic with reactive bindings and refs
-- [ ] Add lifecycle-safe cleanup using Vue 3 unmount hooks
+- [x] Implement explicit finite state flow (`idle`, `editing`, `validating`, `submitting`, `submitted`, `error`)
+- [x] Replace imperative DOM logic with reactive bindings and refs
+- [x] Add lifecycle-safe cleanup using Vue 3 unmount hooks
 
 ### 5.2 Shared composables
 - [ ] Extract route transition logic

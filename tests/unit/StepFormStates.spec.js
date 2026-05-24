@@ -82,12 +82,24 @@ describe("StepForm – validate() empty input", () => {
 
 // ── Validation – invalid email ────────────────────────────────────────────────
 
+/**
+ * Helper: advance the form to a given step index by filling in each prior
+ * field with a valid placeholder value and calling nextQuestion().
+ */
+async function advanceTo(wrapper, targetIndex) {
+  for (let i = 0; i < targetIndex; i++) {
+    const input = wrapper.find(".current input");
+    await input.setValue("placeholder");
+    wrapper.vm.nextQuestion();
+    await wrapper.vm.$nextTick();
+  }
+}
+
 describe("StepForm – validate() invalid email", () => {
   it("sets invalid to true for a malformed email address", async () => {
     const wrapper = mountForm();
-    // Advance to the email field (index 1)
-    wrapper.vm.current = 1;
-    await wrapper.vm.$nextTick();
+    // Advance to the email field (index 1) via the form's own navigation
+    await advanceTo(wrapper, 1);
 
     const input = wrapper.find(".current input");
     await input.setValue("not-an-email");
@@ -100,8 +112,7 @@ describe("StepForm – validate() invalid email", () => {
 
   it("emits form:validate false for malformed email", async () => {
     const wrapper = mountForm();
-    wrapper.vm.current = 1;
-    await wrapper.vm.$nextTick();
+    await advanceTo(wrapper, 1);
 
     const input = wrapper.find(".current input");
     await input.setValue("bad@");
@@ -113,8 +124,7 @@ describe("StepForm – validate() invalid email", () => {
 
   it("accepts a well-formed email address", async () => {
     const wrapper = mountForm();
-    wrapper.vm.current = 1;
-    await wrapper.vm.$nextTick();
+    await advanceTo(wrapper, 1);
 
     const input = wrapper.find(".current input");
     await input.setValue("valid@example.com");
@@ -239,13 +249,11 @@ describe("StepForm – reset()", () => {
 });
 
 // ── form:submit payload shape ─────────────────────────────────────────────────
-// TODO(phase-5.1): StepForm.onSubmit() collects values via imperative
-// querySelector('[name="..."]') rather than from reactive state. Until
-// Phase 5.1 replaces that with reactive refs, the values are only visible
-// after a real user interaction flow that the current test setup cannot
-// fully replicate.
+// Phase 5.1: onSubmit() now collects values from the reactive `answers` record
+// (populated via @input handlers) instead of imperative querySelector, so the
+// full payload is available in tests without a real DOM interaction flow.
 describe("StepForm – form:submit payload", () => {
-  it.skip("emits a plain object keyed by question names", async () => {
+  it("emits a plain object keyed by question names", async () => {
     const questions = [
       { name: "name", label: "contact.name" },
       { name: "email", label: "contact.email", type: "email" },
@@ -266,5 +274,80 @@ describe("StepForm – form:submit payload", () => {
     expect(payload).not.toBeInstanceOf(FormData);
     expect(payload.name).toBe("John");
     expect(payload.email).toBe("john@example.com");
+  });
+});
+
+// ── FSM state transitions (Phase 5.1) ────────────────────────────────────────
+
+describe("StepForm – FSM state transitions", () => {
+  it("starts in 'idle' state", () => {
+    const wrapper = mountForm();
+    expect(wrapper.vm.formState).toBe("idle");
+  });
+
+  it("transitions to 'editing' on first input focus", async () => {
+    const wrapper = mountForm();
+    const input = wrapper.find(".current input");
+    await input.trigger("focus");
+    expect(wrapper.vm.formState).toBe("editing");
+  });
+
+  it("transitions to 'error' when validation fails on empty input", () => {
+    const wrapper = mountForm();
+    wrapper.vm.validate();
+    expect(wrapper.vm.formState).toBe("error");
+  });
+
+  it("transitions back to 'editing' when user types after an error", async () => {
+    const wrapper = mountForm();
+    wrapper.vm.validate(); // → error
+    expect(wrapper.vm.formState).toBe("error");
+
+    const input = wrapper.find(".current input");
+    await input.setValue("something");
+    expect(wrapper.vm.formState).toBe("editing");
+  });
+
+  it("transitions to 'submitted' after the final question is answered", async () => {
+    const questions = [{ name: "name", label: "contact.name" }];
+    const wrapper = mountForm(questions);
+
+    const input = wrapper.find(".current input");
+    await input.setValue("Alice");
+    wrapper.vm.nextQuestion();
+
+    expect(wrapper.vm.formState).toBe("submitted");
+  });
+
+  it("returns to 'idle' after reset", async () => {
+    const questions = [{ name: "name", label: "contact.name" }];
+    const wrapper = mountForm(questions);
+
+    const input = wrapper.find(".current input");
+    await input.setValue("Alice");
+    wrapper.vm.nextQuestion(); // → submitted
+    wrapper.vm.reset();
+
+    expect(wrapper.vm.formState).toBe("idle");
+  });
+
+  it("is fully usable after reset: focus transitions to editing and validate responds", async () => {
+    const questions = [{ name: "name", label: "contact.name" }];
+    const wrapper = mountForm(questions);
+
+    // Complete and reset the form
+    const input = wrapper.find(".current input");
+    await input.setValue("Alice");
+    wrapper.vm.nextQuestion();
+    wrapper.vm.reset();
+
+    // After reset, form should be idle and a new focus should re-engage it
+    await input.trigger("focus");
+    expect(wrapper.vm.formState).toBe("editing");
+
+    // Validate with empty input (was cleared by reset)
+    wrapper.vm.validate();
+    expect(wrapper.vm.formState).toBe("error");
+    expect(wrapper.vm.invalid).toBe(true);
   });
 });
