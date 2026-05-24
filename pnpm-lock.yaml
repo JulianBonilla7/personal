@@ -41,6 +41,9 @@ importers:
       moment:
         specifier: ^2.27.0
         version: 2.29.4
+      tippy.js:
+        specifier: ^6.3.7
+        version: 6.3.7
       vue:
         specifier: '3'
         version: 3.5.33
