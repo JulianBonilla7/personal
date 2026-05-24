@@ -82,11 +82,13 @@ describe("ContactPage – loading state", () => {
 // ── Success state ─────────────────────────────────────────────────────────────
 
 describe("ContactPage – success state", () => {
-  it("keeps submitError false after a successful submission", async () => {
+  it("leaves submitError false and formKey unchanged after a successful submission", async () => {
     const wrapper = mountContact(() => Promise.resolve({ status: 200 }));
     await wrapper.vm.sendEmail({ ...sampleData });
     expect(wrapper.vm.submitError).to.be.false;
-    expect(wrapper.vm.formKey).to.equal(1);
+    // formKey must NOT change on success — the form stays mounted so the
+    // confirmation message (submitted=true) remains visible to the user.
+    expect(wrapper.vm.formKey).to.equal(0);
   });
 });
 
