@@ -11,7 +11,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test:unit": "vitest run",
-    "lint": "eslint --ext .js,.ts,.vue src tests/unit",
+    "test:e2e": "playwright test",
+    "lint": "eslint --ext .js,.ts,.vue src tests",
     "i18n:report": "vue-i18n-extract report --vueFiles 'src/**/*.?(js|vue)' --languageFiles 'src/locales/**/*.json'"
   },
   "dependencies": {
@@ -32,6 +33,7 @@
     "vue-tippy": "^6.7.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.60.0",
     "@typescript-eslint/parser": "^8.59.4",
     "@vitejs/plugin-vue": "^6.0.7",
     "@vitest/coverage-v8": "^4.1.7",

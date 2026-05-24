@@ -196,8 +196,8 @@ Goal: migrate from Vue CLI/webpack to Vite. Vue CLI is deprecated; Vite is the s
 - [x] Convert shared constants to `.ts` with typed exports (`experience.ts`, `skills.ts`, `navigation.ts`, `config.ts`)
 
 ### 4.3 Playwright E2E setup
-- [ ] Install `@playwright/test` and run `playwright install chromium`
-- [ ] Add `playwright.config.ts` with `webServer` auto-starting `pnpm run serve`
+- [x] Install `@playwright/test` and run `playwright install chromium`
+- [x] Add `playwright.config.ts` with `webServer` auto-starting `pnpm run serve`
 - [ ] Create `tests/e2e/` with smoke tests: navigation, locale switch, collapsible, contact form steps, 404
 - [ ] Add `"test:e2e": "playwright test"` script to `package.json`
 - [ ] Add Playwright artifacts to `.gitignore`
