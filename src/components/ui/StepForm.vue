@@ -196,6 +196,7 @@ export default {
     },
     clearError() {},
     reset() {
+      this.$el.querySelectorAll("input").forEach((el) => (el.value = ""));
       this.current = 0;
       this.focused = false;
       this.invalid = false;
