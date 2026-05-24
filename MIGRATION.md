@@ -190,10 +190,10 @@ Goal: migrate from Vue CLI/webpack to Vite. Vue CLI is deprecated; Vite is the s
 - [x] Delete standalone `vitest.config.js` after merging into `vite.config.ts`
 
 ### 4.2 TypeScript introduction
-- [ ] Add `tsconfig.json` (`strict: true`, `noImplicitAny: true`, `allowJs: true`, paths alias)
-- [ ] Add `env.d.ts` for Vite client types and `.vue` module declarations
-- [ ] Convert app bootstrap files to `.ts`: `main.js` → `main.ts`, `router.js` → `router.ts`, `i18n.js` → `i18n.ts`
-- [ ] Convert shared constants to `.ts` with typed exports (`experience.ts`, `skills.ts`, `navigation.ts`, `config.ts`)
+- [x] Add `tsconfig.json` (`strict: true`, `noImplicitAny: true`, `allowJs: true`, paths alias)
+- [x] Add `env.d.ts` for Vite client types and `.vue` module declarations
+- [x] Convert app bootstrap files to `.ts`: `main.js` → `main.ts`, `router.js` → `router.ts`, `i18n.js` → `i18n.ts`
+- [x] Convert shared constants to `.ts` with typed exports (`experience.ts`, `skills.ts`, `navigation.ts`, `config.ts`)
 
 ### 4.3 Playwright E2E setup
 - [ ] Install `@playwright/test` and run `playwright install chromium`

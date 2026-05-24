@@ -1,3 +1,15 @@
+import type { Component } from "vue";
+
+export interface NavEntry {
+  path: string;
+  name: string;
+  i18nKey: string;
+  icon: string;
+  order: number;
+  enabled: boolean;
+  component?: () => Promise<Component>;
+}
+
 /**
  * Central navigation manifest.
  * Each entry drives both router record generation and menu rendering.
@@ -11,7 +23,7 @@
  *  - enabled   : true = active route and visible menu item
  *  - component : async component factory (required when enabled: true)
  */
-export const NAV_MANIFEST = [
+export const NAV_MANIFEST: NavEntry[] = [
   {
     path: "/",
     name: "Home",

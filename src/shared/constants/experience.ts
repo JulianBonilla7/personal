@@ -1,4 +1,14 @@
-const experience = [
+export interface ExperienceEntry {
+  id: string;
+  role: string;
+  companyName: string;
+  companyURL: string;
+  startDate: string;
+  endDate: string;
+  description: string;
+}
+
+const experience: ExperienceEntry[] = [
   {
     id: "globant",
     role: "jobs.webui",

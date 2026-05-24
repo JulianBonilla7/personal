@@ -1,4 +1,16 @@
-const skills = [
+export interface SkillItem {
+  key: string;
+  icon: string | [string, string];
+  type?: "fa" | "devicon";
+}
+
+export interface SkillCategory {
+  id: string;
+  level: string;
+  items: SkillItem[];
+}
+
+const skills: SkillCategory[] = [
   {
     id: "daily",
     level: "daily",
