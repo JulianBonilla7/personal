@@ -1,4 +1,4 @@
-import { expect } from "chai";
+import { describe, it, expect } from "vitest";
 import { shallowMount } from "@vue/test-utils";
 import IconTooltip from "@/components/common/IconTooltip.vue";
 import TimelineCard from "@/components/common/TimelineCard.vue";
@@ -12,19 +12,19 @@ describe("IconTooltip – type prop validator", () => {
   const { validator } = IconTooltip.props.type;
 
   it("accepts 'fa'", () => {
-    expect(validator("fa")).to.be.true;
+    expect(validator("fa")).toBe(true);
   });
 
   it("accepts 'devicon'", () => {
-    expect(validator("devicon")).to.be.true;
+    expect(validator("devicon")).toBe(true);
   });
 
   it("rejects unknown values", () => {
-    expect(validator("material-icons")).to.be.false;
+    expect(validator("material-icons")).toBe(false);
   });
 
   it("rejects empty string", () => {
-    expect(validator("")).to.be.false;
+    expect(validator("")).toBe(false);
   });
 });
 
@@ -43,11 +43,11 @@ describe("TimelineCard – items prop validator", () => {
   };
 
   it("accepts well-formed items", () => {
-    expect(validator([validItem])).to.be.true;
+    expect(validator([validItem])).toBe(true);
   });
 
   it("accepts an empty array", () => {
-    expect(validator([])).to.be.true;
+    expect(validator([])).toBe(true);
   });
 
   it("rejects items missing companyName", () => {
@@ -55,7 +55,7 @@ describe("TimelineCard – items prop validator", () => {
       validator([
         { role: "jobs.dev", description: "jobs.desc", startDate: "01/2020" },
       ])
-    ).to.be.false;
+    ).toBe(false);
   });
 
   it("rejects items missing role", () => {
@@ -63,7 +63,7 @@ describe("TimelineCard – items prop validator", () => {
       validator([
         { companyName: "Acme", description: "jobs.desc", startDate: "01/2020" },
       ])
-    ).to.be.false;
+    ).toBe(false);
   });
 
   it("rejects items missing description", () => {
@@ -71,7 +71,7 @@ describe("TimelineCard – items prop validator", () => {
       validator([
         { companyName: "Acme", role: "jobs.dev", startDate: "01/2020" },
       ])
-    ).to.be.false;
+    ).toBe(false);
   });
 
   it("rejects items missing startDate", () => {
@@ -79,7 +79,7 @@ describe("TimelineCard – items prop validator", () => {
       validator([
         { companyName: "Acme", role: "jobs.dev", description: "jobs.desc" },
       ])
-    ).to.be.false;
+    ).toBe(false);
   });
 });
 
@@ -94,27 +94,27 @@ describe("StepForm – questions prop validator", () => {
         { name: "email", label: "contact.email", type: "email" },
         { name: "message", label: "contact.details" },
       ])
-    ).to.be.true;
+    ).toBe(true);
   });
 
   it("accepts an empty array", () => {
-    expect(validator([])).to.be.true;
+    expect(validator([])).toBe(true);
   });
 
   it("rejects questions missing name", () => {
-    expect(validator([{ label: "contact.email" }])).to.be.false;
+    expect(validator([{ label: "contact.email" }])).toBe(false);
   });
 
   it("rejects questions missing label", () => {
-    expect(validator([{ name: "email" }])).to.be.false;
+    expect(validator([{ name: "email" }])).toBe(false);
   });
 
   it("rejects questions with empty name", () => {
-    expect(validator([{ name: "", label: "contact.email" }])).to.be.false;
+    expect(validator([{ name: "", label: "contact.email" }])).toBe(false);
   });
 
   it("rejects questions with empty label", () => {
-    expect(validator([{ name: "email", label: "" }])).to.be.false;
+    expect(validator([{ name: "email", label: "" }])).toBe(false);
   });
 });
 
@@ -146,13 +146,13 @@ describe("StepForm – form:submit payload", () => {
     wrapper.vm.onSubmit();
 
     const emitted = wrapper.emitted("form:submit");
-    expect(emitted).to.exist;
+    expect(emitted).toBeTruthy();
     const payload = emitted[0][0];
 
-    expect(payload).to.be.an("object");
-    expect(payload).not.to.be.instanceof(FormData);
-    expect(payload.name).to.equal("John");
-    expect(payload.email).to.equal("john@example.com");
+    expect(typeof payload).toBe("object");
+    expect(payload).not.toBeInstanceOf(FormData);
+    expect(payload.name).toBe("John");
+    expect(payload.email).toBe("john@example.com");
   });
 
   it.skip("includes every question name as a key in the payload", () => {
@@ -168,6 +168,8 @@ describe("StepForm – form:submit payload", () => {
 
     const emitted = wrapper.emitted("form:submit");
     const payload = emitted[0][0];
-    expect(payload).to.have.all.keys("name", "email");
+    expect(Object.keys(payload)).toEqual(
+      expect.arrayContaining(["name", "email"])
+    );
   });
 });

@@ -18,6 +18,9 @@ module.exports = {
       sass: {
         implementation: require("sass"),
         prependData: '@import "~bulma/sass/utilities/_all.sass";',
+        sassOptions: {
+          silenceDeprecations: ["legacy-js-api"],
+        },
       },
     },
   },

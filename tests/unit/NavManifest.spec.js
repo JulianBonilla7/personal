@@ -1,4 +1,4 @@
-import { expect } from "chai";
+import { describe, it, expect } from "vitest";
 import { NAV_MANIFEST } from "@/shared/constants/navigation";
 
 const REQUIRED_FIELDS = ["path", "name", "i18nKey", "icon", "order", "enabled"];
@@ -8,9 +8,9 @@ describe("NAV_MANIFEST structure", () => {
     for (const entry of NAV_MANIFEST) {
       for (const field of REQUIRED_FIELDS) {
         expect(
-          entry,
+          entry[field],
           `entry '${entry.name}' missing field '${field}'`
-        ).to.have.property(field);
+        ).toBeDefined();
       }
     }
   });
@@ -18,20 +18,18 @@ describe("NAV_MANIFEST structure", () => {
   it("every entry has a unique order value", () => {
     const orders = NAV_MANIFEST.map((e) => e.order);
     const unique = new Set(orders);
-    expect(unique.size).to.equal(NAV_MANIFEST.length);
+    expect(unique.size).toBe(NAV_MANIFEST.length);
   });
 
   it("every entry path starts with /", () => {
     for (const entry of NAV_MANIFEST) {
-      expect(entry.path, `entry '${entry.name}' path`).to.match(/^\//);
+      expect(entry.path, `entry '${entry.name}' path`).toMatch(/^\//);
     }
   });
 
   it("every entry i18nKey starts with 'menu.'", () => {
     for (const entry of NAV_MANIFEST) {
-      expect(entry.i18nKey, `entry '${entry.name}' i18nKey`).to.match(
-        /^menu\./
-      );
+      expect(entry.i18nKey, `entry '${entry.name}' i18nKey`).toMatch(/^menu\./);
     }
   });
 
@@ -39,15 +37,15 @@ describe("NAV_MANIFEST structure", () => {
     const enabled = NAV_MANIFEST.filter((e) => e.enabled);
 
     it("at least one entry is enabled", () => {
-      expect(enabled.length).to.be.greaterThan(0);
+      expect(enabled.length).toBeGreaterThan(0);
     });
 
     it("each has a component factory function", () => {
       for (const entry of enabled) {
         expect(
-          entry.component,
+          typeof entry.component,
           `enabled entry '${entry.path}' missing component factory`
-        ).to.be.a("function");
+        ).toBe("function");
       }
     });
 
@@ -60,10 +58,10 @@ describe("NAV_MANIFEST structure", () => {
       }));
 
       for (let i = 0; i < enabled.length; i++) {
-        expect(routes[i].path).to.equal(enabled[i].path);
-        expect(routes[i].name).to.equal(enabled[i].name);
-        expect(routes[i].meta.order).to.equal(enabled[i].order);
-        expect(routes[i].component).to.be.a("function");
+        expect(routes[i].path).toBe(enabled[i].path);
+        expect(routes[i].name).toBe(enabled[i].name);
+        expect(routes[i].meta.order).toBe(enabled[i].order);
+        expect(typeof routes[i].component).toBe("function");
       }
     });
   });
@@ -72,7 +70,7 @@ describe("NAV_MANIFEST structure", () => {
     const disabled = NAV_MANIFEST.filter((e) => !e.enabled);
 
     it("at least one entry is reserved for future features", () => {
-      expect(disabled.length).to.be.greaterThan(0);
+      expect(disabled.length).toBeGreaterThan(0);
     });
 
     it("none have a component factory (not yet implemented)", () => {
@@ -80,7 +78,7 @@ describe("NAV_MANIFEST structure", () => {
         expect(
           entry.component,
           `disabled entry '${entry.path}' should not have a component`
-        ).to.be.undefined;
+        ).toBeUndefined();
       }
     });
   });

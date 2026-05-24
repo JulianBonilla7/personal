@@ -1,4 +1,4 @@
-import { expect } from "chai";
+import { describe, it, expect } from "vitest";
 import { shallowMount } from "@vue/test-utils";
 import ContactPage from "@/views/contact/index.vue";
 import i18n from "@/i18n";
@@ -33,7 +33,7 @@ function mountContact(httpOverride) {
 describe("ContactPage – Formspree URL", () => {
   it("initialises formURL from FORMSPREE_ENDPOINT constant", () => {
     const wrapper = mountContact();
-    expect(wrapper.vm.formURL).to.equal(FORMSPREE_ENDPOINT);
+    expect(wrapper.vm.formURL).toBe(FORMSPREE_ENDPOINT);
   });
 
   it("sends to FORMSPREE_ENDPOINT during submission", async () => {
@@ -43,7 +43,7 @@ describe("ContactPage – Formspree URL", () => {
       return Promise.resolve({ status: 200 });
     });
     await wrapper.vm.sendEmail({ ...sampleData });
-    expect(capturedUrl).to.equal(FORMSPREE_ENDPOINT);
+    expect(capturedUrl).toBe(FORMSPREE_ENDPOINT);
   });
 });
 
@@ -59,7 +59,7 @@ describe("ContactPage – loading state", () => {
         })
     );
     const promise = wrapper.vm.sendEmail({ ...sampleData });
-    expect(wrapper.vm.loading).to.be.true;
+    expect(wrapper.vm.loading).toBe(true);
     resolveHttp({ status: 200 });
     await promise;
   });
@@ -67,7 +67,7 @@ describe("ContactPage – loading state", () => {
   it("resets loading to false after a successful submission", async () => {
     const wrapper = mountContact(() => Promise.resolve({ status: 200 }));
     await wrapper.vm.sendEmail({ ...sampleData });
-    expect(wrapper.vm.loading).to.be.false;
+    expect(wrapper.vm.loading).toBe(false);
   });
 
   it("resets loading to false even when the submission fails", async () => {
@@ -75,7 +75,7 @@ describe("ContactPage – loading state", () => {
       Promise.reject(new Error("Network error"))
     );
     await wrapper.vm.sendEmail({ ...sampleData });
-    expect(wrapper.vm.loading).to.be.false;
+    expect(wrapper.vm.loading).toBe(false);
   });
 });
 
@@ -85,10 +85,10 @@ describe("ContactPage – success state", () => {
   it("leaves submitError false and formKey unchanged after a successful submission", async () => {
     const wrapper = mountContact(() => Promise.resolve({ status: 200 }));
     await wrapper.vm.sendEmail({ ...sampleData });
-    expect(wrapper.vm.submitError).to.be.false;
+    expect(wrapper.vm.submitError).toBe(false);
     // formKey must NOT change on success — the form stays mounted so the
     // confirmation message (submitted=true) remains visible to the user.
-    expect(wrapper.vm.formKey).to.equal(0);
+    expect(wrapper.vm.formKey).toBe(0);
   });
 });
 
@@ -100,14 +100,14 @@ describe("ContactPage – error state", () => {
       Promise.reject(new Error("Network error"))
     );
     await wrapper.vm.sendEmail({ ...sampleData });
-    expect(wrapper.vm.submitError).to.be.true;
+    expect(wrapper.vm.submitError).toBe(true);
   });
 
   it("clears submitError at the start of a new sendEmail call", async () => {
     const wrapper = mountContact(() => Promise.resolve({ status: 200 }));
     wrapper.vm.submitError = true;
     await wrapper.vm.sendEmail({ ...sampleData });
-    expect(wrapper.vm.submitError).to.be.false;
+    expect(wrapper.vm.submitError).toBe(false);
   });
 });
 
@@ -118,14 +118,14 @@ describe("ContactPage – retrySubmission", () => {
     const wrapper = mountContact();
     wrapper.vm.submitError = true;
     wrapper.vm.retrySubmission();
-    expect(wrapper.vm.submitError).to.be.false;
+    expect(wrapper.vm.submitError).toBe(false);
   });
 
   it("increments formKey so StepForm re-mounts fresh", () => {
     const wrapper = mountContact();
     const before = wrapper.vm.formKey;
     wrapper.vm.retrySubmission();
-    expect(wrapper.vm.formKey).to.equal(before + 1);
+    expect(wrapper.vm.formKey).toBe(before + 1);
   });
 });
 
@@ -144,10 +144,10 @@ describe("ContactPage – input hardening", () => {
       message: "  Hello  ",
       _subject: "  Test  ",
     });
-    expect(sent.name).to.equal("Alice");
-    expect(sent.email).to.equal("alice@example.com");
-    expect(sent.message).to.equal("Hello");
-    expect(sent._subject).to.equal("Test");
+    expect(sent.name).toBe("Alice");
+    expect(sent.email).toBe("alice@example.com");
+    expect(sent.message).toBe("Hello");
+    expect(sent._subject).toBe("Test");
   });
 
   it("truncates name to FIELD_MAX_LENGTHS.name characters", async () => {
@@ -160,7 +160,7 @@ describe("ContactPage – input hardening", () => {
       ...sampleData,
       name: "a".repeat(FIELD_MAX_LENGTHS.name + 50),
     });
-    expect(sent.name.length).to.equal(FIELD_MAX_LENGTHS.name);
+    expect(sent.name.length).toBe(FIELD_MAX_LENGTHS.name);
   });
 
   it("truncates email to FIELD_MAX_LENGTHS.email characters", async () => {
@@ -171,7 +171,7 @@ describe("ContactPage – input hardening", () => {
     });
     const longEmail = "a".repeat(FIELD_MAX_LENGTHS.email + 50);
     await wrapper.vm.sendEmail({ ...sampleData, email: longEmail });
-    expect(sent.email.length).to.equal(FIELD_MAX_LENGTHS.email);
+    expect(sent.email.length).toBe(FIELD_MAX_LENGTHS.email);
   });
 
   it("truncates message to FIELD_MAX_LENGTHS.message characters", async () => {
@@ -184,7 +184,7 @@ describe("ContactPage – input hardening", () => {
       ...sampleData,
       message: "x".repeat(FIELD_MAX_LENGTHS.message + 100),
     });
-    expect(sent.message.length).to.equal(FIELD_MAX_LENGTHS.message);
+    expect(sent.message.length).toBe(FIELD_MAX_LENGTHS.message);
   });
 
   it("passes through short fields without modification", async () => {
@@ -194,8 +194,8 @@ describe("ContactPage – input hardening", () => {
       return Promise.resolve({ status: 200 });
     });
     await wrapper.vm.sendEmail({ ...sampleData });
-    expect(sent.name).to.equal(sampleData.name);
-    expect(sent.email).to.equal(sampleData.email);
-    expect(sent.message).to.equal(sampleData.message);
+    expect(sent.name).toBe(sampleData.name);
+    expect(sent.email).toBe(sampleData.email);
+    expect(sent.message).toBe(sampleData.message);
   });
 });

@@ -158,21 +158,21 @@ Checkpoint:
 
 Goal: replace Mocha/Chai with Vitest and establish meaningful behavioral coverage.
 
-- [ ] Remove `mocha`, `chai`, `@vue/test-utils` v1, and mocha-related config from `package.json`
-- [ ] Install `vitest` and `@vue/test-utils` v2
-- [ ] Add `vitest.config.js` with jsdom environment and Vue plugin (consolidates into `vite.config.js` test block in Phase 4)
-- [ ] Update `package.json` test script from `vue-cli-service test:unit` to `vitest run`
-- [ ] Migrate any surviving test helpers to Vitest `describe`/`it`/`expect` API
-- [ ] Add behavior tests:
-  - [ ] StepForm state transitions and validation
-  - [ ] Contact submission flow with mocked network
-  - [ ] Timeline rendering from normalized schema
-  - [ ] Locale parity guard test
-  - [ ] Navigation manifest consistency tests
+- [x] Remove `mocha`, `chai`, `@vue/test-utils` v1, and mocha-related config from `package.json`
+- [x] Install `vitest` and `@vue/test-utils` v2
+- [x] Add `vitest.config.js` with jsdom environment and Vue plugin (consolidates into `vite.config.js` test block in Phase 4)
+- [x] Update `package.json` test script from `vue-cli-service test:unit` to `vitest run`
+- [x] Migrate any surviving test helpers to Vitest `describe`/`it`/`expect` API
+- [x] Add behavior tests:
+  - [x] StepForm state transitions and validation
+  - [x] Contact submission flow with mocked network
+  - [x] Timeline rendering from normalized schema
+  - [x] Locale parity guard test
+  - [x] Navigation manifest consistency tests
 
 Checkpoint:
-- [ ] `pnpm run test:unit` passes using Vitest runner
-- [ ] No Mocha or Chai dependencies remain
+- [x] `pnpm run test:unit` passes using Vitest runner
+- [x] No Mocha or Chai dependencies remain
 
 ## Phase 4 - Build Tooling Modernization
 

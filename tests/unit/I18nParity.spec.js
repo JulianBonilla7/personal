@@ -1,4 +1,4 @@
-import { expect } from "chai";
+import { describe, it, expect } from "vitest";
 import en from "@/locales/en.json";
 import es from "@/locales/es.json";
 import pt from "@/locales/pt.json";
@@ -28,7 +28,7 @@ describe("i18n key parity", () => {
     expect(
       missing,
       `Keys in en.json missing from es.json: ${missing.join(", ")}`
-    ).to.deep.equal([]);
+    ).toEqual([]);
   });
 
   it("pt.json contains every key present in en.json", () => {
@@ -36,7 +36,7 @@ describe("i18n key parity", () => {
     expect(
       missing,
       `Keys in en.json missing from pt.json: ${missing.join(", ")}`
-    ).to.deep.equal([]);
+    ).toEqual([]);
   });
 
   it("en.json contains every key present in es.json", () => {
@@ -44,7 +44,7 @@ describe("i18n key parity", () => {
     expect(
       missing,
       `Keys in es.json missing from en.json: ${missing.join(", ")}`
-    ).to.deep.equal([]);
+    ).toEqual([]);
   });
 
   it("en.json contains every key present in pt.json", () => {
@@ -52,6 +52,6 @@ describe("i18n key parity", () => {
     expect(
       missing,
       `Keys in pt.json missing from en.json: ${missing.join(", ")}`
-    ).to.deep.equal([]);
+    ).toEqual([]);
   });
 });
