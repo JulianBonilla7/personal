@@ -1,7 +1,4 @@
-// Standalone Vitest config for Phase 3.
-// webpack (Vue CLI) is still the build tool — this config is separate from
-// vue.config.js and will be merged into vite.config.ts in Phase 4.
-import { defineConfig } from "vitest/config";
+import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import { fileURLToPath, URL } from "node:url";
 
@@ -12,6 +9,13 @@ export default defineConfig({
       "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
     extensions: [".mjs", ".js", ".ts", ".jsx", ".tsx", ".json", ".vue"],
+  },
+  css: {
+    preprocessorOptions: {
+      scss: {
+        additionalData: '@use "bulma/sass/utilities/_all" as *;\n',
+      },
+    },
   },
   define: {
     __VUE_OPTIONS_API__: true,

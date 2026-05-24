@@ -1,4 +1,4 @@
-// Utilities are already injected via vue.config.js prependData — no re-import needed.
+// Utilities are already injected via vite.config.ts additionalData — no re-import needed.
 
 // Base (reset + generic baseline)
 @import 'bulma/sass/base/_all.sass';

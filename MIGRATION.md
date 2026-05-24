@@ -179,15 +179,15 @@ Checkpoint:
 Goal: migrate from Vue CLI/webpack to Vite. Vue CLI is deprecated; Vite is the standard build pairing for Vue 3.
 
 ### 4.1 Vite migration
-- [ ] Install `vite` and `@vitejs/plugin-vue`
-- [ ] Add `vite.config.ts` with Vue plugin, SCSS `additionalData` global inject, and Vitest `test` block (replacing standalone `vitest.config.js`)
-- [ ] Replace webpack-only `require.context` patterns with `import.meta.glob`
-- [ ] Update `package.json` scripts: `serve` → `vite`, `build` → `vite build`, `test:unit` → `vitest run`
-- [ ] Remove `@vue/cli-service` and all `@vue/cli-plugin-*` dependencies
-- [ ] Remove `sass-loader` (Vite processes SCSS via the `sass` package directly)
-- [ ] Delete `babel.config.js` and `vue.config.js` (fully replaced by `vite.config.ts`)
-- [ ] Migrate environment variable naming from `VUE_APP_*` to `VITE_*` where applicable
-- [ ] Delete standalone `vitest.config.js` after merging into `vite.config.ts`
+- [x] Install `vite` and `@vitejs/plugin-vue`
+- [x] Add `vite.config.ts` with Vue plugin, SCSS `additionalData` global inject, and Vitest `test` block (replacing standalone `vitest.config.js`)
+- [x] Replace webpack-only `require.context` patterns with `import.meta.glob`
+- [x] Update `package.json` scripts: `serve` → `vite`, `build` → `vite build`, `test:unit` → `vitest run`
+- [x] Remove `@vue/cli-service` and all `@vue/cli-plugin-*` dependencies
+- [x] Remove `sass-loader` (Vite processes SCSS via the `sass` package directly)
+- [x] Delete `babel.config.js` and `vue.config.js` (fully replaced by `vite.config.ts`)
+- [x] Migrate environment variable naming from `VUE_APP_*` to `VITE_*` where applicable
+- [x] Delete standalone `vitest.config.js` after merging into `vite.config.ts`
 
 ### 4.2 TypeScript introduction
 - [ ] Add `tsconfig.json` (`strict: true`, `noImplicitAny: true`, `allowJs: true`, paths alias)
