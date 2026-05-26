@@ -1,6 +1,8 @@
 import { ref } from "vue";
-import axios from "axios";
-import { FORMSPREE_ENDPOINT, FIELD_MAX_LENGTHS } from "@/shared/constants/config";
+import {
+  FORMSPREE_ENDPOINT,
+  FIELD_MAX_LENGTHS,
+} from "@/shared/constants/config";
 
 /* eslint-disable no-unused-vars */
 export type HttpFn = (
@@ -9,11 +11,25 @@ export type HttpFn = (
 ) => Promise<unknown>;
 /* eslint-enable no-unused-vars */
 
+function defaultHttp(
+  url: string,
+  data: Record<string, unknown>
+): Promise<unknown> {
+  return fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(data),
+  }).then((res) => {
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res;
+  });
+}
+
 /**
  * Encapsulates the submit/loading/error/retry pattern used by the contact form.
  *
  * @param url  - POST destination URL (defaults to FORMSPREE_ENDPOINT)
- * @param http - Injectable HTTP function for testability (defaults to axios.post)
+ * @param http - Injectable HTTP function for testability (defaults to fetch-based POST)
  *
  * Returns:
  *   loading     - true while the request is in-flight
@@ -24,7 +40,7 @@ export type HttpFn = (
  */
 export function useSubmit(
   url: string = FORMSPREE_ENDPOINT,
-  http: HttpFn = (u, d) => axios.post(u, d)
+  http: HttpFn = defaultHttp
 ) {
   const loading = ref(false);
   const submitError = ref(false);

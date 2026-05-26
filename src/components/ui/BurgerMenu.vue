@@ -14,28 +14,18 @@
   </button>
 </template>
 
-<script>
-export default {
-  name: "BurgerMenu",
-  props: {
-    target: {
-      type: String,
-      default: "",
-    },
-  },
-  data() {
-    return {
-      isActive: false,
-    };
-  },
-  methods: {
-    triggerMenu() {
-      this.isActive = !this.isActive;
-      if (this.target) {
-        const $target = document.querySelector(`#${this.target}`);
-        if ($target) $target.classList.toggle("is-active");
-      }
-    },
-  },
-};
+<script setup lang="ts">
+import { ref } from "vue";
+
+const props = withDefaults(defineProps<{ target?: string }>(), { target: "" });
+
+const isActive = ref(false);
+
+function triggerMenu(): void {
+  isActive.value = !isActive.value;
+  if (props.target) {
+    const el = document.getElementById(props.target);
+    if (el) el.classList.toggle("is-active");
+  }
+}
 </script>

@@ -1,87 +1,20 @@
 import { describe, it, expect } from "vitest";
 import { shallowMount } from "@vue/test-utils";
-import IconTooltip from "@/components/common/IconTooltip.vue";
-import TimelineCard from "@/components/common/TimelineCard.vue";
 import StepForm from "@/components/ui/StepForm.vue";
 
 const FA_STUB = { template: "<span />" };
 
 // ── IconTooltip ────────────────────────────────────────────────────────────────
-
-describe("IconTooltip – type prop validator", () => {
-  const { validator } = IconTooltip.props.type;
-
-  it("accepts 'fa'", () => {
-    expect(validator("fa")).toBe(true);
-  });
-
-  it("accepts 'devicon'", () => {
-    expect(validator("devicon")).toBe(true);
-  });
-
-  it("rejects unknown values", () => {
-    expect(validator("material-icons")).toBe(false);
-  });
-
-  it("rejects empty string", () => {
-    expect(validator("")).toBe(false);
-  });
-});
+// Phase 5.3: IconTooltip converted to <script setup lang="ts">. The `type` prop
+// is typed as '"fa" | "devicon"' — validation is structural (compile-time via
+// tsc) rather than a runtime validator function. No runtime tests needed here;
+// TS catches invalid values at the call site.
 
 // ── TimelineCard ───────────────────────────────────────────────────────────────
-
-describe("TimelineCard – items prop validator", () => {
-  const { validator } = TimelineCard.props.items;
-
-  const validItem = {
-    companyName: "Acme",
-    role: "jobs.dev",
-    description: "jobs.desc",
-    startDate: "01/2020",
-    endDate: "01/2021",
-    companyURL: "https://example.com",
-  };
-
-  it("accepts well-formed items", () => {
-    expect(validator([validItem])).toBe(true);
-  });
-
-  it("accepts an empty array", () => {
-    expect(validator([])).toBe(true);
-  });
-
-  it("rejects items missing companyName", () => {
-    expect(
-      validator([
-        { role: "jobs.dev", description: "jobs.desc", startDate: "01/2020" },
-      ])
-    ).toBe(false);
-  });
-
-  it("rejects items missing role", () => {
-    expect(
-      validator([
-        { companyName: "Acme", description: "jobs.desc", startDate: "01/2020" },
-      ])
-    ).toBe(false);
-  });
-
-  it("rejects items missing description", () => {
-    expect(
-      validator([
-        { companyName: "Acme", role: "jobs.dev", startDate: "01/2020" },
-      ])
-    ).toBe(false);
-  });
-
-  it("rejects items missing startDate", () => {
-    expect(
-      validator([
-        { companyName: "Acme", role: "jobs.dev", description: "jobs.desc" },
-      ])
-    ).toBe(false);
-  });
-});
+// Phase 5.3: TimelineCard converted to <script setup lang="ts">. The `items`
+// prop is typed as `TimelineItem[]` — structural validation happens at compile
+// time via tsc. Runtime validator function no longer exists (intentional).
+// Behavioural rendering is covered by TimelineRendering.spec.js.
 
 // ── StepForm – questions prop shape ───────────────────────────────────────────
 // Phase 5.1: StepForm converted to <script setup lang="ts">. The `questions`

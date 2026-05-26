@@ -24,7 +24,9 @@
             :id="question.name"
             :ref="(el) => setInputRef(index, el)"
             :value="answers[question.name] ?? ''"
-            @input="onInput(question.name, ($event.target as HTMLInputElement).value)"
+            @input="
+              onInput(question.name, ($event.target as HTMLInputElement).value)
+            "
             @focus="onFocus"
           />
         </li>
@@ -48,13 +50,17 @@
           </span>
         </button>
 
-        <div class="sf-progress" ref="progressRef" :style="{ width: progressSize }"></div>
+        <div
+          class="sf-progress"
+          ref="progressRef"
+          :style="{ width: progressSize }"
+        ></div>
         <span class="sf-number is-unselectable">
           <span class="number-current">{{ stepCount }}</span>
           <span class="number-total">{{ totalQuestions }}</span>
         </span>
         <span class="error-message" :class="{ show: formState === 'error' }">
-          {{ errorKey ? $t(errorKey) : '' }}
+          {{ errorKey ? $t(errorKey) : "" }}
         </span>
       </div>
       <!-- / controls -->
@@ -176,10 +182,7 @@ function validate(): boolean {
     formState.value = "error";
     emit("form:validate", false);
     return false;
-  } else if (
-    question.type === "email" &&
-    !EmailValidator.validate(value)
-  ) {
+  } else if (question.type === "email" && !EmailValidator.validate(value)) {
     errorKey.value = "contact.invalid-email";
     formState.value = "error";
     emit("form:validate", false);

@@ -16,26 +16,15 @@
   </tippy>
 </template>
 
-<script>
-export default {
-  name: "IconTooltip",
-  // emits: none — display-only component
-  props: {
-    text: {
-      type: String,
-      required: true,
-    },
-    type: {
-      type: String,
-      default: "devicon",
-      validator: (value) => ["fa", "devicon"].includes(value),
-    },
-    icon: {
-      type: [String, Array, Object],
-      required: true,
-    },
-  },
-};
+<script setup lang="ts">
+withDefaults(
+  defineProps<{
+    text: string;
+    type?: "fa" | "devicon";
+    icon: string | [string, string] | Record<string, unknown>;
+  }>(),
+  { type: "devicon" }
+);
 </script>
 
 <style lang="scss" scoped>

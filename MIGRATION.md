@@ -224,16 +224,26 @@ Goal: adopt modern Vue patterns incrementally.
 - [x] Extract submit-with-loading/retry logic
 
 ### 5.3 Progressive `<script setup lang="ts">` adoption
-- [ ] Start with leaf/shared components (IconTooltip, CollapsibleSection, LocaleSwitch, BurgerMenu, SocialMedia)
-- [ ] Move to feature components (StepForm, TimelineCard, MainMenu)
-- [ ] Migrate views (Home, About, Contact, NotFound)
-- [ ] Convert App.vue
+- [x] Start with leaf/shared components (IconTooltip, CollapsibleSection, LocaleSwitch, BurgerMenu, SocialMedia)
+- [x] Move to feature components (StepForm, TimelineCard, MainMenu)
+- [x] Migrate views (Home, About, Contact, NotFound)
+- [x] Convert App.vue
 
 Checkpoint:
-- [ ] Key components use Composition API and `<script setup lang="ts">`
-- [ ] Shared composables extracted and consumed by features
-- [ ] `pnpm run build` produces zero TS errors under strict mode
-- [ ] `allowJs` can be set to `false` (all source files converted)
+- [x] Key components use Composition API and `<script setup lang="ts">`
+- [x] Shared composables extracted and consumed by features
+- [x] `pnpm run build` produces zero TS errors under strict mode
+- [x] `allowJs` can be set to `false` (all source files converted)
+
+### 5.4 Convert unit tests to TypeScript
+- [ ] Rename all `tests/unit/*.spec.js` → `*.spec.ts`
+- [ ] Fix any type errors surfaced by tsc in test files
+- [ ] Update `vite.config.ts` test `include` pattern to `**/*.spec.ts`
+- [ ] Add `tests/**/*` back to `tsconfig.json` `include`
+
+Checkpoint:
+- [ ] `pnpm exec tsc --noEmit` passes with `tests/**/*` included
+- [ ] `pnpm run test:unit` still passes with `.spec.ts` files
 
 ## TypeScript Migration Decision
 
@@ -241,7 +251,7 @@ Checkpoint:
 
 - `tsconfig.json` uses `strict: true` — no permissive transition period
 - `allowJs: true` during transition so unconverted `.js`/`.vue` files coexist
-- Tests remain in JavaScript (Vitest handles mixed JS/TS natively)
+- Tests converted to TypeScript in Phase 5.4 (`allowJs` flipped back to `false` only after `tests/**/*` is included again)
 - No separate TS-only phase — bootstrap converts in Phase 4.2, components convert in Phase 5.3 alongside `<script setup>` adoption (one touch per file)
 - Rationale: TS + Composition API + `<script setup>` fit naturally together; converting Options API to TS separately is verbose and wastes a refactor pass
 

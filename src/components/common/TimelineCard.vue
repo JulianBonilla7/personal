@@ -55,29 +55,22 @@
   </div>
 </template>
 
-<script>
-export default {
-  data() {
-    return {
-      picked: 0,
-    };
-  },
-  props: {
-    items: {
-      type: Array,
-      default: () => [],
-      validator(value) {
-        return value.every(
-          (item) =>
-            typeof item.companyName === "string" &&
-            typeof item.role === "string" &&
-            typeof item.description === "string" &&
-            typeof item.startDate === "string"
-        );
-      },
-    },
-  },
-};
+<script setup lang="ts">
+import { ref } from "vue";
+
+interface TimelineItem {
+  id?: string | number;
+  companyName: string;
+  role: string;
+  description: string;
+  startDate: string;
+  endDate?: string;
+  companyURL?: string;
+}
+
+withDefaults(defineProps<{ items?: TimelineItem[] }>(), { items: () => [] });
+
+const picked = ref(0);
 </script>
 
 <style lang="scss" scoped>

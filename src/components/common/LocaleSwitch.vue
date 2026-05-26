@@ -7,8 +7,8 @@
         }}</label>
         <select
           id="language-select"
-          v-model="$i18n.locale"
-          @change="updatePageLanguage"
+          :value="locale"
+          @change="setLocale(($event.target as HTMLSelectElement).value)"
         >
           <option v-for="(lang, i) in langs" :key="`Lang${i}`" :value="lang">
             {{ $t(`lang.${lang}`) }}
@@ -22,20 +22,10 @@
   </div>
 </template>
 
-<script>
-export default {
-  name: "LocaleSwitch",
-  data() {
-    return {
-      langs: (import.meta.env.VITE_I18N_SUPPORTED_LOCALE || "en").split(","),
-    };
-  },
-  methods: {
-    updatePageLanguage({ target }) {
-      document.documentElement.setAttribute("lang", target.value);
-    },
-  },
-};
+<script setup lang="ts">
+import { useLocale } from "@/shared/composables/useLocale";
+
+const { langs, locale, setLocale } = useLocale();
 </script>
 
 <style lang="scss" scoped>

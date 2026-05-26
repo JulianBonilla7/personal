@@ -19,19 +19,10 @@
   </nav>
 </template>
 
-<script>
+<script setup lang="ts">
 import LocaleSwitch from "@/components/common/LocaleSwitch.vue";
 import MainMenu from "@/components/layout/MainMenu.vue";
 import BurgerMenu from "@/components/ui/BurgerMenu.vue";
-
-export default {
-  name: "AppHeader",
-  components: {
-    LocaleSwitch,
-    MainMenu,
-    BurgerMenu,
-  },
-};
 </script>
 
 <style lang="scss" scoped>

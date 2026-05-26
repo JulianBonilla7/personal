@@ -9,10 +9,8 @@
   </div>
 </template>
 
-<script>
-export default {
-  name: "NotFoundPage",
-};
+<script setup lang="ts">
+defineOptions({ name: "NotFoundPage" });
 </script>
 
 <style lang="scss" scoped></style>

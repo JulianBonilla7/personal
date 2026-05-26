@@ -14,9 +14,7 @@ import i18n from "@/i18n";
 const locale = ref(i18n.global.locale as string);
 
 export function useLocale() {
-  const langs = (
-    import.meta.env.VITE_I18N_SUPPORTED_LOCALE || "en"
-  ).split(",");
+  const langs = (import.meta.env.VITE_I18N_SUPPORTED_LOCALE || "en").split(",");
 
   function setLocale(code: string): void {
     locale.value = code;

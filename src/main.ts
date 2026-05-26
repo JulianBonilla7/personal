@@ -3,7 +3,7 @@ import App from "./App.vue";
 import router from "./router";
 import i18n from "./i18n";
 
-import { FontAwesomeIcon } from "@/shared/config/fa.js";
+import { FontAwesomeIcon } from "@/shared/config/fa";
 import { plugin as VueTippy } from "vue-tippy";
 import "tippy.js/dist/tippy.css";
 import "tippy.js/animations/scale.css";

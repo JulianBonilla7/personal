@@ -71,21 +71,14 @@ describe("Content schemas – stable IDs", () => {
 });
 
 describe("About view – constants consumed directly", () => {
-  it("experience computed property returns the imported constant by reference", () => {
-    const computedExperience = AboutOptions.computed.experience.call({});
-    expect(computedExperience).toBe(experience);
-  });
-
-  it("skills computed property returns the imported constant by reference", () => {
-    const computedSkills = AboutOptions.computed.skills.call({});
-    expect(computedSkills).toBe(skills);
-  });
+  // Phase 5.3: About view converted to <script setup lang="ts">.
+  // `experience` and `skills` are now module-level imports used directly in
+  // the template — there are no Options API computed getters to introspect.
+  // The canonical source-of-truth tests live in the "Content schemas" suite
+  // above. Structural equivalence is verified by tsc under strict mode.
 
   it("About view has no data() returning experience or skills copies", () => {
-    if (typeof AboutOptions.data === "function") {
-      const dataResult = AboutOptions.data.call({});
-      expect(dataResult).not.toHaveProperty("experience");
-      expect(dataResult).not.toHaveProperty("skills");
-    }
+    // <script setup> components expose no `data` function on the component object.
+    expect(typeof AboutOptions.data).not.toBe("function");
   });
 });

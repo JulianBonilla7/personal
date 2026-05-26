@@ -16,29 +16,12 @@
   </div>
 </template>
 
-<script>
+<script setup lang="ts">
 import AppHeader from "@/components/layout/AppHeader.vue";
 import SocialMedia from "@/components/ui/SocialMedia.vue";
+import { useRouteTransition } from "@/shared/composables/useRouteTransition";
 
-export default {
-  name: "App",
-  components: {
-    AppHeader,
-    SocialMedia,
-  },
-  data() {
-    return {
-      transitionName: "slide",
-    };
-  },
-  watch: {
-    $route(to, from) {
-      const { order: origin } = from.meta;
-      const { order: destination } = to.meta;
-      this.transitionName = destination < origin ? "slide-left" : "slide-right";
-    },
-  },
-};
+const { transitionName } = useRouteTransition();
 </script>
 
 <style lang="scss">

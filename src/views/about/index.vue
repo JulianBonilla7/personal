@@ -53,7 +53,6 @@
               >
                 <IconTooltip
                   :text="skill.key"
-                  :size="skill.size"
                   :type="skill.type"
                   :icon="skill.icon"
                 />
@@ -74,40 +73,26 @@
   </section>
 </template>
 
-<script>
+<script setup lang="ts">
+import { computed } from "vue";
 import CollapsibleSection from "@/components/common/CollapsibleSection.vue";
 import IconTooltip from "@/components/common/IconTooltip.vue";
 import Timeline from "@/components/common/TimelineCard.vue";
 
 import experience from "@/shared/constants/experience";
 import skills from "@/shared/constants/skills";
+import { useLocale } from "@/shared/composables/useLocale";
 
-import { I18nT } from "vue-i18n";
+defineOptions({ name: "AboutPage" });
 
-export default {
-  name: "AboutPage",
-  components: {
-    I18nT,
-    CollapsibleSection,
-    IconTooltip,
-    Timeline,
-  },
-  computed: {
-    experience() {
-      return experience;
-    },
-    skills() {
-      return skills;
-    },
-    url() {
-      const resumeEn =
-        "https://drive.google.com/file/d/19D7D-ZwgO9eULpD8FXgfsn-H_ZZQNOz6/view?usp=sharing";
-      const resumeEs =
-        "https://drive.google.com/file/d/1uKt5NdB0QVrpBMOShA1AVT01LkUwNrGo/view?usp=sharing";
-      return this.$i18n.locale === "es" ? resumeEs : resumeEn;
-    },
-  },
-};
+const { locale } = useLocale();
+
+const resumeEn =
+  "https://drive.google.com/file/d/19D7D-ZwgO9eULpD8FXgfsn-H_ZZQNOz6/view?usp=sharing";
+const resumeEs =
+  "https://drive.google.com/file/d/1uKt5NdB0QVrpBMOShA1AVT01LkUwNrGo/view?usp=sharing";
+
+const url = computed(() => (locale.value === "es" ? resumeEs : resumeEn));
 </script>
 
 <style lang="scss" scoped>

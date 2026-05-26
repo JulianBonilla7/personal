@@ -43,8 +43,6 @@
     </div>
   </div>
 </template>
-<script>
-export default {
-  name: "HomePage",
-};
+<script setup lang="ts">
+defineOptions({ name: "HomePage" });
 </script>

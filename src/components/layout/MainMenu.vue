@@ -14,17 +14,13 @@
   </div>
 </template>
 
-<script>
+<script setup lang="ts">
+import { computed } from "vue";
 import { NAV_MANIFEST } from "@/shared/constants/navigation";
 
-export default {
-  name: "MainMenu",
-  computed: {
-    enabledNav() {
-      return NAV_MANIFEST.filter((entry) => entry.enabled);
-    },
-  },
-};
+const enabledNav = computed(() =>
+  NAV_MANIFEST.filter((entry) => entry.enabled)
+);
 </script>
 
 <style lang="scss" scoped>

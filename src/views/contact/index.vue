@@ -35,7 +35,7 @@
           <div class="message-body">
             <!--FORM-->
             <StepForm
-              v-if="!submitError"
+              v-if="!submitError && !loading"
               :key="formKey"
               honeypot
               :questions="questions"
@@ -45,14 +45,14 @@
               <span>{{ $t("contact.thanks") }}</span>
             </StepForm>
             <!--LOADING STATE-->
-            <div v-if="loading">
+            <div v-else-if="loading">
               <p class="mb-3 is-family-secondary">
                 {{ $t("contact.loading") }}
               </p>
               <button class="button is-loading is-text is-large"></button>
             </div>
             <!--ERROR STATE-->
-            <div v-if="submitError">
+            <div v-else-if="submitError">
               <p class="mb-3 is-family-secondary has-text-danger-light">
                 {{ $t("contact.error") }}
               </p>
@@ -67,88 +67,50 @@
   </section>
 </template>
 
-<script>
-import axios from "axios";
-import {
-  FORMSPREE_ENDPOINT,
-  FIELD_MAX_LENGTHS,
-} from "@/shared/constants/config";
-
+<script setup lang="ts">
+import { ref } from "vue";
 import StepForm from "@/components/ui/StepForm.vue";
+import { useSubmit } from "@/shared/composables/useSubmit";
 
-export default {
-  name: "ContactPage",
-  components: {
-    StepForm,
-  },
-  methods: {
-    submitContactForm(data) {
-      this.sendEmail(data);
-    },
-    onValidate(isValid) {
-      this.valid = isValid;
-    },
-    _http(url, data) {
-      return axios.post(url, data);
-    },
-    async sendEmail(rawData) {
-      const trimField = (val, max) =>
-        typeof val === "string" ? val.trim().slice(0, max) : val;
+defineOptions({ name: "ContactPage" });
 
-      const data = {
-        ...rawData,
-        name: trimField(rawData.name, FIELD_MAX_LENGTHS.name),
-        email: trimField(rawData.email, FIELD_MAX_LENGTHS.email),
-        message: trimField(rawData.message, FIELD_MAX_LENGTHS.message),
-        _subject: trimField(rawData._subject, FIELD_MAX_LENGTHS.subject),
-      };
+const { loading, submitError, formKey, submit, retry } = useSubmit();
 
-      this.loading = true;
-      this.submitError = false;
-      try {
-        await this._http(this.formURL, data);
-      } catch (err) {
-        void err;
-        this.submitError = true;
-      } finally {
-        this.loading = false;
-      }
-    },
-    retrySubmission() {
-      this.submitError = false;
-      this.formKey += 1;
-    },
+const valid = ref(true);
+const email = "mailto:jfbonillago@gmail.com";
+
+const questions = [
+  { label: "contact.subject", name: "_subject" },
+  { label: "contact.details", name: "message" },
+  { label: "contact.name", name: "name" },
+  { label: "contact.email", name: "email", type: "email" },
+];
+
+function submitContactForm(data: Record<string, string>): void {
+  submit(data);
+}
+
+function retrySubmission(): void {
+  retry();
+}
+
+function onValidate(isValid: boolean): void {
+  valid.value = isValid;
+}
+
+defineExpose({
+  get loading() {
+    return loading.value;
   },
-  data() {
-    return {
-      formURL: FORMSPREE_ENDPOINT,
-      loading: false,
-      valid: true,
-      submitError: false,
-      formKey: 0,
-      email: "mailto:jfbonillago@gmail.com",
-      questions: [
-        {
-          label: "contact.subject",
-          name: "_subject",
-        },
-        {
-          label: "contact.details",
-          name: "message",
-        },
-        {
-          label: "contact.name",
-          name: "name",
-        },
-        {
-          label: "contact.email",
-          name: "email",
-          type: "email",
-        },
-      ],
-    };
+  get submitError() {
+    return submitError.value;
   },
-};
+  get formKey() {
+    return formKey.value;
+  },
+  submit,
+  retrySubmission,
+});
 </script>
 
 <style lang="scss" scoped>

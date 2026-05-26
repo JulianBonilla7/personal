@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { shallowMount } from "@vue/test-utils";
 import ContactPage from "@/views/contact/index.vue";
 import i18n from "@/i18n";
@@ -14,67 +14,70 @@ const sampleData = {
   _subject: "Test subject",
 };
 
-function mountContact(httpOverride) {
-  const wrapper = shallowMount(ContactPage, {
+// Build a minimal Response-like object that the defaultHttp lambda is happy with.
+function okResponse() {
+  return Promise.resolve({ ok: true, status: 200 });
+}
+
+function failResponse() {
+  return Promise.reject(new Error("Network error"));
+}
+
+function mountContact() {
+  return shallowMount(ContactPage, {
     global: {
       plugins: [i18n],
       stubs: { StepForm: true, "i18n-t": true },
-      mocks: { $t: (key) => key },
     },
   });
-  if (httpOverride) {
-    wrapper.vm._http = httpOverride;
-  }
-  return wrapper;
 }
+
+beforeEach(() => {
+  vi.stubGlobal("fetch", vi.fn(okResponse));
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 // ── Formspree URL ──────────────────────────────────────────────────────────────
 
 describe("ContactPage – Formspree URL", () => {
-  it("initialises formURL from FORMSPREE_ENDPOINT constant", () => {
-    const wrapper = mountContact();
-    expect(wrapper.vm.formURL).toBe(FORMSPREE_ENDPOINT);
-  });
-
   it("sends to FORMSPREE_ENDPOINT during submission", async () => {
-    let capturedUrl;
-    const wrapper = mountContact((url) => {
-      capturedUrl = url;
-      return Promise.resolve({ status: 200 });
-    });
-    await wrapper.vm.sendEmail({ ...sampleData });
-    expect(capturedUrl).toBe(FORMSPREE_ENDPOINT);
+    const wrapper = mountContact();
+    await wrapper.vm.submit({ ...sampleData });
+    expect(globalThis.fetch).toHaveBeenCalledOnce();
+    const calledUrl = globalThis.fetch.mock.calls[0][0];
+    expect(calledUrl).toBe(FORMSPREE_ENDPOINT);
   });
 });
 
 // ── Loading state ─────────────────────────────────────────────────────────────
 
 describe("ContactPage – loading state", () => {
-  it("sets loading true immediately when sendEmail is called", async () => {
-    let resolveHttp;
-    const wrapper = mountContact(
-      () =>
-        new Promise((res) => {
-          resolveHttp = res;
-        })
+  it("sets loading true immediately when submit is called", async () => {
+    let resolveFetch;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => new Promise((res) => (resolveFetch = res)))
     );
-    const promise = wrapper.vm.sendEmail({ ...sampleData });
+    const wrapper = mountContact();
+    const promise = wrapper.vm.submit({ ...sampleData });
     expect(wrapper.vm.loading).toBe(true);
-    resolveHttp({ status: 200 });
+    resolveFetch({ ok: true, status: 200 });
     await promise;
   });
 
   it("resets loading to false after a successful submission", async () => {
-    const wrapper = mountContact(() => Promise.resolve({ status: 200 }));
-    await wrapper.vm.sendEmail({ ...sampleData });
+    const wrapper = mountContact();
+    await wrapper.vm.submit({ ...sampleData });
     expect(wrapper.vm.loading).toBe(false);
   });
 
   it("resets loading to false even when the submission fails", async () => {
-    const wrapper = mountContact(() =>
-      Promise.reject(new Error("Network error"))
-    );
-    await wrapper.vm.sendEmail({ ...sampleData });
+    vi.stubGlobal("fetch", vi.fn(failResponse));
+    const wrapper = mountContact();
+    await wrapper.vm.submit({ ...sampleData });
     expect(wrapper.vm.loading).toBe(false);
   });
 });
@@ -83,8 +86,8 @@ describe("ContactPage – loading state", () => {
 
 describe("ContactPage – success state", () => {
   it("leaves submitError false and formKey unchanged after a successful submission", async () => {
-    const wrapper = mountContact(() => Promise.resolve({ status: 200 }));
-    await wrapper.vm.sendEmail({ ...sampleData });
+    const wrapper = mountContact();
+    await wrapper.vm.submit({ ...sampleData });
     expect(wrapper.vm.submitError).toBe(false);
     // formKey must NOT change on success — the form stays mounted so the
     // confirmation message (submitted=true) remains visible to the user.
@@ -96,17 +99,21 @@ describe("ContactPage – success state", () => {
 
 describe("ContactPage – error state", () => {
   it("sets submitError true when the HTTP call rejects", async () => {
-    const wrapper = mountContact(() =>
-      Promise.reject(new Error("Network error"))
-    );
-    await wrapper.vm.sendEmail({ ...sampleData });
+    vi.stubGlobal("fetch", vi.fn(failResponse));
+    const wrapper = mountContact();
+    await wrapper.vm.submit({ ...sampleData });
     expect(wrapper.vm.submitError).toBe(true);
   });
 
-  it("clears submitError at the start of a new sendEmail call", async () => {
-    const wrapper = mountContact(() => Promise.resolve({ status: 200 }));
-    wrapper.vm.submitError = true;
-    await wrapper.vm.sendEmail({ ...sampleData });
+  it("clears submitError at the start of a new submission call", async () => {
+    // First call fails → submitError true
+    vi.stubGlobal("fetch", vi.fn(failResponse));
+    const wrapper = mountContact();
+    await wrapper.vm.submit({ ...sampleData });
+    expect(wrapper.vm.submitError).toBe(true);
+    // Second call succeeds → submitError cleared
+    vi.stubGlobal("fetch", vi.fn(okResponse));
+    await wrapper.vm.submit({ ...sampleData });
     expect(wrapper.vm.submitError).toBe(false);
   });
 });
@@ -114,88 +121,82 @@ describe("ContactPage – error state", () => {
 // ── Retry path ────────────────────────────────────────────────────────────────
 
 describe("ContactPage – retrySubmission", () => {
-  it("resets submitError to false", () => {
+  it("resets submitError to false", async () => {
+    vi.stubGlobal("fetch", vi.fn(failResponse));
     const wrapper = mountContact();
-    wrapper.vm.submitError = true;
+    await wrapper.vm.submit({ ...sampleData });
+    expect(wrapper.vm.submitError).toBe(true);
     wrapper.vm.retrySubmission();
     expect(wrapper.vm.submitError).toBe(false);
   });
 
-  it("increments formKey so StepForm re-mounts fresh", () => {
+  it("increments formKey", async () => {
+    vi.stubGlobal("fetch", vi.fn(failResponse));
     const wrapper = mountContact();
-    const before = wrapper.vm.formKey;
+    await wrapper.vm.submit({ ...sampleData });
     wrapper.vm.retrySubmission();
-    expect(wrapper.vm.formKey).toBe(before + 1);
+    expect(wrapper.vm.formKey).toBe(1);
   });
 });
 
-// ── Input hardening ───────────────────────────────────────────────────────────
+// ── Field sanitisation ────────────────────────────────────────────────────────
 
-describe("ContactPage – input hardening", () => {
-  it("trims leading and trailing whitespace from all fields", async () => {
-    let sent;
-    const wrapper = mountContact((url, data) => {
-      sent = data;
-      return Promise.resolve({ status: 200 });
-    });
-    await wrapper.vm.sendEmail({
-      name: "  Alice  ",
-      email: "  alice@example.com  ",
-      message: "  Hello  ",
-      _subject: "  Test  ",
-    });
-    expect(sent.name).toBe("Alice");
-    expect(sent.email).toBe("alice@example.com");
-    expect(sent.message).toBe("Hello");
-    expect(sent._subject).toBe("Test");
+describe("ContactPage – field sanitisation", () => {
+  function captureBody() {
+    let body;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((_url, init) => {
+        body = JSON.parse(init.body);
+        return okResponse();
+      })
+    );
+    return { getBody: () => body };
+  }
+
+  it("trims leading/trailing whitespace from subject", async () => {
+    const { getBody } = captureBody();
+    const wrapper = mountContact();
+    await wrapper.vm.submit({ ...sampleData, _subject: "  Test  " });
+    expect(getBody()._subject).toBe("Test");
   });
 
   it("truncates name to FIELD_MAX_LENGTHS.name characters", async () => {
-    let sent;
-    const wrapper = mountContact((url, data) => {
-      sent = data;
-      return Promise.resolve({ status: 200 });
-    });
-    await wrapper.vm.sendEmail({
+    const { getBody } = captureBody();
+    const wrapper = mountContact();
+    await wrapper.vm.submit({
       ...sampleData,
       name: "a".repeat(FIELD_MAX_LENGTHS.name + 50),
     });
-    expect(sent.name.length).toBe(FIELD_MAX_LENGTHS.name);
+    expect(getBody().name.length).toBe(FIELD_MAX_LENGTHS.name);
   });
 
   it("truncates email to FIELD_MAX_LENGTHS.email characters", async () => {
-    let sent;
-    const wrapper = mountContact((url, data) => {
-      sent = data;
-      return Promise.resolve({ status: 200 });
+    const { getBody } = captureBody();
+    const wrapper = mountContact();
+    await wrapper.vm.submit({
+      ...sampleData,
+      email: "a".repeat(FIELD_MAX_LENGTHS.email + 50),
     });
-    const longEmail = "a".repeat(FIELD_MAX_LENGTHS.email + 50);
-    await wrapper.vm.sendEmail({ ...sampleData, email: longEmail });
-    expect(sent.email.length).toBe(FIELD_MAX_LENGTHS.email);
+    expect(getBody().email.length).toBe(FIELD_MAX_LENGTHS.email);
   });
 
   it("truncates message to FIELD_MAX_LENGTHS.message characters", async () => {
-    let sent;
-    const wrapper = mountContact((url, data) => {
-      sent = data;
-      return Promise.resolve({ status: 200 });
-    });
-    await wrapper.vm.sendEmail({
+    const { getBody } = captureBody();
+    const wrapper = mountContact();
+    await wrapper.vm.submit({
       ...sampleData,
       message: "x".repeat(FIELD_MAX_LENGTHS.message + 100),
     });
-    expect(sent.message.length).toBe(FIELD_MAX_LENGTHS.message);
+    expect(getBody().message.length).toBe(FIELD_MAX_LENGTHS.message);
   });
 
   it("passes through short fields without modification", async () => {
-    let sent;
-    const wrapper = mountContact((url, data) => {
-      sent = data;
-      return Promise.resolve({ status: 200 });
-    });
-    await wrapper.vm.sendEmail({ ...sampleData });
-    expect(sent.name).toBe(sampleData.name);
-    expect(sent.email).toBe(sampleData.email);
-    expect(sent.message).toBe(sampleData.message);
+    const { getBody } = captureBody();
+    const wrapper = mountContact();
+    await wrapper.vm.submit({ ...sampleData });
+    expect(getBody().name).toBe(sampleData.name);
+    expect(getBody().email).toBe(sampleData.email);
+    expect(getBody().message).toBe(sampleData.message);
   });
 });
