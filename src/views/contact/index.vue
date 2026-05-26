@@ -33,26 +33,25 @@
       <div class="column">
         <article class="message" :class="valid ? 'is-primary' : 'is-danger'">
           <div class="message-body">
-            <!--FORM-->
+            <!--FORM (stays mounted during loading so submitted state is preserved)-->
             <StepForm
-              v-if="!submitError && !loading"
+              v-if="!submitError"
               :key="formKey"
               honeypot
               :questions="questions"
               @form:submit="submitContactForm"
               @form:validate="onValidate"
             >
-              <span>{{ $t("contact.thanks") }}</span>
+              <template v-if="loading">
+                <p class="mb-3 is-family-secondary">
+                  {{ $t("contact.loading") }}
+                </p>
+                <button class="button is-loading is-text is-large"></button>
+              </template>
+              <span v-else>{{ $t("contact.thanks") }}</span>
             </StepForm>
-            <!--LOADING STATE-->
-            <div v-else-if="loading">
-              <p class="mb-3 is-family-secondary">
-                {{ $t("contact.loading") }}
-              </p>
-              <button class="button is-loading is-text is-large"></button>
-            </div>
             <!--ERROR STATE-->
-            <div v-else-if="submitError">
+            <div v-else>
               <p class="mb-3 is-family-secondary has-text-danger-light">
                 {{ $t("contact.error") }}
               </p>
