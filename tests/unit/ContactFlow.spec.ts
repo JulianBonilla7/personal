@@ -46,8 +46,9 @@ describe("ContactPage – Formspree URL", () => {
   it("sends to FORMSPREE_ENDPOINT during submission", async () => {
     const wrapper = mountContact();
     await wrapper.vm.submit({ ...sampleData });
-    expect(globalThis.fetch).toHaveBeenCalledOnce();
-    const calledUrl = globalThis.fetch.mock.calls[0][0];
+    const mockedFetch = vi.mocked(globalThis.fetch);
+    expect(mockedFetch).toHaveBeenCalledOnce();
+    const calledUrl = mockedFetch.mock.calls[0][0];
     expect(calledUrl).toBe(FORMSPREE_ENDPOINT);
   });
 });
@@ -56,15 +57,15 @@ describe("ContactPage – Formspree URL", () => {
 
 describe("ContactPage – loading state", () => {
   it("sets loading true immediately when submit is called", async () => {
-    let resolveFetch;
+    let resolveFetch!: (value: Response) => void;
     vi.stubGlobal(
       "fetch",
-      vi.fn(() => new Promise((res) => (resolveFetch = res)))
+      vi.fn(() => new Promise<Response>((res) => { resolveFetch = res; }))
     );
     const wrapper = mountContact();
     const promise = wrapper.vm.submit({ ...sampleData });
     expect(wrapper.vm.loading).toBe(true);
-    resolveFetch({ ok: true, status: 200 });
+    resolveFetch({ ok: true, status: 200 } as unknown as Response);
     await promise;
   });
 
@@ -143,11 +144,11 @@ describe("ContactPage – retrySubmission", () => {
 
 describe("ContactPage – field sanitisation", () => {
   function captureBody() {
-    let body;
+    let body!: Record<string, string>;
     vi.stubGlobal(
       "fetch",
-      vi.fn((_url, init) => {
-        body = JSON.parse(init.body);
+      vi.fn((_url: string, init: RequestInit) => {
+        body = JSON.parse(init.body as string) as Record<string, string>;
         return okResponse();
       })
     );

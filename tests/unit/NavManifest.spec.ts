@@ -8,7 +8,7 @@ describe("NAV_MANIFEST structure", () => {
     for (const entry of NAV_MANIFEST) {
       for (const field of REQUIRED_FIELDS) {
         expect(
-          entry[field],
+          (entry as unknown as Record<string, unknown>)[field],
           `entry '${entry.name}' missing field '${field}'`
         ).toBeDefined();
       }

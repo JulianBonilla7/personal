@@ -29,7 +29,7 @@ describe("Content schemas – stable IDs", () => {
       ];
       experience.forEach((entry) => {
         for (const field of required) {
-          expect(entry[field], `entry missing field '${field}'`).toBeDefined();
+          expect((entry as unknown as Record<string, unknown>)[field], `entry missing field '${field}'`).toBeDefined();
         }
       });
     });
@@ -79,6 +79,6 @@ describe("About view – constants consumed directly", () => {
 
   it("About view has no data() returning experience or skills copies", () => {
     // <script setup> components expose no `data` function on the component object.
-    expect(typeof AboutOptions.data).not.toBe("function");
+    expect(typeof (AboutOptions as Record<string, unknown>).data).not.toBe("function");
   });
 });

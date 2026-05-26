@@ -25,5 +25,15 @@ module.exports = {
         node: true,
       },
     },
+    {
+      // TypeScript files: disable rules that tsc handles more accurately.
+      // - no-unused-vars: tsc catches unused vars; ESLint flags type-param names as FP.
+      // - no-undef: tsc resolves all type references; ESLint doesn't see TS lib types.
+      files: ["**/*.ts"],
+      rules: {
+        "no-unused-vars": "off",
+        "no-undef": "off",
+      },
+    },
   ],
 };

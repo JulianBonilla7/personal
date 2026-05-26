@@ -1,6 +1,24 @@
 import { describe, it, expect, afterEach } from "vitest";
-import { mount } from "@vue/test-utils";
+import { mount, type VueWrapper } from "@vue/test-utils";
+import type { ComponentPublicInstance } from "vue";
 import StepForm from "@/components/ui/StepForm.vue";
+
+// Matches the defineExpose shape in StepForm.vue
+// Keep in sync with defineExpose in src/components/ui/StepForm.vue
+interface StepFormVM {
+  current: number;
+  submitted: boolean;
+  invalid: boolean;
+  error: string;
+  totalQuestions: number;
+  formState: string;
+  validate: () => boolean;
+  nextQuestion: () => void;
+  onSubmit: () => void;
+  reset: () => void;
+}
+
+type StepFormWrapper = VueWrapper<ComponentPublicInstance & StepFormVM>;
 
 const FA_STUB = { template: "<span />" };
 
@@ -10,17 +28,17 @@ const defaultQuestions = [
   { name: "message", label: "contact.message" },
 ];
 
-let wrapper;
+let wrapper: StepFormWrapper;
 
-function mountForm(questions = defaultQuestions) {
+function mountForm(questions = defaultQuestions): StepFormWrapper {
   wrapper = mount(StepForm, {
     props: { questions },
     global: {
-      mocks: { $t: (k) => k },
+      mocks: { $t: (k: string) => k },
       stubs: { FontAwesomeIcon: FA_STUB },
     },
     attachTo: document.body,
-  });
+  }) as unknown as StepFormWrapper;
   return wrapper;
 }
 
@@ -74,9 +92,9 @@ describe("StepForm – validate() empty input", () => {
   it("emits form:validate with false for empty input", () => {
     const wrapper = mountForm();
     wrapper.vm.validate();
-    const emitted = wrapper.emitted("form:validate");
+    const emitted = wrapper.emitted<[boolean]>("form:validate");
     expect(emitted).toBeTruthy();
-    expect(emitted[0][0]).toBe(false);
+    expect(emitted![0][0]).toBe(false);
   });
 });
 
@@ -86,7 +104,7 @@ describe("StepForm – validate() empty input", () => {
  * Helper: advance the form to a given step index by filling in each prior
  * field with a valid placeholder value and calling nextQuestion().
  */
-async function advanceTo(wrapper, targetIndex) {
+async function advanceTo(wrapper: StepFormWrapper, targetIndex: number): Promise<void> {
   for (let i = 0; i < targetIndex; i++) {
     const input = wrapper.find(".current input");
     await input.setValue("placeholder");
@@ -118,8 +136,8 @@ describe("StepForm – validate() invalid email", () => {
     await input.setValue("bad@");
     wrapper.vm.validate();
 
-    const emitted = wrapper.emitted("form:validate");
-    expect(emitted[emitted.length - 1][0]).toBe(false);
+    const emitted = wrapper.emitted<[boolean]>("form:validate");
+    expect(emitted![emitted!.length - 1][0]).toBe(false);
   });
 
   it("accepts a well-formed email address", async () => {
@@ -161,8 +179,8 @@ describe("StepForm – validate() valid input", () => {
     await input.setValue("Alice");
 
     wrapper.vm.validate();
-    const emitted = wrapper.emitted("form:validate");
-    expect(emitted[emitted.length - 1][0]).toBe(true);
+    const emitted = wrapper.emitted<[boolean]>("form:validate");
+    expect(emitted![emitted!.length - 1][0]).toBe(true);
   });
 });
 
@@ -241,10 +259,10 @@ describe("StepForm – reset()", () => {
     const wrapper = mountForm();
     const input = wrapper.find(".current input");
     await input.setValue("Some value");
-    expect(input.element.value).toBe("Some value");
+    expect((input.element as HTMLInputElement).value).toBe("Some value");
 
     wrapper.vm.reset();
-    expect(input.element.value).toBe("");
+    expect((input.element as HTMLInputElement).value).toBe("");
   });
 });
 
@@ -267,9 +285,9 @@ describe("StepForm – form:submit payload", () => {
 
     wrapper.vm.onSubmit();
 
-    const emitted = wrapper.emitted("form:submit");
+    const emitted = wrapper.emitted<[Record<string, string>]>("form:submit");
     expect(emitted).toBeTruthy();
-    const payload = emitted[0][0];
+    const payload = emitted![0][0];
     expect(typeof payload).toBe("object");
     expect(payload).not.toBeInstanceOf(FormData);
     expect(payload.name).toBe("John");

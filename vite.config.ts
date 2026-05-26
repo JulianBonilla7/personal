@@ -28,7 +28,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     globals: false,
-    include: ["tests/unit/**/*.spec.js"],
+    include: ["tests/unit/**/*.spec.ts"],
     css: false,
   },
 });

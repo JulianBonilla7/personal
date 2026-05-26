@@ -236,14 +236,14 @@ Checkpoint:
 - [x] `allowJs` can be set to `false` (all source files converted)
 
 ### 5.4 Convert unit tests to TypeScript
-- [ ] Rename all `tests/unit/*.spec.js` → `*.spec.ts`
-- [ ] Fix any type errors surfaced by tsc in test files
-- [ ] Update `vite.config.ts` test `include` pattern to `**/*.spec.ts`
-- [ ] Add `tests/**/*` back to `tsconfig.json` `include`
+- [x] Rename all `tests/unit/*.spec.js` → `*.spec.ts`
+- [x] Fix any type errors surfaced by tsc in test files
+- [x] Update `vite.config.ts` test `include` pattern to `**/*.spec.ts`
+- [x] Add `tests/**/*` back to `tsconfig.json` `include`
 
 Checkpoint:
-- [ ] `pnpm exec tsc --noEmit` passes with `tests/**/*` included
-- [ ] `pnpm run test:unit` still passes with `.spec.ts` files
+- [x] `pnpm exec tsc --noEmit` passes with `tests/**/*` included
+- [x] `pnpm run test:unit` still passes with `.spec.ts` files
 
 ## TypeScript Migration Decision
 

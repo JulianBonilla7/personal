@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach, beforeEach } from "vitest";
-import { mount } from "@vue/test-utils";
+import { mount, type VueWrapper } from "@vue/test-utils";
 import { nextTick } from "vue";
 import { createRouter, createMemoryHistory } from "vue-router";
 
@@ -11,32 +11,32 @@ import { FORMSPREE_ENDPOINT } from "@/shared/constants/config";
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 /** Mount a composable inside a minimal component and return the result. */
-function withSetup(composable, mountOptions = {}) {
-  let result;
+function withSetup<T>(composable: () => T, mountOptions: Parameters<typeof mount>[1] = {}): T {
+  let result!: T;
   const TestComponent = {
     template: "<div />",
     setup() {
       result = composable();
-      return result ?? {};
+      return {};
     },
   };
   mount(TestComponent, mountOptions);
   return result;
 }
 
-let wrapperToUnmount;
+let wrapperToUnmount: VueWrapper | null = null;
 afterEach(() => {
   wrapperToUnmount?.unmount();
   wrapperToUnmount = null;
 });
 
-function withSetupTracked(composable, mountOptions = {}) {
-  let result;
+function withSetupTracked<T>(composable: () => T, mountOptions: Parameters<typeof mount>[1] = {}): T {
+  let result!: T;
   const TestComponent = {
     template: "<div />",
     setup() {
       result = composable();
-      return result ?? {};
+      return {};
     },
   };
   wrapperToUnmount = mount(TestComponent, mountOptions);
@@ -143,7 +143,7 @@ describe("useLocale – shape", () => {
 });
 
 describe("useLocale – setLocale", () => {
-  let savedLocale;
+  let savedLocale: string;
 
   beforeEach(() => {
     savedLocale = useLocale().locale.value;
@@ -189,8 +189,8 @@ describe("useSubmit – initial state", () => {
 
 describe("useSubmit – loading state", () => {
   it("sets loading true immediately when submit is called", async () => {
-    let resolve;
-    const http = () => new Promise((r) => (resolve = r));
+    let resolve!: (value: unknown) => void;
+    const http = () => new Promise((r) => (resolve = r as (value: unknown) => void));
     const { loading, submit } = useSubmit(FORMSPREE_ENDPOINT, http);
     const pending = submit({ ...sampleData });
     expect(loading.value).toBe(true);
@@ -235,8 +235,8 @@ describe("useSubmit – error state", () => {
 
 describe("useSubmit – http call", () => {
   it("calls http with the configured url", async () => {
-    let capturedUrl;
-    const http = (url) => {
+    let capturedUrl!: string;
+    const http = (url: string): Promise<unknown> => {
       capturedUrl = url;
       return Promise.resolve();
     };
@@ -246,8 +246,8 @@ describe("useSubmit – http call", () => {
   });
 
   it("trims leading/trailing whitespace from string fields", async () => {
-    let capturedData;
-    const http = (_, data) => {
+    let capturedData!: Record<string, unknown>;
+    const http = (_url: string, data: Record<string, unknown>): Promise<unknown> => {
       capturedData = data;
       return Promise.resolve();
     };
@@ -262,8 +262,8 @@ describe("useSubmit – http call", () => {
   });
 
   it("passes non-string fields through unchanged", async () => {
-    let capturedData;
-    const http = (_, data) => {
+    let capturedData!: Record<string, unknown>;
+    const http = (_url: string, data: Record<string, unknown>): Promise<unknown> => {
       capturedData = data;
       return Promise.resolve();
     };

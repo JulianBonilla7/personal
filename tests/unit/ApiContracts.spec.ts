@@ -34,7 +34,7 @@ describe("StepForm – form:submit payload", () => {
     const wrapper = shallowMount(StepForm, {
       props: { questions },
       global: {
-        mocks: { $t: (k) => k, $i18n: { t: (k) => k } },
+        mocks: { $t: (k: string) => k, $i18n: { t: (k: string) => k } },
         stubs: { FontAwesomeIcon: FA_STUB },
       },
       attachTo: document.body,
@@ -47,9 +47,9 @@ describe("StepForm – form:submit payload", () => {
 
     wrapper.vm.onSubmit();
 
-    const emitted = wrapper.emitted("form:submit");
+    const emitted = wrapper.emitted<[Record<string, string>]>("form:submit");
     expect(emitted).toBeTruthy();
-    const payload = emitted[0][0];
+    const payload = emitted![0][0];
 
     expect(typeof payload).toBe("object");
     expect(payload).not.toBeInstanceOf(FormData);
@@ -61,7 +61,7 @@ describe("StepForm – form:submit payload", () => {
     const wrapper = shallowMount(StepForm, {
       props: { questions },
       global: {
-        mocks: { $t: (k) => k, $i18n: { t: (k) => k } },
+        mocks: { $t: (k: string) => k, $i18n: { t: (k: string) => k } },
         stubs: { FontAwesomeIcon: FA_STUB },
       },
       attachTo: document.body,
@@ -69,8 +69,8 @@ describe("StepForm – form:submit payload", () => {
 
     wrapper.vm.onSubmit();
 
-    const emitted = wrapper.emitted("form:submit");
-    const payload = emitted[0][0];
+    const emitted = wrapper.emitted<[Record<string, string>]>("form:submit");
+    const payload = emitted![0][0];
     expect(Object.keys(payload)).toEqual(
       expect.arrayContaining(["name", "email"])
     );

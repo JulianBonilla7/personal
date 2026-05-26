@@ -5,15 +5,12 @@ import pt from "@/locales/pt.json";
 
 /**
  * Recursively collect all dot-separated leaf key paths from a nested object.
- * @param {object} obj
- * @param {string} prefix
- * @returns {string[]}
  */
-function collectKeys(obj, prefix = "") {
+function collectKeys(obj: Record<string, unknown>, prefix = ""): string[] {
   return Object.keys(obj).flatMap((key) => {
     const path = prefix ? `${prefix}.${key}` : key;
     return typeof obj[key] === "object" && obj[key] !== null
-      ? collectKeys(obj[key], path)
+      ? collectKeys(obj[key] as Record<string, unknown>, path)
       : [path];
   });
 }
