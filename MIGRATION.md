@@ -219,9 +219,9 @@ Goal: adopt modern Vue patterns incrementally.
 - [x] Add lifecycle-safe cleanup using Vue 3 unmount hooks
 
 ### 5.2 Shared composables
-- [ ] Extract route transition logic
-- [ ] Extract locale switching logic
-- [ ] Extract submit-with-loading/retry logic
+- [x] Extract route transition logic
+- [x] Extract locale switching logic
+- [x] Extract submit-with-loading/retry logic
 
 ### 5.3 Progressive `<script setup lang="ts">` adoption
 - [ ] Start with leaf/shared components (IconTooltip, CollapsibleSection, LocaleSwitch, BurgerMenu, SocialMedia)
