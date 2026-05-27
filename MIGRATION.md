@@ -198,14 +198,14 @@ Goal: migrate from Vue CLI/webpack to Vite. Vue CLI is deprecated; Vite is the s
 ### 4.3 Playwright E2E setup
 - [x] Install `@playwright/test` and run `playwright install chromium`
 - [x] Add `playwright.config.ts` with `webServer` auto-starting `pnpm run serve`
-- [ ] Create `tests/e2e/` with smoke tests: navigation, locale switch, collapsible, contact form steps, 404
-- [ ] Add `"test:e2e": "playwright test"` script to `package.json`
-- [ ] Add Playwright artifacts to `.gitignore`
+- [x] Create `tests/e2e/` with smoke tests: navigation, locale switch, collapsible, contact form steps, 404
+- [x] Add `"test:e2e": "playwright test"` script to `package.json`
+- [x] Add Playwright artifacts to `.gitignore`
 
 Checkpoint:
-- [ ] `pnpm run build` produces a correct bundle via Vite
-- [ ] `pnpm run test:unit` still passes after config consolidation
-- [ ] `pnpm run test:e2e` passes against dev server
+- [x] `pnpm run build` produces a correct bundle via Vite
+- [x] `pnpm run test:unit` still passes after config consolidation
+- [x] `pnpm run test:e2e` passes against dev server
 - [ ] Production deploy on Render succeeds
 - [ ] Deep links work under history-mode rewrite configuration
 
@@ -244,6 +244,29 @@ Checkpoint:
 Checkpoint:
 - [x] `pnpm exec tsc --noEmit` passes with `tests/**/*` included
 - [x] `pnpm run test:unit` still passes with `.spec.ts` files
+
+### 5.5 Bulma CSS framework upgrade (0.9 → 1.x)
+- [x] Upgrade `bulma` from `^0.9.0` to `^1.0.4`
+- [x] Migrate Sass import system from `@import` to `@use`/`@forward` throughout
+- [x] Configure `vite.config.ts` Sass options: `additionalData`, `loadPaths`, `silenceDeprecations`
+- [x] Refactor `_setup.scss` as the single `@forward "bulma/sass/utilities" with (...)` configuration point
+- [x] Override grey scale variables in `_setup.scss` (`$grey-darker` → `$grey-lightest`) to restore achromatic values (Bulma 1.x hardcodes `hsl(221, 14%, L%)`)
+- [x] Rebuild `_bulma.scss` as partial `@forward` bundle; fix module paths changed in 1.x (`elements/other` → `helpers/other`, `container`/`level` → `layout/`)
+- [x] Add `@forward "bulma/sass/elements/block"` to `_bulma.scss` (new in 1.x, needed for `.block` spacing)
+- [x] Migrate `LocaleSwitch.vue`: replace deprecated `darken()` with `color.adjust(..., $lightness: -10%)`
+- [x] Migrate `TimelineCard.vue`: `@use "timeline" with (...)` passing Bulma SCSS variables
+- [x] Migrate `StepForm.vue`: `@use "stepform"`
+- [x] Add `_styles.scss` CSS variable overrides for Bulma 0.9 visual parity (hero gradient, hero padding, font family, title weight/line-height, box shadow, message background, message colors, button transitions)
+- [x] Fix `MainMenu.vue`: remove `pull="left"` from `<font-awesome-icon>` (Bulma 1.x already adds `gap`); scope `.navbar-item { gap: 0.4rem }`
+- [x] Fix `CollapsibleSection.vue`: add `margin-bottom` to toggle button; restore `color: inherit` (remove static `has-text-info-light`), add info-light on `:hover` only
+- [x] Fix `about/index.vue`: add `.skills .block { margin-bottom: 1.5rem }` for skill category spacing
+- [x] Fix `contact/index.vue`: add `block` class to paragraphs; restore message colors (border bright, text dark)
+
+Checkpoint:
+- [x] `pnpm run test:unit` passes (104 tests)
+- [x] `pnpm run lint` passes (0 errors)
+- [x] All pages render correctly in both light and dark system color schemes
+- [ ] VRT baselines updated to reflect Bulma 1.x appearance
 
 ## TypeScript Migration Decision
 
