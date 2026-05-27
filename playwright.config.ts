@@ -9,11 +9,23 @@ export default defineConfig({
   use: {
     baseURL: "http://localhost:5173",
     trace: "on-first-retry",
+    // Stable viewport for consistent screenshots across platforms.
+    viewport: { width: 1280, height: 900 },
+  },
+  expect: {
+    toHaveScreenshot: {
+      // Disable CSS animations and transitions before capturing so VRTs are
+      // not affected by in-progress transitions.
+      animations: "disabled",
+      // Allow up to 1 % pixel difference to tolerate sub-pixel anti-aliasing
+      // variation across rendering environments.
+      maxDiffPixelRatio: 0.01,
+    },
   },
   projects: [
     {
       name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 900 } },
     },
   ],
   outputDir: "test-results/",
