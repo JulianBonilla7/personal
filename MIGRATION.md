@@ -266,7 +266,7 @@ Checkpoint:
 - [x] `pnpm run test:unit` passes (104 tests)
 - [x] `pnpm run lint` passes (0 errors)
 - [x] All pages render correctly in both light and dark system color schemes
-- [ ] VRT baselines updated to reflect Bulma 1.x appearance
+- [x] VRT baselines updated to reflect Bulma 1.x appearance
 
 ## TypeScript Migration Decision
 
