@@ -6,7 +6,7 @@
       class="navbar-item"
       :to="entry.path"
     >
-      <font-awesome-icon pull="left" fixed-width :icon="entry.icon" />
+      <font-awesome-icon fixed-width :icon="entry.icon" />
       <span>
         {{ $t(entry.i18nKey) }}
       </span>
@@ -30,5 +30,9 @@ const enabledNav = computed(() =>
 }
 a.navbar-item:focus {
   background-color: #292929;
+}
+// Bulma 1.x added gap: 0.75rem to .navbar-item (see docs/bulma-1x-upgrade.md §5.1)
+.navbar-item {
+  gap: 0.4rem;
 }
 </style>

@@ -14,7 +14,7 @@
                 {{ $t("contact.subtitle") }}
               </p>
               <i18n-t
-                class="is-size-5 is-family-secondary"
+                class="is-size-5 is-family-secondary block"
                 keypath="contact.description"
                 tag="p"
               >

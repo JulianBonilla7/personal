@@ -2,7 +2,7 @@
   <div class="collapse-container">
     <button
       type="button"
-      class="has-text-info-light fancy block"
+      class="fancy block"
       :aria-expanded="String(open)"
       @click="toggle"
     >
@@ -40,5 +40,10 @@ button.fancy {
   font: inherit;
   cursor: pointer;
   color: inherit;
+  margin-bottom: 0.75rem;
+}
+
+button.fancy:hover {
+  color: hsl(var(--bulma-info-h), var(--bulma-info-s), var(--bulma-info-light-l));
 }
 </style>

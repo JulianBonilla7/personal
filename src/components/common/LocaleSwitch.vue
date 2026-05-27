@@ -29,21 +29,23 @@ const { langs, locale, setLocale } = useLocale();
 </script>
 
 <style lang="scss" scoped>
+@use "sass:color";
 .locale-switch {
   display: inline-block;
 }
 .select {
   &:not(.is-multiple):not(.is-loading):hover::after {
-    border-color: darken($color: $primary, $amount: 5%);
+    // color.adjust replaces the deprecated darken() built-in
+    border-color: color.adjust($primary, $lightness: -5%);
   }
   &:hover select {
-    color: $white;
+    color: white;
   }
   select {
     text-align: center;
     text-align-last: center;
     background: transparent;
-    color: rgba($white, 0.7);
+    color: rgba(255, 255, 255, 0.7);
   }
 }
 option {

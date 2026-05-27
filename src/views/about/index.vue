@@ -102,4 +102,9 @@ dd {
 .pre-formatted {
   white-space: pre-wrap;
 }
+// Bulma 1.x .block margin-bottom is not applying inside dl; ensure each
+// skill category has adequate separation between the heading and icons.
+.skills .block {
+  margin-bottom: 1.5rem;
+}
 </style>

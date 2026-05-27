@@ -74,9 +74,10 @@ const picked = ref(0);
 </script>
 
 <style lang="scss" scoped>
-$vtl-bg: $dark;
-$vtl-white: #eee9dc;
-$vtl-indicator: $primary;
-
-@import "@/styles/_timeline";
+// $dark and $primary from _setup.scss via additionalData
+@use "timeline" with (
+  $vtl-bg: $dark,
+  $vtl-white: #eee9dc,
+  $vtl-indicator: $primary
+);
 </style>

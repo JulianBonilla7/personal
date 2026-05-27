@@ -25,7 +25,7 @@ const { transitionName } = useRouteTransition();
 </script>
 
 <style lang="scss">
-@import "@/styles/index.scss";
+@use "@/styles/index";
 
 #app {
   -webkit-font-smoothing: antialiased;

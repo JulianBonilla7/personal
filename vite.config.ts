@@ -13,7 +13,17 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        additionalData: '@use "bulma/sass/utilities/_all" as *;\n',
+        // Load _setup.scss first in every SFC <style lang="scss"> block.
+        // _setup.scss configures bulma/sass/utilities (fonts etc.) and forwards
+        // all utility members so that $primary, $grey-light etc. are available
+        // without explicit imports in each component.
+        // loadPaths lets Sass resolve "setup" to src/styles/_setup.scss.
+        additionalData: '@use "setup" as *;\n',
+        loadPaths: ['src/styles'],
+        // Bulma 1.0.4 uses the deprecated Sass if() syntax in its own functions.scss.
+        // This is a known upstream issue; silence only this specific deprecation
+        // from node_modules until Bulma ships a fix.
+        silenceDeprecations: ['if-function'],
       },
     },
   },

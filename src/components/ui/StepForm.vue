@@ -297,5 +297,5 @@ defineExpose({
 </script>
 
 <style lang="scss" scoped>
-@import "@/styles/_stepform";
+@use "stepform";
 </style>

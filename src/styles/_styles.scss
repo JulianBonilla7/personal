@@ -1,4 +1,69 @@
+// Belt-and-suspenders fallback; see docs/bulma-1x-upgrade.md §4.1
+.hero.is-dark {
+  --bulma-dark-h: 0;
+  --bulma-dark-s: 0%;
+}
+
+// Exact Bulma 0.9 gradient for pixel-identical VRT baseline; see docs/bulma-1x-upgrade.md §4.2
+.hero.is-dark.is-bold {
+  background-image: linear-gradient(141deg, #1f191a 0%, #363636 71%, #46403e 100%);
+}
+
+// Bulma 1.x added 3rem 3rem at tablet breakpoint; restore 0.9 value
+.hero {
+  --bulma-hero-body-padding-tablet: 3rem 1.5rem;
+}
+
+// Bulma 1.x serializes list font families unquoted — Chrome rejects "Exo 2"; see docs/bulma-1x-upgrade.md §4.4–4.5
+:root {
+  --bulma-family-primary: "Exo 2", sans-serif;
+  --bulma-scheme-h: 0;
+  --bulma-scheme-s: 0%;
+}
+
+// Fallback: ensure font applies if CSS variable chain doesn't resolve
+body {
+  font-family: "Exo 2", sans-serif;
+}
+
+// Bulma 1.x: weight 800 extrabold, line-height 1.125 — restore 0.9 values
+.title {
+  --bulma-title-weight: var(--bulma-weight-bold); /* 700, restores 0.9 behavior */
+  --bulma-title-line-height: 1.25;
+}
+
 .button,
 .navbar-item {
   transition: color 0.3s, background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+// Restore readable grey-light for .button.is-text on dark backgrounds
+.button.is-text {
+  --bulma-button-text-color: var(--bulma-grey-light);
+}
+
+// Bulma 1.x dark theme emits a white shadow; restore 0.9 subtle dark shadow
+.box {
+  --bulma-box-shadow: 0 2px 3px rgba(10, 10, 10, 0.1),
+    0 0 0 1px rgba(10, 10, 10, 0.1);
+}
+
+// Dark mode sets --bulma-background-l: 14% via :root → .message; override on
+// .message-body directly to bypass the parent-scope resolution chain
+.message .message-body {
+  --bulma-message-background-l: 96%;
+}
+
+// Bulma 1.x inverts border/text lightness vs 0.9; swap back (see docs/bulma-1x-upgrade.md §4.9)
+.message.is-primary {
+  --bulma-message-border-l: var(--bulma-primary-l);
+  --bulma-message-color-l: calc(var(--bulma-primary-l) + var(--bulma-message-border-l-delta));
+}
+
+// Bulma 1.x removed fill-on-hover for outlined buttons; restore 0.9 behaviour
+.button.is-outlined.is-primary:hover,
+.button.is-outlined.is-primary:focus {
+  background-color: var(--bulma-primary);
+  border-color: var(--bulma-primary);
+  color: var(--bulma-primary-invert);
 }
