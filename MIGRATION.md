@@ -6,6 +6,7 @@ Each phase ends at a stable, deployable checkpoint and folds in all improvement 
 ## File Structure: Current -> Target
 
 Current pain points:
+
 - Scaffold leftovers in production tree (`HelloWorld`, `HelloI18n`, prototype timelines)
 - Feature-specific components in global buckets (`StepForm` only used by Contact, `TimelineCard` only by About)
 - Empty Vuex wired globally
@@ -45,6 +46,7 @@ tests/
 ```
 
 Key principles:
+
 - Feature-first organization for medium complexity
 - Keep app bootstrap concerns together
 - Shared layer only for truly reusable units
@@ -56,6 +58,7 @@ Key principles:
 Goal: reduce migration surface area and fix quality gaps before framework upgrades.
 
 ### 0.0 Package manager migration
+
 - [x] Install pnpm (via corepack: `corepack enable && corepack prepare pnpm@latest --activate`)
 - [x] Run `pnpm import` to generate `pnpm-lock.yaml` from existing lockfile
 - [x] Delete `package-lock.json` or `yarn.lock`
@@ -63,9 +66,11 @@ Goal: reduce migration surface area and fix quality gaps before framework upgrad
 - [x] Verify dev server, build, and test commands work under pnpm
 
 Checkpoint:
+
 - [x] `pnpm run serve`, `pnpm run build`, and `pnpm run test:unit` all succeed
 
 ### 0.1 Dead code removal
+
 - [x] Delete `src/components/HelloWorld.vue`
 - [x] Delete `src/components/HelloI18n.vue`
 - [x] Delete `src/components/common/TimelineBar.vue`
@@ -75,18 +80,21 @@ Checkpoint:
 - [x] Remove debug logging leftovers
 
 ### 0.2 Accessibility fixes (Improvement #6)
+
 - [x] Replace clickable non-navigation anchors with buttons in collapsible controls
 - [x] Make burger menu `aria-expanded` reactive and set `aria-controls`
 - [x] Remove Tab suppression in StepForm and restore native keyboard flow
 - [x] Make tooltip triggers keyboard-focusable and properly labeled
 
 ### 0.3 Component API contracts (Improvement #7)
+
 - [x] Add validators for structured props in timeline/form/tooltip components
 - [x] Fix broken computed references in tooltip component
 - [x] Normalize emitted payload contracts (typed object over implicit FormData coupling)
 - [x] Document child component event contracts
 
 ### 0.4 Contact flow resilience (Improvement #8)
+
 - [x] Move Formspree endpoint to config/constant
 - [x] Use `try/catch/finally` to always reset loading state
 - [x] Add localized user-visible error/success messages and retry path
@@ -94,11 +102,13 @@ Checkpoint:
 - [x] Guard locale env parsing with safe defaults
 
 ### 0.5 i18n parity (Improvement #9)
+
 - [x] Fill missing Portuguese namespaces/keys
 - [x] Localize hardcoded Not Found view strings
 - [x] Enforce locale key parity in CI or scripts
 
 ### 0.6 Performance and SCSS architecture (Improvement #10)
+
 - [x] Move from full Bulma import to module-level imports where possible
 - [x] Replace `transition: all` with explicit transitioned properties
 - [x] Consolidate font loading strategy (reduce blocking font requests)
@@ -106,20 +116,24 @@ Checkpoint:
 - [x] Fix ineffective scoped style selectors
 
 ### 0.7 Centralized navigation manifest (Improvement #2)
+
 - [x] Create single navigation source (`path`, `name`, `i18nKey`, `order`, `enabled`)
 - [x] Generate menu and router records from this manifest
 - [x] Reserve manifest schema for future features without implementing disabled entries
 
 ### 0.8 Normalized content schemas (Improvement #3)
+
 - [x] Add stable IDs to experience and skills data
 - [x] Consume constants directly in About flow (avoid unnecessary local copies)
 
 ### 0.9 Naming normalization
+
 - [x] Normalize route naming conventions
 - [x] Ensure consistent component naming metadata
 - [x] Standardize view naming pattern
 
 ### 0.10 Vue 3 template compatibility prep
+
 - [x] Replace old slot syntax (`slot="trigger"`) with named slot syntax
 - [x] Move `key` to `<template v-for>` wrapper where required
 - [x] Remove deprecated router-link `tag` usage pattern
@@ -138,6 +152,7 @@ Goal: compile and run on Vue 3 with current behavior preserved.
 - [x] Remove Vuex entirely (no replacement needed)
 
 Checkpoint:
+
 - [x] Home/About/Contact/NotFound all render and route transitions still work
 - [x] Locale switching remains functional
 
@@ -145,13 +160,14 @@ Checkpoint:
 
 Goal: restore third-party feature parity under Vue 3.
 
-- [x] Upgrade `@fortawesome/vue-fontawesome` to Vue 3-compatible major (requires fontawesome-svg-core v6 + free-*-icons v6)
+- [x] Upgrade `@fortawesome/vue-fontawesome` to Vue 3-compatible major (requires fontawesome-svg-core v6 + free-\*-icons v6)
 - [x] Upgrade/replace `vue-tippy` with Vue 3-compatible tooltip solution
 - [x] Replace `vue2-touch-events` with Vue 3-compatible alternative
 - [x] Remove `@maxflex/v-number` (removed in Phase 1)
 - [x] Update SCSS loader config (`prependData` -> `additionalData` if required)
 
 Checkpoint:
+
 - [x] Tooltip, swipe, icon, and input behaviors function correctly
 
 ## Phase 3 - Testing Infrastructure
@@ -171,6 +187,7 @@ Goal: replace Mocha/Chai with Vitest and establish meaningful behavioral coverag
   - [x] Navigation manifest consistency tests
 
 Checkpoint:
+
 - [x] `pnpm run test:unit` passes using Vitest runner
 - [x] No Mocha or Chai dependencies remain
 
@@ -179,6 +196,7 @@ Checkpoint:
 Goal: migrate from Vue CLI/webpack to Vite. Vue CLI is deprecated; Vite is the standard build pairing for Vue 3.
 
 ### 4.1 Vite migration
+
 - [x] Install `vite` and `@vitejs/plugin-vue`
 - [x] Add `vite.config.ts` with Vue plugin, SCSS `additionalData` global inject, and Vitest `test` block (replacing standalone `vitest.config.js`)
 - [x] Replace webpack-only `require.context` patterns with `import.meta.glob`
@@ -190,12 +208,14 @@ Goal: migrate from Vue CLI/webpack to Vite. Vue CLI is deprecated; Vite is the s
 - [x] Delete standalone `vitest.config.js` after merging into `vite.config.ts`
 
 ### 4.2 TypeScript introduction
+
 - [x] Add `tsconfig.json` (`strict: true`, `noImplicitAny: true`, `allowJs: true`, paths alias)
 - [x] Add `env.d.ts` for Vite client types and `.vue` module declarations
 - [x] Convert app bootstrap files to `.ts`: `main.js` → `main.ts`, `router.js` → `router.ts`, `i18n.js` → `i18n.ts`
 - [x] Convert shared constants to `.ts` with typed exports (`experience.ts`, `skills.ts`, `navigation.ts`, `config.ts`)
 
 ### 4.3 Playwright E2E setup
+
 - [x] Install `@playwright/test` and run `playwright install chromium`
 - [x] Add `playwright.config.ts` with `webServer` auto-starting `pnpm run serve`
 - [x] Create `tests/e2e/` with smoke tests: navigation, locale switch, collapsible, contact form steps, 404
@@ -203,6 +223,7 @@ Goal: migrate from Vue CLI/webpack to Vite. Vue CLI is deprecated; Vite is the s
 - [x] Add Playwright artifacts to `.gitignore`
 
 Checkpoint:
+
 - [x] `pnpm run build` produces a correct bundle via Vite
 - [x] `pnpm run test:unit` still passes after config consolidation
 - [x] `pnpm run test:e2e` passes against dev server
@@ -214,38 +235,45 @@ Checkpoint:
 Goal: adopt modern Vue patterns incrementally.
 
 ### 5.1 StepForm refactor (Improvement #1)
+
 - [x] Implement explicit finite state flow (`idle`, `editing`, `validating`, `submitting`, `submitted`, `error`)
 - [x] Replace imperative DOM logic with reactive bindings and refs
 - [x] Add lifecycle-safe cleanup using Vue 3 unmount hooks
 
 ### 5.2 Shared composables
+
 - [x] Extract route transition logic
 - [x] Extract locale switching logic
 - [x] Extract submit-with-loading/retry logic
 
 ### 5.3 Progressive `<script setup lang="ts">` adoption
+
 - [x] Start with leaf/shared components (IconTooltip, CollapsibleSection, LocaleSwitch, BurgerMenu, SocialMedia)
 - [x] Move to feature components (StepForm, TimelineCard, MainMenu)
 - [x] Migrate views (Home, About, Contact, NotFound)
 - [x] Convert App.vue
 
 Checkpoint:
+
 - [x] Key components use Composition API and `<script setup lang="ts">`
 - [x] Shared composables extracted and consumed by features
 - [x] `pnpm run build` produces zero TS errors under strict mode
 - [x] `allowJs` can be set to `false` (all source files converted)
 
 ### 5.4 Convert unit tests to TypeScript
+
 - [x] Rename all `tests/unit/*.spec.js` → `*.spec.ts`
 - [x] Fix any type errors surfaced by tsc in test files
 - [x] Update `vite.config.ts` test `include` pattern to `**/*.spec.ts`
 - [x] Add `tests/**/*` back to `tsconfig.json` `include`
 
 Checkpoint:
+
 - [x] `pnpm exec tsc --noEmit` passes with `tests/**/*` included
 - [x] `pnpm run test:unit` still passes with `.spec.ts` files
 
 ### 5.5 Bulma CSS framework upgrade (0.9 → 1.x)
+
 - [x] Upgrade `bulma` from `^0.9.0` to `^1.0.4`
 - [x] Migrate Sass import system from `@import` to `@use`/`@forward` throughout
 - [x] Configure `vite.config.ts` Sass options: `additionalData`, `loadPaths`, `silenceDeprecations`
@@ -263,6 +291,7 @@ Checkpoint:
 - [x] Fix `contact/index.vue`: add `block` class to paragraphs; restore message colors (border bright, text dark)
 
 Checkpoint:
+
 - [x] `pnpm run test:unit` passes (104 tests)
 - [x] `pnpm run lint` passes (0 errors)
 - [x] All pages render correctly in both light and dark system color schemes
@@ -280,31 +309,31 @@ Checkpoint:
 
 ## Dependency Upgrade Summary
 
-| Package | Current | Target | Phase | Notes |
-|---|---|---|---|---|
-| npm/yarn | current | pnpm | 0.0 | Package manager migration |
-| vue | 2.6.11 | 3.x | 1 | Core framework |
-| vue-router | 3.x | 4.x | 1 | Router API updates |
-| vue-i18n | 8.x | 9.x | 1 | Start with legacy mode |
-| vuex | 3.x | Remove | 1 | No replacement needed (see State Management Decision) |
-| vue-template-compiler | 2.x | Remove | 1 | Replace with @vue/compiler-sfc |
-| @vue/compiler-sfc | n/a | Add | 1 | Vue 3 SFC compiler |
-| @fortawesome/vue-fontawesome | 0.1.x | 3.x | 2 | Vue 3 compatibility |
-| vue-tippy | 4.x | 6.x+ or replace | 2 | Tooltip compatibility |
-| vue2-touch-events | 3.x | Replace | 2 | Vue 3 alternative needed |
-| mocha | current | Remove | 3 | Replaced by Vitest |
-| chai | current | Remove | 3 | Replaced by Vitest built-ins |
-| @vue/test-utils | 1.x | 2.x | 3 | Vue 3 testing support |
-| vitest | n/a | Add | 3 | Test runner replacing Mocha |
-| @vue/cli-service | current | Remove | 4.1 | Replaced by Vite |
-| @vue/cli-plugin-* | current | Remove | 4.1 | Webpack-based, no longer needed |
-| babel.config.js | current | Remove | 4.1 | Vite handles transforms natively |
-| vue.config.js | current | Remove | 4.1 | Replaced by vite.config.ts |
-| sass-loader | 8.x | Remove | 4.1 | Vite uses sass package directly |
-| vite | n/a | Add | 4.1 | Build tooling replacing webpack |
-| @vitejs/plugin-vue | n/a | Add | 4.1 | Vue 3 Vite plugin |
-| typescript | n/a | Add | 4.2 | Type checker |
-| @playwright/test | n/a | Add | 4.3 | E2E test runner |
+| Package                      | Current | Target          | Phase | Notes                                                 |
+| ---------------------------- | ------- | --------------- | ----- | ----------------------------------------------------- |
+| npm/yarn                     | current | pnpm            | 0.0   | Package manager migration                             |
+| vue                          | 2.6.11  | 3.x             | 1     | Core framework                                        |
+| vue-router                   | 3.x     | 4.x             | 1     | Router API updates                                    |
+| vue-i18n                     | 8.x     | 9.x             | 1     | Start with legacy mode                                |
+| vuex                         | 3.x     | Remove          | 1     | No replacement needed (see State Management Decision) |
+| vue-template-compiler        | 2.x     | Remove          | 1     | Replace with @vue/compiler-sfc                        |
+| @vue/compiler-sfc            | n/a     | Add             | 1     | Vue 3 SFC compiler                                    |
+| @fortawesome/vue-fontawesome | 0.1.x   | 3.x             | 2     | Vue 3 compatibility                                   |
+| vue-tippy                    | 4.x     | 6.x+ or replace | 2     | Tooltip compatibility                                 |
+| vue2-touch-events            | 3.x     | Replace         | 2     | Vue 3 alternative needed                              |
+| mocha                        | current | Remove          | 3     | Replaced by Vitest                                    |
+| chai                         | current | Remove          | 3     | Replaced by Vitest built-ins                          |
+| @vue/test-utils              | 1.x     | 2.x             | 3     | Vue 3 testing support                                 |
+| vitest                       | n/a     | Add             | 3     | Test runner replacing Mocha                           |
+| @vue/cli-service             | current | Remove          | 4.1   | Replaced by Vite                                      |
+| @vue/cli-plugin-\*           | current | Remove          | 4.1   | Webpack-based, no longer needed                       |
+| babel.config.js              | current | Remove          | 4.1   | Vite handles transforms natively                      |
+| vue.config.js                | current | Remove          | 4.1   | Replaced by vite.config.ts                            |
+| sass-loader                  | 8.x     | Remove          | 4.1   | Vite uses sass package directly                       |
+| vite                         | n/a     | Add             | 4.1   | Build tooling replacing webpack                       |
+| @vitejs/plugin-vue           | n/a     | Add             | 4.1   | Vue 3 Vite plugin                                     |
+| typescript                   | n/a     | Add             | 4.2   | Type checker                                          |
+| @playwright/test             | n/a     | Add             | 4.3   | E2E test runner                                       |
 
 ## State Management Decision
 

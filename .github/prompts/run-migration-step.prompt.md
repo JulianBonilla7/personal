@@ -10,5 +10,6 @@ Read [MIGRATION.md](../../MIGRATION.md) and find the first phase/step that has a
 {% if input %}Override: execute step {{input}} instead.{% endif %}
 
 Reference files:
+
 - [MIGRATION.md](../../MIGRATION.md) — source of truth for step tasks and progress
 - [CLAUDE.md](../../CLAUDE.md) — project context, conventions, and tech stack

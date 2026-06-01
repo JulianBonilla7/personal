@@ -104,7 +104,10 @@ describe("StepForm – validate() empty input", () => {
  * Helper: advance the form to a given step index by filling in each prior
  * field with a valid placeholder value and calling nextQuestion().
  */
-async function advanceTo(wrapper: StepFormWrapper, targetIndex: number): Promise<void> {
+async function advanceTo(
+  wrapper: StepFormWrapper,
+  targetIndex: number
+): Promise<void> {
   for (let i = 0; i < targetIndex; i++) {
     const input = wrapper.find(".current input");
     await input.setValue("placeholder");

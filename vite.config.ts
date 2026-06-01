@@ -19,11 +19,11 @@ export default defineConfig({
         // without explicit imports in each component.
         // loadPaths lets Sass resolve "setup" to src/styles/_setup.scss.
         additionalData: '@use "setup" as *;\n',
-        loadPaths: ['src/styles'],
+        loadPaths: ["src/styles"],
         // Bulma 1.0.4 uses the deprecated Sass if() syntax in its own functions.scss.
         // This is a known upstream issue; silence only this specific deprecation
         // from node_modules until Bulma ships a fix.
-        silenceDeprecations: ['if-function'],
+        silenceDeprecations: ["if-function"],
       },
     },
   },

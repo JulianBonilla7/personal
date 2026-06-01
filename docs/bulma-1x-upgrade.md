@@ -11,6 +11,7 @@ Reference document for all breaking changes, migration decisions, and visual-par
 Bulma 1.x dropped support for the legacy `@import` Sass API and requires `@use`/`@forward`. All style entry points were migrated.
 
 **`vite.config.ts` Sass options required:**
+
 ```ts
 css: {
   preprocessorOptions: {
@@ -22,6 +23,7 @@ css: {
   },
 },
 ```
+
 - `additionalData` prepends `@use "setup" as *` to every SFC `<style lang="scss">` block, giving components access to `$primary`, `$grey-light`, and all other configured Bulma Sass variables without per-file imports.
 - `loadPaths` lets `@use "setup"` / `@use "timeline"` etc. resolve relative to `src/styles/`.
 - `silenceDeprecations: ['if-function']` suppresses a deprecation warning from Bulma 1.x's internal use of the legacy `if()` Sass function.
@@ -59,11 +61,11 @@ $grey-lightest: hsl(0, 0%, 93%)
 
 Rebuilt from `@import` to `@forward` statements. Two module-path changes in Bulma 1.x:
 
-| Bulma 0.9 path | Bulma 1.x path |
-|---|---|
-| `bulma/sass/elements/other` | `bulma/sass/helpers/other` (merged into helpers) |
-| `bulma/sass/elements/container` | `bulma/sass/layout/container` |
-| `bulma/sass/components/level` | `bulma/sass/layout/level` |
+| Bulma 0.9 path                  | Bulma 1.x path                                   |
+| ------------------------------- | ------------------------------------------------ |
+| `bulma/sass/elements/other`     | `bulma/sass/helpers/other` (merged into helpers) |
+| `bulma/sass/elements/container` | `bulma/sass/layout/container`                    |
+| `bulma/sass/components/level`   | `bulma/sass/layout/level`                        |
 
 **`elements/block` must be explicitly forwarded.** In Bulma 1.x the `.block` element (which provides `margin-bottom: var(--bulma-block-spacing)` on non-last children) lives in its own file — `bulma/sass/elements/block` — and is not included transitively by other modules. Omitting it silently removes the `.block:not(:last-child)` CSS rule from the bundle, breaking paragraph spacing on the Contact page and skill category spacing on the About page.
 
@@ -80,7 +82,10 @@ All overrides in this file patch differences between Bulma 1.x defaults and the 
 ### 4.1 Hero dark hue (belt-and-suspenders)
 
 ```scss
-.hero.is-dark { --bulma-dark-h: 0deg; --bulma-dark-s: 0%; }
+.hero.is-dark {
+  --bulma-dark-h: 0deg;
+  --bulma-dark-s: 0%;
+}
 ```
 
 Bulma 1.x themes derive `--bulma-dark-h`/`--bulma-dark-s` from `$grey-darker`. The `_setup.scss` override makes `$grey-darker` achromatic at Sass compile time, so the emitted CSS variable should already be `0deg`/`0%`. This rule is a runtime fallback in case the dark-mode media query re-emits the default `221deg` value.
@@ -89,7 +94,12 @@ Bulma 1.x themes derive `--bulma-dark-h`/`--bulma-dark-s` from `$grey-darker`. T
 
 ```scss
 .hero.is-dark.is-bold {
-  background-image: linear-gradient(141deg, #1f191a 0%, #363636 71%, #46403e 100%);
+  background-image: linear-gradient(
+    141deg,
+    #1f191a 0%,
+    #363636 71%,
+    #46403e 100%
+  );
 }
 ```
 
@@ -98,7 +108,9 @@ Bulma 1.x computes the `is-bold` gradient from HSL offsets of `--bulma-dark`. To
 ### 4.3 Hero body padding
 
 ```scss
-.hero { --bulma-hero-body-padding-tablet: 3rem 1.5rem; }
+.hero {
+  --bulma-hero-body-padding-tablet: 3rem 1.5rem;
+}
 ```
 
 Bulma 1.x introduced a `3rem 3rem` tablet-breakpoint padding that did not exist in 0.9. Reset to the original uniform value.
@@ -106,8 +118,12 @@ Bulma 1.x introduced a `3rem 3rem` tablet-breakpoint padding that did not exist 
 ### 4.4 Font family CSS variable
 
 ```scss
-:root { --bulma-family-primary: "Exo 2", sans-serif; }
-body { font-family: "Exo 2", sans-serif; }
+:root {
+  --bulma-family-primary: "Exo 2", sans-serif;
+}
+body {
+  font-family: "Exo 2", sans-serif;
+}
 ```
 
 Bulma 1.x serializes Sass list font-family values without quotes:
@@ -117,7 +133,10 @@ CSS forbids digits immediately after an unquoted identifier token, so Chrome rej
 ### 4.5 Scheme hue/saturation
 
 ```scss
-:root { --bulma-scheme-h: 0; --bulma-scheme-s: 0%; }
+:root {
+  --bulma-scheme-h: 0;
+  --bulma-scheme-s: 0%;
+}
 ```
 
 Bulma 1.x themes emit `--bulma-scheme-h: 221` / `--bulma-scheme-s: 14%` at `:root`. These are used by notification backgrounds and other `hsl()`-derived components. Reset to achromatic values to complement the grey scale Sass-level override.
@@ -136,7 +155,9 @@ Bulma 1.x changed title `font-weight` from `700` to `800` (extrabold) and `line-
 ### 4.7 Box shadow
 
 ```scss
-.box { --bulma-box-shadow: 0 2px 3px rgba(10,10,10,.1), 0 0 0 1px rgba(10,10,10,.1); }
+.box {
+  --bulma-box-shadow: 0 2px 3px rgba(10, 10, 10, 0.1), 0 0 0 1px rgba(10, 10, 10, 0.1);
+}
 ```
 
 Bulma 1.x dark theme calls `register-hsl("shadow", white)`, so `--bulma-box-shadow` resolves to a white shadow in dark contexts. Hardcoded to the Bulma 0.9 subtle dark shadow.
@@ -144,7 +165,9 @@ Bulma 1.x dark theme calls `register-hsl("shadow", white)`, so `--bulma-box-shad
 ### 4.8 Message body background (dark mode)
 
 ```scss
-.message .message-body { --bulma-message-background-l: 96%; }
+.message .message-body {
+  --bulma-message-background-l: 96%;
+}
 ```
 
 `.message-body` background is `hsl(message-h, message-s, --bulma-message-background-l)`. The `--bulma-message-background-l` variable is set on `.message` as `var(--bulma-background-l)`, which resolves to `14%` (dark teal) in `@media (prefers-color-scheme: dark)`. Setting `--bulma-message-background-l` directly on `.message-body` (not the parent `.message`) overrides the inherited chain, restoring the light mint background in dark mode.
@@ -156,7 +179,9 @@ Bulma 1.x dark theme calls `register-hsl("shadow", white)`, so `--bulma-box-shad
 ```scss
 .message.is-primary {
   --bulma-message-border-l: var(--bulma-primary-l);
-  --bulma-message-color-l: calc(var(--bulma-primary-l) + var(--bulma-message-border-l-delta));
+  --bulma-message-color-l: calc(
+    var(--bulma-primary-l) + var(--bulma-message-border-l-delta)
+  );
 }
 ```
 
@@ -178,8 +203,10 @@ Bulma 1.x no longer fills outlined buttons on hover. Restored to Bulma 0.9 behav
 ### 4.11 Button and navbar-item transitions
 
 ```scss
-.button, .navbar-item {
-  transition: color 0.3s, background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+.button,
+.navbar-item {
+  transition: color 0.3s, background-color 0.3s, border-color 0.3s, box-shadow
+      0.3s;
 }
 ```
 
@@ -188,7 +215,9 @@ Replaced implicit `transition: all` from Bulma 0.9 with explicit properties (per
 ### 4.12 `.button.is-text` color
 
 ```scss
-.button.is-text { --bulma-button-text-color: var(--bulma-grey-light); }
+.button.is-text {
+  --bulma-button-text-color: var(--bulma-grey-light);
+}
 ```
 
 Restores readable grey-light text for text-style buttons on dark hero backgrounds.

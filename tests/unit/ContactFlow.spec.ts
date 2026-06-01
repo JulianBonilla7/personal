@@ -60,7 +60,12 @@ describe("ContactPage – loading state", () => {
     let resolveFetch!: (value: Response) => void;
     vi.stubGlobal(
       "fetch",
-      vi.fn(() => new Promise<Response>((res) => { resolveFetch = res; }))
+      vi.fn(
+        () =>
+          new Promise<Response>((res) => {
+            resolveFetch = res;
+          })
+      )
     );
     const wrapper = mountContact();
     const promise = wrapper.vm.submit({ ...sampleData });

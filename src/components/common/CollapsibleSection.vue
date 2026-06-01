@@ -44,6 +44,10 @@ button.fancy {
 }
 
 button.fancy:hover {
-  color: hsl(var(--bulma-info-h), var(--bulma-info-s), var(--bulma-info-light-l));
+  color: hsl(
+    var(--bulma-info-h),
+    var(--bulma-info-s),
+    var(--bulma-info-light-l)
+  );
 }
 </style>
