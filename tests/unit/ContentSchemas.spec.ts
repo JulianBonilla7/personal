@@ -1,0 +1,89 @@
+import { describe, it, expect } from "vitest";
+import experience from "@/shared/constants/experience";
+import skills from "@/shared/constants/skills";
+import AboutOptions from "@/views/about/index.vue";
+
+describe("Content schemas – stable IDs", () => {
+  describe("experience constants", () => {
+    it("every entry has a non-empty string id", () => {
+      experience.forEach((entry) => {
+        expect(typeof entry.id).toBe("string");
+        expect(entry.id).not.toBe("");
+      });
+    });
+
+    it("all experience ids are unique", () => {
+      const ids = experience.map((e) => e.id);
+      const unique = new Set(ids);
+      expect(unique.size).toBe(ids.length);
+    });
+
+    it("every entry still has required schema fields", () => {
+      const required = [
+        "id",
+        "role",
+        "companyName",
+        "companyURL",
+        "startDate",
+        "description",
+      ];
+      experience.forEach((entry) => {
+        for (const field of required) {
+          expect(
+            (entry as unknown as Record<string, unknown>)[field],
+            `entry missing field '${field}'`
+          ).toBeDefined();
+        }
+      });
+    });
+  });
+
+  describe("skills constants", () => {
+    it("every category has a non-empty string id", () => {
+      skills.forEach((category) => {
+        expect(typeof category.id).toBe("string");
+        expect(category.id).not.toBe("");
+      });
+    });
+
+    it("all category ids are unique", () => {
+      const ids = skills.map((c) => c.id);
+      const unique = new Set(ids);
+      expect(unique.size).toBe(ids.length);
+    });
+
+    it("every skill item has a key field that serves as stable id", () => {
+      skills.forEach((category) => {
+        category.items.forEach((item) => {
+          expect(typeof item.key).toBe("string");
+          expect(item.key).not.toBe("");
+        });
+      });
+    });
+
+    it("skill item keys are unique within each category", () => {
+      skills.forEach((category) => {
+        const keys = category.items.map((i) => i.key);
+        const unique = new Set(keys);
+        expect(unique.size, `Duplicate key in category '${category.id}'`).toBe(
+          keys.length
+        );
+      });
+    });
+  });
+});
+
+describe("About view – constants consumed directly", () => {
+  // Phase 5.3: About view converted to <script setup lang="ts">.
+  // `experience` and `skills` are now module-level imports used directly in
+  // the template — there are no Options API computed getters to introspect.
+  // The canonical source-of-truth tests live in the "Content schemas" suite
+  // above. Structural equivalence is verified by tsc under strict mode.
+
+  it("About view has no data() returning experience or skills copies", () => {
+    // <script setup> components expose no `data` function on the component object.
+    expect(typeof (AboutOptions as Record<string, unknown>).data).not.toBe(
+      "function"
+    );
+  });
+});

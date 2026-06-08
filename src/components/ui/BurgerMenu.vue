@@ -1,35 +1,31 @@
 <template>
-  <a
-    role="button"
+  <button
     class="navbar-burger burger has-text-light"
+    :class="{ 'is-active': isActive }"
+    type="button"
     aria-label="menu"
-    aria-expanded="false"
-    :data-target="target"
+    :aria-expanded="String(isActive)"
+    :aria-controls="target"
     @click="triggerMenu"
   >
     <span aria-hidden="true"></span>
     <span aria-hidden="true"></span>
     <span aria-hidden="true"></span>
-  </a>
+  </button>
 </template>
 
-<script>
-export default {
-  name: "BurgerMenu",
-  props: {
-    target: {
-      type: String,
-      default: ""
-    }
-  },
-  methods: {
-    triggerMenu: ({ target }) => {
-      if (target) {
-        target.classList.toggle("is-active");
-        const $target = document.querySelector(`#${target.dataset.target}`);
-        if ($target) $target.classList.toggle("is-active");
-      }
-    }
+<script setup lang="ts">
+import { ref } from "vue";
+
+const props = withDefaults(defineProps<{ target?: string }>(), { target: "" });
+
+const isActive = ref(false);
+
+function triggerMenu(): void {
+  isActive.value = !isActive.value;
+  if (props.target) {
+    const el = document.getElementById(props.target);
+    if (el) el.classList.toggle("is-active");
   }
-};
+}
 </script>

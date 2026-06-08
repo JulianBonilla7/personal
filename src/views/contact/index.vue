@@ -5,7 +5,7 @@
         <div class="columns">
           <div class="column is-two-thirds is-offset-1">
             <div class="has-text-left has-text-grey-light is-unselectable">
-              <h1 class="title is-1 is-spaced ">
+              <h1 class="title is-1 is-spaced">
                 <span class="has-underline">
                   {{ $t("contact.title") }}
                 </span>
@@ -13,9 +13,9 @@
               <p class="is-size-5 block is-family-secondary">
                 {{ $t("contact.subtitle") }}
               </p>
-              <i18n
-                class="is-size-5 is-family-secondary"
-                path="contact.description"
+              <i18n-t
+                class="is-size-5 is-family-secondary block"
+                keypath="contact.description"
                 tag="p"
               >
                 <template v-slot:email>
@@ -23,7 +23,7 @@
                     <span class="content">{{ $t("contact.email-link") }}</span>
                   </a>
                 </template>
-              </i18n>
+              </i18n-t>
             </div>
             <!-- social proof here -->
           </div>
@@ -33,20 +33,31 @@
       <div class="column">
         <article class="message" :class="valid ? 'is-primary' : 'is-danger'">
           <div class="message-body">
+            <!--FORM (stays mounted during loading so submitted state is preserved)-->
             <StepForm
+              v-if="!submitError"
+              :key="formKey"
               honeypot
               :questions="questions"
               @form:submit="submitContactForm"
               @form:validate="onValidate"
             >
-              <span>{{ $t("contact.thanks") }}</span>
+              <template v-if="loading">
+                <p class="mb-3 is-family-secondary">
+                  {{ $t("contact.loading") }}
+                </p>
+                <button class="button is-loading is-text is-large"></button>
+              </template>
+              <span v-else>{{ $t("contact.thanks") }}</span>
             </StepForm>
-            <!--LOADING MESSAGE-->
-            <div v-if="loading">
-              <p class="mb-3 is-family-secondary">
-                {{ $t("contact.loading") }}
+            <!--ERROR STATE-->
+            <div v-else>
+              <p class="mb-3 is-family-secondary has-text-danger-light">
+                {{ $t("contact.error") }}
               </p>
-              <button class="button is-loading is-text is-large"></button>
+              <button class="button is-text" @click="retrySubmission">
+                {{ $t("contact.retry") }}
+              </button>
             </div>
           </div>
         </article>
@@ -55,87 +66,55 @@
   </section>
 </template>
 
-<script>
-import * as axios from "axios";
-
+<script setup lang="ts">
+import { ref } from "vue";
 import StepForm from "@/components/ui/StepForm.vue";
-// import DataService from "@/shared/services/data.service.js";
+import { useSubmit } from "@/shared/composables/useSubmit";
 
-export default {
-  components: {
-    StepForm
+defineOptions({ name: "ContactPage" });
+
+const { loading, submitError, formKey, submit, retry } = useSubmit();
+
+const valid = ref(true);
+const email = "mailto:jfbonillago@gmail.com";
+
+const questions = [
+  { label: "contact.subject", name: "_subject" },
+  { label: "contact.details", name: "message" },
+  { label: "contact.name", name: "name" },
+  { label: "contact.email", name: "email", type: "email" },
+];
+
+function submitContactForm(data: Record<string, string>): void {
+  submit(data);
+}
+
+function retrySubmission(): void {
+  retry();
+}
+
+function onValidate(isValid: boolean): void {
+  valid.value = isValid;
+}
+
+defineExpose({
+  get loading() {
+    return loading.value;
   },
-  methods: {
-    submitContactForm(data) {
-      this.sendEmail(data);
-    },
-    onValidate(isValid) {
-      this.valid = isValid;
-    },
-    sendEmail(data) {
-      this.loading = true;
-      data = data || this.getFormData();
-      axios
-        .post(this.formURL, data)
-        .then((response) => this.resetForm(response))
-        .catch((error) => this.onError(error));
-    },
-    getFormData() {
-      return {
-        name: this.name,
-        email: this.email,
-        _subject: `${this.subject} | jbonil.la `,
-        message: this.message
-      };
-    },
-    resetForm(response) {
-      console.log(response);
-      this.name = "";
-      this.email = "";
-      this.message = "";
-      this.loading = false;
-      //i redirect my app to '/success' route once payload completed.
-      // this.$router.push({ path: "/" });
-    },
-    onError(error) {
-      if (error.response) {
-        // eslint-disable-next-line no-alert
-        console.log(error.response.data); // => the response payload
-      }
-    }
+  get submitError() {
+    return submitError.value;
   },
-  data() {
-    return {
-      formURL: "https://formspree.io/f/mrgoldep",
-      loading: false,
-      valid: true,
-      email: "mailto:jfbonillago@gmail.com",
-      questions: [
-        {
-          label: "contact.subject",
-          name: "_subject"
-        },
-        {
-          label: "contact.details",
-          name: "message"
-        },
-        {
-          label: "contact.name",
-          name: "name"
-        },
-        {
-          label: "contact.email",
-          name: "email",
-          type: "email"
-        }
-      ]
-    };
-  }
-};
+  get formKey() {
+    return formKey.value;
+  },
+  submit,
+  retrySubmission,
+});
 </script>
 
 <style lang="scss" scoped>
 .message {
-  transition: 0.33s all;
+  transition: border-color 0.33s ease, background-color 0.33s ease,
+    color 0.33s ease;
 }
 </style>

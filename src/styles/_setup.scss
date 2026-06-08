@@ -1,0 +1,15 @@
+// Single configuration point for Bulma utilities. Loaded via vite additionalData
+// and consumed by _bulma.scss. See docs/bulma-1x-upgrade.md §2.
+@forward "bulma/sass/utilities" with (
+  // Fonts
+  $family-primary: ("Exo 2", sans-serif),
+  $family-secondary: ("Metrophobic", sans-serif),
+  $family-code: ("Parisienne", cursive),
+  // Grey scale: Bulma 1.x hardcodes hsl(221, 14%, L%) — override to achromatic
+  $grey-darker: hsl(0, 0%, 21%),
+  $grey-dark: hsl(0, 0%, 29%),
+  $grey: hsl(0, 0%, 48%),
+  $grey-light: hsl(0, 0%, 71%),
+  $grey-lighter: hsl(0, 0%, 86%),
+  $grey-lightest: hsl(0, 0%, 93%)
+);

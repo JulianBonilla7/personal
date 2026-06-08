@@ -7,12 +7,12 @@
         }}</label>
         <select
           id="language-select"
-          v-model="$i18n.locale"
-          @change="updatePageLanguage"
+          :value="locale"
+          @change="setLocale(($event.target as HTMLSelectElement).value)"
         >
-          <option v-for="(lang, i) in langs" :key="`Lang${i}`" :value="lang">{{
-            $t(`lang.${lang}`)
-          }}</option>
+          <option v-for="(lang, i) in langs" :key="`Lang${i}`" :value="lang">
+            {{ $t(`lang.${lang}`) }}
+          </option>
         </select>
       </div>
       <div class="icon is-small is-left has-text-primary">
@@ -22,38 +22,30 @@
   </div>
 </template>
 
-<script>
-export default {
-  name: "LocaleSwitch",
-  data() {
-    return {
-      langs: process.env.VUE_APP_I18N_SUPPORTED_LOCALE.split(",")
-    };
-  },
-  methods: {
-    updatePageLanguage({ target }) {
-      document.documentElement.setAttribute("lang", target.value);
-    }
-  }
-};
+<script setup lang="ts">
+import { useLocale } from "@/shared/composables/useLocale";
+
+const { langs, locale, setLocale } = useLocale();
 </script>
 
 <style lang="scss" scoped>
+@use "sass:color";
 .locale-switch {
   display: inline-block;
 }
 .select {
   &:not(.is-multiple):not(.is-loading):hover::after {
-    border-color: darken($color: $primary, $amount: 5%);
+    // color.adjust replaces the deprecated darken() built-in
+    border-color: color.adjust($primary, $lightness: -5%);
   }
   &:hover select {
-    color: $white;
+    color: white;
   }
   select {
     text-align: center;
     text-align-last: center;
     background: transparent;
-    color: rgba($white, 0.7);
+    color: rgba(255, 255, 255, 0.7);
   }
 }
 option {

@@ -1,75 +1,38 @@
 <template>
   <div class="navbar-start">
-    <router-link class="navbar-item" to="/">
-      <font-awesome-icon pull="left" fixed-width icon="home" />
+    <router-link
+      v-for="entry in enabledNav"
+      :key="entry.path"
+      class="navbar-item"
+      :to="entry.path"
+    >
+      <font-awesome-icon fixed-width :icon="entry.icon" />
       <span>
-        {{ $t("menu.home") }}
+        {{ $t(entry.i18nKey) }}
       </span>
     </router-link>
-    <router-link class="navbar-item" to="/about">
-      <font-awesome-icon pull="left" fixed-width icon="user-circle" />
-      <span>
-        {{ $t("menu.about") }}
-      </span>
-    </router-link>
-    <router-link class="navbar-item" to="/contact">
-      <font-awesome-icon pull="left" fixed-width icon="envelope" />
-      <span>
-        {{ $t("menu.contact") }}
-      </span>
-    </router-link>
-    <!-- <router-link class="navbar-item" to="/portfolio">
-      <font-awesome-icon pull="left" fixed-width icon="briefcase" />
-      <span>
-        {{ $t("menu.portfolio") }}
-      </span>
-    </router-link>
-    <router-link class="navbar-item" to="/blog">
-      <font-awesome-icon pull="left" fixed-width icon="feather-alt" />
-      <span>
-        {{ $t("menu.blog") }}
-      </span>
-    </router-link> -->
   </div>
 </template>
 
+<script setup lang="ts">
+import { computed } from "vue";
+import { NAV_MANIFEST } from "@/shared/constants/navigation";
+
+const enabledNav = computed(() =>
+  NAV_MANIFEST.filter((entry) => entry.enabled)
+);
+</script>
+
 <style lang="scss" scoped>
-#nav {
-  .router-link-exact-active {
-    color: $primary;
-    border-bottom: 2px solid $primary;
-  }
+.router-link-exact-active {
+  color: $primary;
+  border-bottom: 2px solid $primary;
 }
 a.navbar-item:focus {
   background-color: #292929;
 }
-.navbar-start {
-  .navbar-item {
-    // width: 5em;
-    // text-align: center;
-    // display: flex;
-    // align-items: center;
-    // span {
-    //   display: inline-block;
-    // }
-    // svg,
-    // span {
-    //   transition: 0.3s all;
-    // }
-    // svg {
-    //   opacity: 0;
-    // }
-    // span {
-    //   opacity: 1;
-    // }
-    // &:hover {
-    //   svg {
-    //     opacity: 1;
-    //   }
-    //   span {
-    //     opacity: 0;
-    //   }
-    // }
-  }
+// Bulma 1.x added gap: 0.75rem to .navbar-item (see docs/bulma-1x-upgrade.md §5.1)
+.navbar-item {
+  gap: 0.4rem;
 }
 </style>

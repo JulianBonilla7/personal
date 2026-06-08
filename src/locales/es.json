@@ -7,6 +7,46 @@
     "less": "Mostrar menos",
     "reset": "Enviar nuevo mensaje"
   },
+  "lang": {
+    "en": "Inglés",
+    "es": "Español",
+    "pt": "Português"
+  },
+  "skills": {
+    "js": "JavaScript",
+    "html5": "HTML5",
+    "css": "CSS3",
+    "sass": "SASS",
+    "git": "Git",
+    "jira": "JIRA",
+    "backbone": "Backbone.js",
+    "vscode": "VS Code",
+    "handlebars": "Handlebars",
+    "yarn": "Yarn",
+    "npm": "NPM",
+    "angularjs": "AngularJS",
+    "django": "Django",
+    "python": "Python",
+    "bootstrap": "Bootstrap",
+    "firefox": "Mozilla Firefox",
+    "gulp": "Gulp",
+    "linux": "Linux",
+    "wordpress": "WordPress",
+    "go": "Go",
+    "react": "React",
+    "vue": "Vue.js",
+    "node": "Node.js",
+    "mongodb": "MongoDB",
+    "postgres": "PostgreSQL",
+    "photoshop": "Adobe Photoshop",
+    "webpack": "Webpack",
+    "aws": "Amazon Web Services",
+    "d3": "D3.js",
+    "ts": "TypeScript",
+    "express": "Express",
+    "jasmine": "Jasmine",
+    "mocha": "Mocha"
+  },
   "menu": {
     "home": "Inicio",
     "about": "Sobre mí",
@@ -31,6 +71,9 @@
     "basic": "Básico",
     "interests": "Intereses"
   },
+  "not-found": {
+    "title": "No son los bits que estás buscando"
+  },
   "contact": {
     "title": "Hablemos.",
     "subtitle": "Llena este formulario para colaboraciones, oportunidades de trabajo o simplemente para saludar. Prometo que no muerdo, aunque no puedo decir lo mismo de mi perro...",
@@ -44,15 +87,19 @@
     "email": "Tu email",
     "loading": "Enviando tu mensaje...",
     "empty": "Por favor diligencie el campo para continuar",
-    "invalid-email": "Por favor ingrese una dirección de correo electrónico válida"
+    "invalid-email": "Por favor ingrese una dirección de correo electrónico válida",
+    "error": "Algo salió mal. Por favor, inténtalo de nuevo.",
+    "retry": "Intentar de nuevo"
   },
   "jobs": {
     "everfi": "Implementación de un framework común de componentes UI reusables y accesibles y personalización de sus estilos usando temas construidos en SASS. Desarrollo de cursos educativos online con requerimientos específicos de diseño y funcionalidades.",
     "cartago": "Desarrollo de una aplicación web en AngularJS para brindar una interfaz intuitiva de gestión masiva de documentos integrada en soluciones empresariales.",
     "victory": "Conversión de 300+ juegos educativos basados en Flash a tecnologías de HTML5 y JavaScript.",
     "swapps": "Asegurar que la experiencia de usuario se refleje en los diseño e implementarlos en código HTML, así como desarrollar elementos visuales y funcionales con los que el usuario interactúa a través de la aplicación. Experiencia en proyectos desarrollados con una amplia gama de tecnologías: Django, Wordpress, Ionic, AngularJS, Vue.",
+    "globant": "Place Globant experience details here",
     "front": "Desarrollador front-end",
-    "js": "Desarrollador JavaScript"
+    "js": "Desarrollador JavaScript",
+    "webui": "Desarrollador Web UI"
   },
   "exit-dialog": {
     "title": "Exit screen",

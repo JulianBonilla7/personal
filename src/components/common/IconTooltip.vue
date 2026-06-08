@@ -4,9 +4,8 @@
     arrow
     :delay="[300, 0]"
     animation="scale"
-    aria="describedby"
   >
-    <span slot="trigger" class="icon is-large">
+    <span class="icon is-large" tabindex="0" :aria-label="$t('skills.' + text)">
       <font-awesome-icon
         v-if="type === 'fa'"
         :icon="icon"
@@ -17,39 +16,22 @@
   </tippy>
 </template>
 
-<script>
-export default {
-  name: "IconTooltip",
-  props: {
-    size: {
-      type: String,
-      default: "large"
-    },
-    text: {
-      type: String,
-      required: true
-    },
-    type: {
-      type: String,
-      default: "devicon"
-    },
-    icon: {
-      required: true
-    }
-  },
-  computed: {
-    locale() {
-      return this.key;
-    }
-  }
-};
+<script setup lang="ts">
+withDefaults(
+  defineProps<{
+    text: string;
+    type?: "fa" | "devicon";
+    icon: string | [string, string] | Record<string, unknown>;
+  }>(),
+  { type: "devicon" }
+);
 </script>
 
 <style lang="scss" scoped>
 .icon {
   i,
   svg {
-    transition: all 0.3s ease-out;
+    transition: transform 0.3s ease-out, color 0.3s ease-out;
     cursor: pointer;
     &:hover,
     &:focus {

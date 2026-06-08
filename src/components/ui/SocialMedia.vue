@@ -18,30 +18,22 @@
   </div>
 </template>
 
-<script>
-export default {
-  data() {
-    return {
-      socials: [
-        {
-          name: "github",
-          url: "https://github.com/JulianBonilla7",
-          icon: "github"
-        },
-        {
-          name: "linkedin",
-          url: "https://www.linkedin.com/in/juli%C3%A1n-bonilla/",
-          icon: "linkedin-in"
-        },
-        {
-          name: "twitter",
-          url: "https://twitter.com/jboni11a",
-          icon: "twitter"
-        }
-      ]
-    };
-  }
-};
+<script setup lang="ts">
+interface Social {
+  name: string;
+  url: string;
+  icon: string;
+}
+
+const socials: Social[] = [
+  { name: "github", url: "https://github.com/JulianBonilla7", icon: "github" },
+  {
+    name: "linkedin",
+    url: "https://www.linkedin.com/in/juli%C3%A1n-bonilla/",
+    icon: "linkedin-in",
+  },
+  { name: "twitter", url: "https://twitter.com/jboni11a", icon: "twitter" },
+];
 </script>
 
 <style lang="scss" scoped></style>

@@ -1,23 +1,38 @@
-@import 'bulma/bulma.sass';
-// Using specific Bulma files reduces the 3 production css files from 195kb to 139kb for a 28% decrease
-// @import 'bulma/sass/utilities/_all.sass';
-// @import 'bulma/sass/utilities/mixins.sass';
-// @import 'bulma/sass/utilities/controls.sass';
-// @import 'bulma/sass/base/generic.sass';
-// @import 'bulma/sass/base/helpers.sass'; // 277 lines
-// @import 'bulma/sass/base/minireset.sass';
-// @import 'bulma/sass/layout/footer.sass';
-// // @import 'bulma/sass/layout/section.sass'; // 12 lines
-// @import 'bulma/sass/components/card.sass';
-// // @import 'bulma/sass/components/list.sass'; // 39 lines
-// @import 'bulma/sass/components/menu.sass';
-// @import 'bulma/sass/components/modal.sass';
-// @import 'bulma/sass/components/navbar.sass';
-// @import 'bulma/sass/elements/notification.sass';
-// @import 'bulma/sass/elements/button.sass';
-// // @import 'bulma/sass/elements/container.sass'; // 25 lines
-// // @import 'bulma/sass/elements/content.sass'; // 150 lines
-// // @import 'bulma/sass/elements/title.sass'; // 64 lines
-// // @import 'bulma/sass/elements/icon.sass';
-// @import 'bulma/sass/form/_all.sass';
-// @import 'bulma/sass/grid/columns.sass';
+// Partial Bulma bundle. Utilities are pre-configured via _setup.scss.
+// Do NOT add a second @use/forward of utilities with "with ()" here.
+// See docs/bulma-1x-upgrade.md §3 for module path changes vs Bulma 0.9.
+
+// Base (reset + generic baseline)
+@forward "bulma/sass/base";
+
+// Elements used by the app
+// elements/block is a separate file in 1.x — must be explicit (see docs/bulma-1x-upgrade.md §3)
+@forward "bulma/sass/elements/block";
+@forward "bulma/sass/elements/box";
+@forward "bulma/sass/elements/button";
+@forward "bulma/sass/elements/content";
+@forward "bulma/sass/elements/icon";
+@forward "bulma/sass/elements/notification";
+@forward "bulma/sass/elements/title";
+
+// Form (field, control, input, select, label)
+@forward "bulma/sass/form";
+
+// Components used by the app
+@forward "bulma/sass/components/message";
+@forward "bulma/sass/components/navbar";
+
+// Grid
+@forward "bulma/sass/grid/columns";
+
+// Helpers — spacing, typography, color, flexbox, visibility, and misc
+// (elements/other merged into helpers/other in Bulma 1.x)
+@forward "bulma/sass/helpers";
+
+// Layout — container and level moved from elements/components to layout/ in Bulma 1.x
+@forward "bulma/sass/layout/container";
+@forward "bulma/sass/layout/hero";
+@forward "bulma/sass/layout/level";
+
+// Themes — MUST be last; assigns computed values to all --bulma-* CSS variables
+@forward "bulma/sass/themes";

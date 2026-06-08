@@ -1,40 +1,116 @@
 {
   "common": {
     "appname": "Julián Bonilla",
-    "yes": "Yes",
-    "no": "No"
+    "yes": "Sim",
+    "no": "Não",
+    "more": "Mostrar mais",
+    "less": "Mostrar menos",
+    "reset": "Enviar nova mensagem"
+  },
+  "lang": {
+    "en": "Inglês",
+    "es": "Espanhol",
+    "pt": "Português"
+  },
+  "skills": {
+    "js": "JavaScript",
+    "html5": "HTML5",
+    "css": "CSS3",
+    "sass": "SASS",
+    "git": "Git",
+    "jira": "JIRA",
+    "backbone": "Backbone.js",
+    "vscode": "VS Code",
+    "handlebars": "Handlebars",
+    "yarn": "Yarn",
+    "npm": "NPM",
+    "angularjs": "AngularJS",
+    "django": "Django",
+    "python": "Python",
+    "bootstrap": "Bootstrap",
+    "firefox": "Mozilla Firefox",
+    "gulp": "Gulp",
+    "linux": "Linux",
+    "wordpress": "WordPress",
+    "go": "Go",
+    "react": "React",
+    "vue": "Vue.js",
+    "node": "Node.js",
+    "mongodb": "MongoDB",
+    "postgres": "PostgreSQL",
+    "photoshop": "Adobe Photoshop",
+    "webpack": "Webpack",
+    "aws": "Amazon Web Services",
+    "d3": "D3.js",
+    "ts": "TypeScript",
+    "express": "Express",
+    "jasmine": "Jasmine",
+    "mocha": "Mocha"
   },
   "menu": {
-    "home": "Inicio",
-    "about": "Sobre mi",
-    "portfolio": "Portafolio",
-    "contact": "Contacto",
+    "home": "Início",
+    "about": "Sobre mim",
+    "portfolio": "Portfólio",
+    "contact": "Contato",
     "blog": "Blog"
   },
   "home": {
-    "welcome": "Bem-vindos a minha pagina!",
-    "description": "Desenvolvedor de software residente na Colômbia. Apoiador de trabalho remoto com 4+ anos de experiência trabalhando com equipes ágeis em todo o mundo. Especialista em JavaScript e front-end. Fanático por viagens e amante da comida."
+    "welcome": "Bem-vindos à minha página!",
+    "description": "Desenvolvedor de software residente na Colômbia. Apoiador de trabalho remoto com 4+ anos de experiência trabalhando com equipes ágeis em todo o mundo. Especialista em JavaScript e front-end. Fanático por viagens e amante da comida.",
+    "cta": "Entre em contato!"
   },
   "about": {
-    "title": "More about me",
-    "description": "Born and raised in Colombia, I've been working remotely as a software engineer since 2016 for local and international companies with agile teams following good practices guidelines.\n\nMy focus is in front-end development and JavaScript stack while doing some bits on back-end as well. Besides web development, I'd like to work on videogame development, artificial intelligence and mentoring aspiring developers.\n\nI'm currently available for freelance work. If you have a project or just want to know more about me, {cv} or get in touch.",
-    "cv": "check out my CV",
-    "skills": "Skills & stack",
-    "daily": "Daily use",
-    "frequent": "Frequent",
-    "basic": "Basic knowledge",
-    "interests": "Interests"
+    "title": "Mais sobre mim",
+    "description": "Nascido e criado na Colômbia, trabalho remotamente como engenheiro de software desde 2016 para empresas nacionais e internacionais com equipes ágeis seguindo boas práticas de desenvolvimento.\n\nMeu foco é o desenvolvimento front-end com tecnologias JavaScript, com alguma experiência em back-end também. Além do desenvolvimento web, tenho interesse em desenvolvimento de videogames, inteligência artificial e orientação de novos desenvolvedores.\n\nEstou disponível para trabalho freelance. Se você tem um projeto ou quer saber mais sobre mim, {cv} ou entre em contato.",
+    "cv": "confira meu CV",
+    "instructions": "Passe o cursor pelos ícones para ver mais",
+    "skills": "Habilidades e tecnologias",
+    "experience": "Experiência",
+    "daily": "Uso diário",
+    "frequent": "Frequente",
+    "basic": "Conhecimento básico",
+    "interests": "Interesses"
+  },
+  "jobs": {
+    "everfi": "Implementação de um framework comum de componentes UI reutilizáveis e acessíveis; personalização de sua aparência usando temas baseados em SASS. Desenvolvimento de cursos educativos online com requisitos específicos de design e funcionalidade.",
+    "cartago": "Desenvolvimento de uma aplicação web em AngularJS para fornecer uma interface intuitiva de gestão massiva de documentos em soluções empresariais.",
+    "victory": "Conversão de mais de 300 jogos educativos baseados em Flash para tecnologias HTML5 e JavaScript.",
+    "swapps": "Garantir que a experiência do usuário seja refletida no design e traduzi-la em código HTML, além de implementar elementos visuais e interativos com os quais os usuários interagem na aplicação. Trabalhei em múltiplos projetos construídos com uma vasta gama de tecnologias: Django, Wordpress, Ionic, AngularJS, Vue.",
+    "globant": "Place Globant experience details here",
+    "front": "Desenvolvedor front-end",
+    "js": "Desenvolvedor JavaScript",
+    "webui": "Desenvolvedor Web UI"
+  },
+  "not-found": {
+    "title": "Esses não são os bits que você está procurando"
+  },
+  "contact": {
+    "title": "Vamos conversar",
+    "subtitle": "Preencha este formulário para colaborações, oportunidades de trabalho ou apenas para dizer olá. Prometo que não mordo - não tenho tanta certeza sobre o meu cachorro!",
+    "description": "Você também pode me enviar um {email} ou se conectar comigo usando os links no rodapé da página.",
+    "email-link": "e-mail",
+    "thanks": "Obrigado! Entraremos em contato.",
+    "reset": "Enviar uma nova mensagem",
+    "subject": "Como posso te ajudar?",
+    "details": "Adicione mais detalhes...",
+    "name": "Seu nome",
+    "email": "Seu e-mail",
+    "loading": "Enviando sua mensagem...",
+    "empty": "Por favor, preencha o campo antes de continuar",
+    "invalid-email": "Por favor, insira um endereço de e-mail válido",
+    "error": "Algo deu errado. Por favor, tente novamente.",
+    "retry": "Tentar novamente"
   },
   "exit-dialog": {
-    "title": "Exit screen",
-    "text": "Do you really want to exit @:common.appname ?",
+    "title": "Tela de saída",
+    "text": "Você realmente quer sair @:common.appname ?",
     "button-1": "@:common.yes",
     "button-2": "@:common.no"
   },
-  "current-language": "Current language",
-  "hello": "Hello i18n in SFC!",
-  "progress": "This website is a work in progress. Come back later to see more features!",
-  "welcome": "Welcome!",
-  "yes-button": "Yes",
-  "no-button": "No!"
+  "current-language": "Idioma atual",
+  "hello": "Olá i18n em SFC!",
+  "progress": "Este site está em construção. Volte mais tarde para ver mais!",
+  "welcome": "Bem-vindo!",
+  "yes-button": "Sim",
+  "no-button": "Não!"
 }

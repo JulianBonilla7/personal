@@ -2,7 +2,13 @@
   <div class="container">
     <div class="columns is-vcentered is-desktop">
       <div class="column notification">
-        <img alt="Vue logo" src="@/assets/img/home.jpg" />
+        <img
+          alt="Julian Bonilla"
+          src="@/assets/img/home.jpg"
+          width="5851"
+          height="3724"
+          fetchpriority="high"
+        />
       </div>
       <div class="column is-unselectable">
         <p id="welcome" class="is-family-code title">
@@ -20,7 +26,6 @@
         </div>
         <div class="buttons has-addons is-centered">
           <router-link
-            tag="button"
             class="button is-outlined is-primary swing"
             :to="'contact'"
           >
@@ -38,3 +43,6 @@
     </div>
   </div>
 </template>
+<script setup lang="ts">
+defineOptions({ name: "HomePage" });
+</script>

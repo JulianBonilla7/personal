@@ -9,8 +9,8 @@
         </h1>
         <CollapsibleSection show="common.more" hide="common.less">
           <div class="box has-text-left has-background-dark">
-            <i18n
-              path="about.description"
+            <i18n-t
+              keypath="about.description"
               tag="p"
               class="pre-formatted is-family-secondary is-size-6 has-text-grey-light"
             >
@@ -23,7 +23,7 @@
                   <span class="content">{{ $t("about.cv") }}</span>
                 </a>
               </template>
-            </i18n>
+            </i18n-t>
           </div>
         </CollapsibleSection>
       </div>
@@ -39,8 +39,8 @@
           {{ $t("about.instructions") }}
         </h3>
         <dl class="skills">
-          <template v-for="category in skills">
-            <div class="block" :key="category.level">
+          <template v-for="category in skills" :key="category.id">
+            <div class="block">
               <dt class="is-size-6">
                 <span>
                   {{ $t(`about.${category.level}`) }}
@@ -53,7 +53,6 @@
               >
                 <IconTooltip
                   :text="skill.key"
-                  :size="skill.size"
                   :type="skill.type"
                   :icon="skill.icon"
                 />
@@ -74,36 +73,26 @@
   </section>
 </template>
 
-<script>
+<script setup lang="ts">
+import { computed } from "vue";
 import CollapsibleSection from "@/components/common/CollapsibleSection.vue";
 import IconTooltip from "@/components/common/IconTooltip.vue";
 import Timeline from "@/components/common/TimelineCard.vue";
 
 import experience from "@/shared/constants/experience";
 import skills from "@/shared/constants/skills";
+import { useLocale } from "@/shared/composables/useLocale";
 
-export default {
-  components: {
-    CollapsibleSection,
-    IconTooltip,
-    Timeline
-  },
-  data() {
-    return {
-      experience: experience,
-      skills: skills
-    };
-  },
-  computed: {
-    url() {
-      const resumeEn =
-        "https://drive.google.com/file/d/19D7D-ZwgO9eULpD8FXgfsn-H_ZZQNOz6/view?usp=sharing";
-      const resumeEs =
-        "https://drive.google.com/file/d/1uKt5NdB0QVrpBMOShA1AVT01LkUwNrGo/view?usp=sharing";
-      return this.$i18n.locale === "es" ? resumeEs : resumeEn;
-    }
-  }
-};
+defineOptions({ name: "AboutPage" });
+
+const { locale } = useLocale();
+
+const resumeEn =
+  "https://drive.google.com/file/d/19D7D-ZwgO9eULpD8FXgfsn-H_ZZQNOz6/view?usp=sharing";
+const resumeEs =
+  "https://drive.google.com/file/d/1uKt5NdB0QVrpBMOShA1AVT01LkUwNrGo/view?usp=sharing";
+
+const url = computed(() => (locale.value === "es" ? resumeEs : resumeEn));
 </script>
 
 <style lang="scss" scoped>
@@ -112,5 +101,10 @@ dd {
 }
 .pre-formatted {
   white-space: pre-wrap;
+}
+// Bulma 1.x .block margin-bottom is not applying inside dl; ensure each
+// skill category has adequate separation between the heading and icons.
+.skills .block {
+  margin-bottom: 1.5rem;
 }
 </style>

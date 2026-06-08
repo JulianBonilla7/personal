@@ -2,15 +2,15 @@
   <div class="container">
     <div class="not-found">
       <span class="icon">
-        <font-awesome-icon icon="exclamation-triangle" />
+        <font-awesome-icon icon="triangle-exclamation" />
       </span>
-      <span class="title">These aren't the bits you're looking for</span>
+      <span class="title">{{ $t("not-found.title") }}</span>
     </div>
   </div>
 </template>
 
-<script>
-export default {};
+<script setup lang="ts">
+defineOptions({ name: "NotFoundPage" });
 </script>
 
 <style lang="scss" scoped></style>

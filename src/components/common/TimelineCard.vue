@@ -4,7 +4,7 @@
       <li
         class="vtl__entry"
         v-for="(item, index) in items"
-        :key="item.companyName"
+        :key="item.id || item.companyName"
       >
         <input
           v-model="picked"
@@ -55,26 +55,29 @@
   </div>
 </template>
 
-<script>
-export default {
-  data() {
-    return {
-      picked: 0
-    };
-  },
-  props: {
-    items: {
-      type: Array,
-      default: () => []
-    }
-  }
-};
+<script setup lang="ts">
+import { ref } from "vue";
+
+interface TimelineItem {
+  id?: string | number;
+  companyName: string;
+  role: string;
+  description: string;
+  startDate: string;
+  endDate?: string;
+  companyURL?: string;
+}
+
+withDefaults(defineProps<{ items?: TimelineItem[] }>(), { items: () => [] });
+
+const picked = ref(0);
 </script>
 
 <style lang="scss" scoped>
-$vtl-bg: $dark;
-$vtl-white: #eee9dc;
-$vtl-indicator: $primary;
-
-@import "@/styles/_timeline";
+// $dark and $primary from _setup.scss via additionalData
+@use "timeline" with (
+  $vtl-bg: $dark,
+  $vtl-white: #eee9dc,
+  $vtl-indicator: $primary
+);
 </style>
